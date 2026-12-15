@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python – mintaoldal</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f8fafc;color:#0f172a}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+  .bar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+  .bar div{height:100%;width:0;background:#16a34a;transition:width .3s}
+  .lesson{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin:14px 0}
+  .lesson.done{border-color:#86efac;background:#f0fdf4}
+  .lesson.current{outline:3px solid #93c5fd}
+  .lesson h2{margin:0 0 8px;font-size:18px}
+  pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto}
+  .check{display:inline-flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;margin-top:6px}
+  #loading{color:#64748b}
+</style>
+</head>
+<body>
+<main>
+  <h1>🐍 Python alapok</h1>
+  <p id="loading">Haladás betöltése…</p>
+  <div class="bar"><div id="bar"></div></div>
+  <p id="stat"></p>
+
+  <!-- Minden leckének legyen egyedi data-lesson azonosítója. -->
+  <section class="lesson" data-lesson="l1">
+    <h2>1. Kiírás</h2>
+    <pre>print("Helló, világ!")</pre>
+    <label class="check"><input type="checkbox"> Kész vagyok vele</label>
+  </section>
+  <section class="lesson" data-lesson="l2">
+    <h2>2. Változók</h2>
+    <pre>nev = input("Neved: ")
+print("Szia,", nev)</pre>
+    <label class="check"><input type="checkbox"> Kész vagyok vele</label>
+  </section>
+  <section class="lesson" data-lesson="l3">
+    <h2>3. Elágazás</h2>
+    <pre>x = int(input("Szám: "))
+if x % 2 == 0:
+    print("páros")
+else:
+    print("páratlan")</pre>
+    <label class="check"><input type="checkbox"> Kész vagyok vele</label>
+  </section>
+</main>
+
+<script type="module">
+import { startCourse } from "../assets/auth.js";
+
+const progress = await startCourse("python");   // ← a kurzus azonosítója
+document.getElementById("loading").remove();
+
+const lessons = [...document.querySelectorAll("[data-lesson]")];
+
+function refresh() {
+  let n = 0;
+  for (const el of lessons) {
+    const id = el.dataset.lesson;
+    const done = progress.isDone(id);
+    if (done) n++;
+    el.classList.toggle("done", done);
+    el.classList.toggle("current", id === progress.last);
+    el.querySelector("input[type=checkbox]").checked = done;
+  }
+  document.getElementById("bar").style.width = (100 * n / lessons.length) + "%";
+  document.getElementById("stat").textContent = `${n} / ${lessons.length} lecke kész`;
+}
+
+for (const el of lessons) {
+  const id = el.dataset.lesson;
+  el.querySelector("input[type=checkbox]").addEventListener("change", async (e) => {
+    await progress.setDone(id, e.target.checked);
+    if (e.target.checked) await progress.setLast(id);
+    refresh();
+  });
+}
+
+refresh();
+// Odagörget, ahol legutóbb tartott.
+const last = lessons.find((el) => el.dataset.lesson === progress.last);
+if (last) last.scrollIntoView({ behavior: "smooth", block: "center" });
+</script>
+</body>
+</html>

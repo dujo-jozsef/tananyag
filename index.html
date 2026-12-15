@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tananyagok – Belépés</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#0f172a;padding:20px}
+  .card{background:#fff;width:100%;max-width:420px;border-radius:16px;padding:28px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  h1{margin:0 0 4px;font-size:24px}
+  .sub{margin:0 0 20px;color:#64748b;font-size:14px}
+  .tabs{display:flex;gap:4px;background:#f1f5f9;border-radius:10px;padding:4px;margin-bottom:20px}
+  .tabs button{flex:1;border:0;background:transparent;padding:9px;border-radius:8px;
+    font:inherit;font-weight:600;color:#475569;cursor:pointer}
+  .tabs button.active{background:#fff;color:#1d4ed8;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+  input{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+  input:focus{outline:2px solid #93c5fd;border-color:#3b82f6}
+  .primary{width:100%;margin-top:20px;padding:12px;border:0;border-radius:8px;
+    background:#1d4ed8;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .primary:hover{background:#1e40af}
+  .primary:disabled{opacity:.6;cursor:wait}
+  .link{background:none;border:0;color:#1d4ed8;font:inherit;font-size:14px;
+    cursor:pointer;padding:0;margin-top:14px}
+  .msg{margin-top:14px;padding:10px 12px;border-radius:8px;font-size:14px;display:none}
+  .msg.err{display:block;background:#fef2f2;color:#b91c1c}
+  .msg.ok{display:block;background:#f0fdf4;color:#15803d}
+  .hidden{display:none}
+  ul.courses{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+  ul.courses a{display:block;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;
+    text-decoration:none;color:#0f172a;font-weight:600}
+  ul.courses a:hover{border-color:#3b82f6;background:#eff6ff}
+  ul.courses small{display:block;font-weight:400;color:#64748b;margin-top:2px}
+  .who{font-size:14px;color:#475569}
+</style>
+</head>
+<body>
+<main class="card">
+  <!-- Belépés / regisztráció -->
+  <section id="auth-box" class="hidden">
+    <h1>Tananyagok</h1>
+    <p class="sub">Lépj be, és ott folytathatod, ahol abbahagytad.</p>
+    <div class="tabs">
+      <button type="button" id="tab-login" class="active">Belépés</button>
+      <button type="button" id="tab-register">Regisztráció</button>
+    </div>
+    <form id="auth-form" novalidate>
+      <label for="email">E-mail-cím</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label for="password">Jelszó</label>
+      <input id="password" type="password" autocomplete="current-password" required minlength="6">
+      <div id="password2-row" class="hidden">
+        <label for="password2">Jelszó még egyszer</label>
+        <input id="password2" type="password" autocomplete="new-password" minlength="6">
+      </div>
+      <button class="primary" id="submit" type="submit">Belépés</button>
+    </form>
+    <button class="link" id="forgot" type="button">Elfelejtettem a jelszavam</button>
+    <div id="msg" class="msg"></div>
+  </section>
+
+  <!-- Belépés után: kurzuslista -->
+  <section id="home-box" class="hidden">
+    <h1>Tananyagok</h1>
+    <p class="who">Belépve: <strong id="who"></strong></p>
+    <ul class="courses">
+      <!-- Új oldal felvétele: másold le az alábbi sort. -->
+      <li><a href="python/">🐍 Python <small>Mintaoldal – a haladás mentésének kipróbálása</small></a></li>
+    </ul>
+    <button class="link" id="logout" type="button">Kilépés</button>
+  </section>
+</main>
+
+<script type="module">
+import { auth } from "./assets/firebase.js";
+import {
+  onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+  sendPasswordResetEmail, signOut, setPersistence, browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+auth.languageCode = "hu";   // a jelszó-visszaállító e-mail magyarul megy ki
+await setPersistence(auth, browserLocalPersistence);
+
+const $ = (id) => document.getElementById(id);
+let mode = "login";
+
+// Hová menjünk belépés után? Csak a saját oldalunkon belülre engedünk.
+function nextUrl() {
+  const n = new URLSearchParams(location.search).get("next");
+  return n && n.startsWith("/") && !n.startsWith("//") ? n : null;
+}
+
+function show(text, ok = false) {
+  const m = $("msg");
+  m.className = "msg " + (ok ? "ok" : "err");
+  m.textContent = text;
+}
+function clearMsg() { $("msg").className = "msg"; }
+
+function setMode(m) {
+  mode = m;
+  $("tab-login").classList.toggle("active", m === "login");
+  $("tab-register").classList.toggle("active", m === "register");
+  $("password2-row").classList.toggle("hidden", m === "login");
+  $("submit").textContent = m === "login" ? "Belépés" : "Regisztráció";
+  $("password").autocomplete = m === "login" ? "current-password" : "new-password";
+  $("forgot").classList.toggle("hidden", m !== "login");
+  clearMsg();
+}
+$("tab-login").onclick = () => setMode("login");
+$("tab-register").onclick = () => setMode("register");
+
+const HIBAK = {
+  "auth/invalid-email": "Érvénytelen e-mail-cím.",
+  "auth/missing-password": "Add meg a jelszót.",
+  "auth/invalid-credential": "Hibás e-mail-cím vagy jelszó.",
+  "auth/wrong-password": "Hibás e-mail-cím vagy jelszó.",
+  "auth/user-not-found": "Hibás e-mail-cím vagy jelszó.",
+  "auth/email-already-in-use": "Ezzel az e-mail-címmel már regisztráltak. Lépj be, vagy kérj új jelszót.",
+  "auth/weak-password": "A jelszó legalább 6 karakter legyen.",
+  "auth/too-many-requests": "Túl sok próbálkozás. Várj pár percet, és próbáld újra.",
+  "auth/network-request-failed": "Nincs internetkapcsolat."
+};
+const hiba = (e) => HIBAK[e.code] || "Hiba történt (" + (e.code || e.message) + ").";
+
+$("auth-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  clearMsg();
+  const email = $("email").value.trim();
+  const pw = $("password").value;
+  if (!email) return show("Add meg az e-mail-címed.");
+  if (mode === "register") {
+    if (pw.length < 6) return show("A jelszó legalább 6 karakter legyen.");
+    if (pw !== $("password2").value) return show("A két jelszó nem egyezik.");
+  }
+  $("submit").disabled = true;
+  try {
+    if (mode === "login") await signInWithEmailAndPassword(auth, email, pw);
+    else await createUserWithEmailAndPassword(auth, email, pw);
+    // a továbblépést az onAuthStateChanged intézi
+  } catch (e) {
+    show(hiba(e));
+  } finally {
+    $("submit").disabled = false;
+  }
+});
+
+$("forgot").onclick = async () => {
+  const email = $("email").value.trim();
+  if (!email) return show("Írd be fent az e-mail-címed, aztán kattints újra ide.");
+  try {
+    await sendPasswordResetEmail(auth, email);
+    show("Ha van ilyen fiók, elküldtük a jelszó-visszaállító levelet. Nézd meg a spam mappát is.", true);
+  } catch (e) { show(hiba(e)); }
+};
+
+$("logout").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    const n = nextUrl();
+    if (n) { location.replace(n); return; }
+    $("who").textContent = user.email;
+    $("auth-box").classList.add("hidden");
+    $("home-box").classList.remove("hidden");
+  } else {
+    $("home-box").classList.add("hidden");
+    $("auth-box").classList.remove("hidden");
+  }
+});
+</script>
+</body>
+</html>
