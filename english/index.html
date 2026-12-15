@@ -2539,12 +2539,14 @@ function picHTML(p, cls) {
 const deHTML = w => esc(w.de);
 
 // ---------------- hang (felolvasás, hangeffektek) ----------------
+const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
 const TTS = {
   ok: typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined',
   voices() { if (!this.ok) return []; try { return speechSynthesis.getVoices().filter(v => /^en(-|_|$)/i.test(v.lang)); } catch (e) { return []; } },
   pickVoice(i) {
     const vs = this.voices(); if (!vs.length) return null;
-    if (i == null || i === 0) { const pref = vs.find(v => v.name === SET.voice) || vs.find(v => /en-GB/i.test(v.lang) && /google/i.test(v.name)) || vs.find(v => /en-GB/i.test(v.lang)) || vs.find(v => /google/i.test(v.name)) || vs[0]; return pref; }
+    if (i == null || i === 0) { const loc = v => v.localService !== false, ll = v => /en-GB/i.test(v.lang.replace('_', '-'));
+      const pref = vs.find(v => v.name === SET.voice) || (IS_MOBILE ? (vs.find(v => ll(v) && loc(v)) || vs.find(loc)) : (vs.find(v => ll(v) && /google/i.test(v.name)) || vs.find(v => /google/i.test(v.name)))) || vs.find(ll) || vs[0]; return pref; }
     const others = vs.filter(v => v.name !== (this.pickVoice(0) || {}).name); return others.length ? others[(i - 1) % others.length] : vs[0];
   },
   clean(t) { return String(t).replace(/…|\.\.\./g, ' ').replace(/\s\/\s/g, ', ').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/„|”/g, '').trim(); },
@@ -2558,17 +2560,38 @@ const TTS = {
       let done = false; const fin = () => { if (!done) { done = true; clearTimeout(to); res(); } };
       const to = setTimeout(fin, est + 4000);
       try {
-        if (!o.queue) speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(txt);
-        u.lang = 'en-GB'; u.rate = o.rate || SET.rate; u.pitch = o.pitch || 1;
-        const v = this.pickVoice(o.voice || 0); if (v) u.voice = v;
-        u.onend = fin; u.onerror = fin;
-        speechSynthesis.speak(u);
+        const go = () => {
+          try {
+            const u = new SpeechSynthesisUtterance(txt);
+            u.lang = 'en-GB'; u.rate = o.rate || SET.rate; u.pitch = o.pitch || 1;
+            const v = this.pickVoice(o.voice || 0); if (v) u.voice = v;
+            u.onend = fin; u.onerror = fin;
+            TTS._cur = u;                       // Chrome mobilon különben eldobja
+            try { speechSynthesis.resume(); } catch (e) { }
+            speechSynthesis.speak(u);
+          } catch (e) { fin(); }
+        };
+        // Mobilon a cancel() utáni azonnali speak() néha néma marad: csak akkor állítjuk le, ha épp beszél, és várunk egy kicsit.
+        if (!o.queue && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); setTimeout(go, 120); }
+        else go();
       } catch (e) { fin(); }
     });
   },
 };
 if (TTS.ok) try { speechSynthesis.onvoiceschanged = () => { }; speechSynthesis.getVoices(); } catch (e) { }
+// Mobil hang feloldása: az első érintésnél (felhasználói mozdulaton belül) elindítjuk a hangot.
+// A néma hangfájl lejátszása miatt iPhone-on a némító kapcsoló bekapcsolt állásában is szól a felolvasás.
+let AC = null;
+let AUDIO_OK = false;
+function unlockAudio() {
+  if (AUDIO_OK) return; AUDIO_OK = true;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
+  try { const a = new Audio('data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAGAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA'); a.setAttribute('playsinline', ''); const pr = a.play(); if (pr && pr.catch) pr.catch(() => { }); } catch (e) { }
+  if (TTS.ok) try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'en-GB'; speechSynthesis.speak(u); } catch (e) { }
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { }
+}
+['touchend', 'pointerup', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && TTS.ok) try { speechSynthesis.resume(); } catch (e) { } });
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 function listenSpeech() {
   return new Promise((res, rej) => {
@@ -2582,11 +2605,10 @@ function listenSpeech() {
     try { r.start(); } catch (e) { rej(e); }
   });
 }
-let AC = null;
 function beep(kind) {
   if (!SET.sound) return;
   try {
-    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
     const notes = kind === 'ok' ? [660, 880] : kind === 'win' ? [523, 659, 784, 1046] : [220, 180];
     notes.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = kind === 'bad' ? 'square' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, AC.currentTime + i * 0.11); g.gain.exponentialRampToValueAtTime(kind === 'bad' ? 0.04 : 0.12, AC.currentTime + i * 0.11 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + i * 0.11 + 0.18); o.connect(g).connect(AC.destination); o.start(AC.currentTime + i * 0.11); o.stop(AC.currentTime + i * 0.11 + 0.2); });
   } catch (e) { }
