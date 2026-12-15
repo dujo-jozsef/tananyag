@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<script src="../assets/sync.js" data-course="kodkaland"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KódKaland – Advent Napsugárvárosban</title>
+<meta name="claude:search" content="Játékos programozós oldal középiskolásoknak: egy robotot kell programozni blokkokkal vagy Pythonnal egy havas, éjszakai izometrikus kisvárosban. Könnyű, nehéz és emelt szintű küldetések, sok pálya, tippek és végtelen gyakorló mód. Olyan, mint egy Code.org- vagy Blockly-stílusú robotos kódolós játék.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1626;--bg2:#12203a;--panel:#162944;--panel2:#1e3557;--line:#2b4670;--ink:#eef3fa;--mut:#a9bbd2;--gold:#f6c24d;--red:#e2513b;--teal:#2fa58f;--ok:#4cc38a;--bad:#ff7a66;--r:14px;
+--disp:'Baloo 2',ui-rounded,system-ui,sans-serif;--body:Nunito,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;margin:0}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;font-weight:800;background:var(--panel2);border:1px solid var(--line);transition:transform .1s,filter .15s}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:translateY(1px)}
+.btn.gold{background:var(--gold);color:#2a1d00;border-color:#ffd77a}.btn.red{background:var(--red);border-color:#ff7b63;color:#fff}
+.btn.ghost{background:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{display:flex;align-items:center;gap:14px;padding:10px clamp(12px,3vw,28px);background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:.2px}
+.logo b{color:var(--gold)}
+.prog{margin-inline-start:auto;display:flex;align-items:center;gap:12px;font-weight:700;color:var(--mut);font-size:14px}
+.bar{width:clamp(80px,18vw,220px);height:8px;border-radius:9px;background:#0a1322;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));width:0}
+</style>
+<header id="top">
+  <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="9" width="24" height="19" rx="7" fill="#2fa58f"/><rect x="9" y="13" width="16" height="10" rx="4" fill="#0c1626"/><circle cx="14" cy="18" r="2.4" fill="#f6c24d"/><circle cx="20" cy="18" r="2.4" fill="#f6c24d"/><path d="M17 9V4" stroke="#e2513b" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="3.5" r="2.5" fill="#e2513b"/></svg>Kód<b>Kaland</b></div>
+  <div class="prog"><span id="pTxt">0 / 30 pálya</span><div class="bar"><i id="pBar"></i></div><span id="pStar">0 ★</span></div>
+</header>
+
+<style>
+#home{padding-bottom:40px}
+.hero{position:relative;height:min(62vh,560px);min-height:320px;overflow:hidden;background:#0a1424}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.heroTxt{position:absolute;left:clamp(16px,4vw,56px);bottom:clamp(18px,5vh,48px);max-width:560px;padding:22px 24px;border-radius:18px;background:rgba(10,20,36,.78);backdrop-filter:blur(6px);border:1px solid rgba(246,194,77,.35)}
+.heroTxt h1{font-size:clamp(32px,5vw,52px)}
+.heroTxt h1 span{color:var(--gold)}
+.heroTxt p{margin:10px 0 16px;color:var(--mut);font-size:17px}
+.heroTxt .row{display:flex;gap:10px;flex-wrap:wrap}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,28px)}
+.tabs{display:flex;gap:8px;margin:28px 0 8px;flex-wrap:wrap}
+@media (max-width:640px){.hero{height:auto;min-height:0;display:flex;flex-direction:column}.hero canvas{position:relative;height:40vh;min-height:220px}
+  .heroTxt{position:relative;left:auto;bottom:auto;margin:-36px 12px 0;max-width:none;padding:16px 18px}.heroTxt h1{font-size:30px}.heroTxt p{font-size:15px}
+  .prog .bar{display:none}.logo{font-size:22px}.prog{font-size:12px;gap:8px;text-align:end}.tab strong{font-size:20px}.mis h2{font-size:24px}}
+.tab{flex:1 1 160px;min-height:64px;border-radius:14px;padding:10px 16px;text-align:start;background:var(--panel);border:2px solid var(--line)}
+.tab strong{display:block;font-family:var(--disp);font-size:24px}
+.tab small{color:var(--mut);font-weight:600}
+.tab[aria-selected=true]{border-color:var(--gold);background:var(--panel2)}
+.tab[aria-selected=true] strong{color:var(--gold)}
+.mis{margin-top:26px}
+.mis h2{font-size:30px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mis h2 small{font:700 15px var(--body);color:var(--mut)}
+.lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:12px}
+.card{position:relative;text-align:start;min-height:108px;padding:14px 16px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.card:hover{border-color:var(--gold)}
+.card .n{font:800 13px var(--mono);color:#2a1d00;background:var(--gold);border-radius:8px;padding:2px 8px;align-self:flex-start}
+.card h3{font-size:21px}
+.card .st{margin-top:auto;color:var(--gold);letter-spacing:2px;font-size:18px}
+.card .st .e{color:#3a5276}
+.card.lock{opacity:.5;cursor:not-allowed}.card.lock .n{background:#3a5276;color:var(--ink)}
+.card.done{border-color:#3c6f5a}
+.card.prac{background:linear-gradient(135deg,#1d3557,#243b2f);border-color:#3c6f5a}
+.teach{margin-top:34px;display:flex;align-items:center;gap:12px;color:var(--mut);font-size:15px;flex-wrap:wrap}
+.sw{position:relative;width:52px;height:30px;border-radius:20px;background:#33496b;flex:none}.sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw[aria-checked=true]{background:var(--teal)}.sw[aria-checked=true]::after{left:25px}
+</style>
+<main id="home">
+  <section class="hero"><canvas id="heroCv"></canvas>
+    <div class="heroTxt"><h1>Programozd Robit <span>Napsugárvárosban!</span></h1>
+      <p>Blokkokkal kezded, Pythonnal fejezed be. 31 pálya, 9 küldetés, három szinten, labirintusok, ajándékok – és végtelen gyakorló pálya.</p>
+      <div class="row"><button class="btn gold" id="contBtn">Kaland indítása →</button><button class="btn" id="howBtn">Hogyan működik?</button></div></div>
+  </section>
+  <div class="wrap">
+    <div class="tabs" role="tablist" id="dTabs"></div>
+    <div id="missions"></div>
+    <div class="teach"><button class="sw" role="switch" aria-checked="false" id="unl" aria-label="Tanári mód"></button><span><b>Tanári mód</b> – minden pálya nyitva, sorrendtől függetlenül.</span>
+      <button class="btn ghost" id="resetAll" style="margin-inline-start:auto">Haladás törlése</button></div>
+  </div>
+</main>
+
+<style>
+#game{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);padding:10px;gap:10px}
+.gbar{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r);background:#fbf6e9;color:#1b2636}
+.gbar .n{font:800 15px var(--mono);background:var(--gold);border-radius:8px;padding:4px 9px;color:#2a1d00;flex:none}
+.gbar h2{font-size:clamp(19px,2.6vw,26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gbar .sp{margin-inline-start:auto;display:flex;gap:6px;flex:none}
+.gbar .btn{background:#fff;border-color:#e3d8bd;color:#1b2636;min-height:40px;padding:6px 12px}
+.gbar .btn.gold{background:var(--gold)}
+.sb{padding:6px 10px!important}.sb[aria-pressed=false]{color:#8a93a3}.sb[aria-pressed=false] .on{display:none}.sb[aria-pressed=true] .off{display:none}.sb[aria-pressed=true]{background:#e7f6f2!important;border-color:#9bd8c9!important}
+.gwrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:10px;min-height:0}
+.board{position:relative;border-radius:var(--r);overflow:hidden;background:#0a1424;border:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.btool{display:flex;align-items:center;gap:8px;padding:6px 8px;background:rgba(18,32,58,.92);border-bottom:1px solid var(--line);flex-wrap:wrap;z-index:2}
+.chk{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--teal)}
+.tests{display:flex;gap:4px;margin-inline-start:auto}
+.tests button{min-width:40px;min-height:36px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);font-weight:800;font-size:13px}
+.tests button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.tests .ok{background:#1f4d3c}.tests .no{background:#5a2a26}
+.zm{display:flex;align-items:center;gap:2px}
+.zm button{width:36px;height:36px;border-radius:9px;background:var(--panel2);font-weight:800;font-size:18px}
+.zm span{min-width:48px;text-align:center;font-size:13px;font-weight:700;color:var(--mut)}
+.cvw{position:relative;flex:1;min-height:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.toast{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:flex-start;pointer-events:none}
+.toast>div{pointer-events:auto;max-width:520px;padding:12px 16px;border-radius:14px;background:rgba(10,20,36,.92);border:2px solid var(--gold);font-weight:700;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.toast .bad{border-color:var(--bad)}
+.toast .bad b{color:var(--bad)}
+.toast .tx{position:absolute;top:4px;right:6px;width:30px;height:30px;color:var(--mut)}.toast>div{position:relative;padding-right:40px}
+@media (max-width:640px){.toast{left:6px;right:6px;bottom:6px}.toast>div{padding:8px 36px 8px 10px;font-size:14px;gap:8px}.toast .btn{min-height:36px;padding:4px 10px}}
+.out{position:absolute;right:10px;top:10px;max-width:46%;max-height:40%;overflow:auto;background:rgba(10,20,36,.9);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:13px var(--mono);white-space:pre}
+.out::before{content:'Kimenet';display:block;font:700 11px var(--body);color:var(--mut)}
+</style>
+<style>
+.editor{display:flex;flex-direction:column;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);overflow:hidden;min-height:0}
+.etabs{display:flex;gap:4px;padding:6px 6px 0;background:var(--bg2)}
+.etabs button{flex:1;min-height:42px;border-radius:10px 10px 0 0;font-weight:800;font-size:15px;color:var(--mut);background:transparent;border:1px solid transparent;border-bottom:0}
+.etabs button[aria-selected=true]{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.ctl{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ctl .btn{min-height:42px;padding:6px 14px}
+.spd{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mut)}
+.spd input{width:80px;accent-color:var(--gold)}
+.cnt{margin-inline-start:auto;font-weight:800;font-size:14px;white-space:nowrap}
+.cnt.over{color:var(--bad)}.cnt.ok{color:var(--ok)}
+.pane{flex:1;min-height:0;overflow:auto}
+.bk{display:grid;grid-template-columns:minmax(120px,38%) minmax(0,1fr);height:100%}
+.pal{padding:10px;border-inline-end:1px dashed var(--line);display:flex;flex-direction:column;gap:8px;overflow:auto}
+.pal .hint{font-size:12px;color:var(--mut);font-weight:600}
+.prg{padding:10px 10px 60px;overflow:auto;position:relative}
+.blk{display:flex;align-items:center;gap:8px;min-height:42px;padding:6px 10px;border-radius:10px;font-weight:800;color:#fff;user-select:none;-webkit-user-select:none;box-shadow:0 3px 0 rgba(0,0,0,.25);touch-action:none;font-size:15px}
+.pal .blk{cursor:grab}
+.blk .ic{width:20px;text-align:center;font-size:17px}
+.blk .x{margin-inline-start:auto;width:30px;height:30px;border-radius:8px;background:rgba(0,0,0,.22);font-size:16px;flex:none}
+.grip{cursor:grab;opacity:.75;letter-spacing:-2px;padding:6px 2px;touch-action:none}
+.b-move{background:#2fa58f}.b-back{background:#3a86c8}.b-left{background:#5458c8}.b-right{background:#8650c0}.b-pick{background:#cf4b3a}
+.b-loop{background:#d9821f}.b-while{background:#b58a12}.b-if{background:#c24a83}
+.cb{border-radius:10px;box-shadow:0 3px 0 rgba(0,0,0,.25);margin:0}
+.cb>.blk{border-radius:10px 10px 0 0;box-shadow:none;flex-wrap:wrap}
+.cb>.arm{margin-inline-start:16px;padding:6px 6px 6px 8px;background:rgba(10,20,36,.55);border-inline-start:4px solid;min-height:46px}
+.cb>.mid{padding:4px 10px;font-weight:800;color:#fff;font-size:14px}
+.cb>.foot{height:12px;border-radius:0 0 10px 10px}
+.slot{display:flex;flex-direction:column;gap:6px;min-height:40px;border-radius:8px}
+.slot.sel{outline:2px dashed var(--gold);outline-offset:2px}
+.ph{border:2px dashed var(--line);border-radius:10px;padding:8px 10px;color:var(--mut);font-size:14px;font-weight:700}
+.num{display:flex;align-items:center;gap:2px;background:rgba(0,0,0,.22);border-radius:8px}
+.num button{width:30px;height:30px;font-weight:900;font-size:17px}
+.num span{min-width:22px;text-align:center}
+.blk select{background:rgba(0,0,0,.25);border:0;border-radius:8px;padding:4px 6px;font-weight:700;font-size:14px;max-width:100%}
+.blk select option{background:#1e3557}
+.blk.run,.cb.run>.blk{outline:3px solid var(--gold);outline-offset:1px}
+.blk.err,.cb.err>.blk{outline:3px solid var(--bad)}
+.ind{height:4px;border-radius:4px;background:var(--gold);margin:-1px 0}
+.dragG{position:fixed;z-index:99;pointer-events:none;opacity:.9;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.pyv{margin:0;padding:12px 14px;font:14px/1.6 var(--mono);white-space:pre;background:#0a1322;border-top:1px solid var(--line);overflow:auto}
+</style>
+<style>
+.code{display:grid;grid-template-columns:auto minmax(0,1fr);font:15px/1.6 var(--mono);background:#0a1322;min-height:100%}
+.gut{padding:10px 8px 10px 10px;text-align:end;color:#4d6688;user-select:none;white-space:pre;border-inline-end:1px solid #1c2c48}
+.gut .run{color:var(--gold);font-weight:700}.gut .err{color:var(--bad);font-weight:700}
+.ed{position:relative;min-height:100%}
+.ed pre,.ed textarea{margin:0;padding:10px 12px;font:inherit;white-space:pre;tab-size:4;border:0;letter-spacing:0}
+.ed pre{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#d6e2f2}
+.ed textarea{position:relative;display:block;width:100%;min-height:100%;resize:none;background:transparent;color:transparent;caret-color:var(--gold);outline:none;overflow:hidden;font-size:15px}
+@media (pointer:coarse){.code,.ed textarea{font-size:16px}}
+.ed .ln{display:block;margin:0 -12px;padding:0 12px}
+.ed .ln.run{background:rgba(246,194,77,.18)}.ed .ln.err{background:rgba(255,122,102,.22)}
+.t-k{color:#ff8fb1;font-weight:600}.t-f{color:#7fe0c7}.t-b{color:#8fbfff}.t-n{color:#f6c24d}.t-s{color:#b8e986}.t-c{color:#6f87a8;font-style:italic}
+.keys{display:flex;gap:6px;padding:8px;overflow-x:auto;border-top:1px solid var(--line);background:var(--bg2);flex:none}
+.keys button{flex:none;min-height:38px;padding:4px 10px;border-radius:8px;background:var(--panel2);font:13px var(--mono);border:1px solid var(--line)}
+.cons{flex:none;max-height:120px;overflow:auto;margin:0;padding:8px 12px;font:13px/1.5 var(--mono);background:#08101d;border-top:1px solid var(--line);color:var(--mut);white-space:pre-wrap}
+.cons .e{color:var(--bad)}.cons .o{color:var(--ink)}
+.doc{padding:16px 18px;font-size:16px}
+.doc h3{font-size:24px;margin:16px 0 6px}.doc h3:first-child{margin-top:0}
+.doc p{margin:6px 0}
+.doc .box{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:10px 0;border-inline-start:4px solid var(--gold)}
+.doc table{width:100%;border-collapse:collapse;font-size:14px}.doc td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+.doc code{font:13px var(--mono);background:#0a1322;padding:1px 5px;border-radius:5px;color:#7fe0c7}
+.doc pre{font:13px/1.5 var(--mono);background:#0a1322;padding:10px;border-radius:10px;overflow:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{padding:3px 10px;border-radius:20px;background:#0a1322;font-size:13px;font-weight:700}
+</style>
+<style>
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(4,9,18,.7);padding:16px}
+.mbox{width:min(520px,100%);max-height:90dvh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.mbox h2{font-size:34px;margin-bottom:8px}
+.mbox p{color:var(--mut);margin:8px 0}
+.mbox .stars{font-size:52px;letter-spacing:8px;color:var(--gold);text-align:center;margin:6px 0}
+.mbox .stars .e{color:#3a5276}
+.mbox .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
+.mbox pre{font:14px/1.5 var(--mono);background:#0a1322;padding:12px;border-radius:12px;white-space:pre-wrap;color:var(--ink)}
+.tip{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:8px 0;border-inline-start:4px solid var(--gold)}
+@media (max-width:860px) and (orientation:portrait),(max-width:640px){
+  #game{height:auto;min-height:100dvh;grid-template-rows:auto auto auto;padding:6px;gap:6px}
+  .gwrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(280px,52dvh) minmax(70dvh,auto)}
+  .zm span{display:none}.zm button,.tests button{width:34px;min-width:34px;height:34px;min-height:34px}.chk{font-size:13px}
+  .ctl{gap:6px}.ctl .btn{min-height:40px;padding:6px 10px}#stepBtn .tx{display:none}.ctl #pyToggle,.ctl #clr{min-height:36px;padding:4px 10px}
+  .toast>div{font-size:13px}.etabs button{font-size:14px}.btool{flex-wrap:nowrap;gap:6px}
+}
+@media (max-width:380px){.tl{display:none}.etabs button{font-size:12.5px;padding:0 2px}
+  .gbar .btn .tx{display:none}.gbar{gap:6px}.gbar .btn{padding:6px 9px}
+  .bk{grid-template-columns:minmax(118px,36%) minmax(0,1fr)}
+  .blk{font-size:14px;padding:6px 8px}
+}
+@media (max-height:520px) and (orientation:landscape){
+  #game{padding:4px;gap:4px}.gbar{padding:4px 8px}.gbar .btn{min-height:36px}.gbar .btn .tx{display:none}
+  .btool{padding:3px 6px}.ctl{padding:4px 6px}.etabs button{min-height:34px}
+  #top{display:none}
+}
+</style>
+<section id="game" hidden>
+  <div class="gbar"><button class="btn" id="back" aria-label="Vissza a pályákhoz">←<span class="tx"> Pályák</span></button><span class="n" id="gNum">01 / 12</span><h2 id="gTitle"></h2>
+    <div class="sp"><button class="btn sb" id="sndBtn" aria-pressed="true" title="Hangeffektek" aria-label="Hangeffektek"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button><button class="btn sb" id="musBtn" aria-pressed="false" title="Háttérzene" aria-label="Háttérzene"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/><path class="off" d="M3 3l18 18" stroke-width="2.6"/></svg></button><button class="btn gold" id="hintBtn">?<span class="tx"> Segítség</span></button><button class="btn" id="storyBtn" aria-label="Teljes történet">☰<span class="tx"> Történet</span></button></div></div>
+  <div class="gwrap">
+    <div class="board">
+      <div class="btool"><label class="chk"><input type="checkbox" id="trail" checked><span class="tl">Útvonal</span></label>
+        <div class="zm"><button id="zOut" aria-label="Kicsinyítés">−</button><span id="zPct">100%</span><button id="zIn" aria-label="Nagyítás">+</button><button id="zFit" aria-label="Teljes pálya" title="Teljes pálya">⤢</button></div>
+        <div class="tests" id="tests"></div></div>
+      <div class="cvw"><canvas id="cv"></canvas><div class="out" id="outBox" hidden></div><div class="toast" id="toast"></div></div>
+    </div>
+    <div class="editor">
+      <div class="etabs" role="tablist"><button role="tab" data-t="prog" aria-selected="true" id="progTab">program</button><button role="tab" data-t="mis">Küldetés</button><button role="tab" data-t="help">Súgó</button></div>
+      <div class="ctl" id="ctl"><button class="btn gold" id="runBtn">▶ Indulás</button><button class="btn" id="stepBtn" title="Lépésenként" aria-label="Lépés">⏭<span class="tx"> Lépés</span></button><button class="btn" id="resetBtn" title="Robot vissza a startra" aria-label="Robot vissza">↺</button>
+        <label class="spd" title="Sebesség"><span aria-hidden="true">⏱</span><input aria-label="Sebesség" type="range" id="spd" min="0" max="4" value="1"><span id="spdL">1×</span></label>
+        <span class="cnt" id="cnt">0 blokk · Cél: 2</span><button class="btn ghost" id="pyToggle" title="Python nézet">&lt;/&gt;</button><button class="btn ghost" id="clr" aria-label="Program törlése" title="Program törlése">✕</button></div>
+      <div class="pane" id="pProg"></div>
+      <div class="pane" id="pMis" hidden><div class="doc" id="misDoc"></div></div>
+      <div class="pane" id="pHelp" hidden><div class="doc" id="helpDoc"></div></div>
+    </div>
+  </div>
+</section>
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
+<script>
+{
+// ================== CORE: térképek, pályák, Python-értelmező, szimuláció ==================
+const DIRV = [[0,-1],[1,0],[0,1],[-1,0]]; // É, K, D, Ny
+const DIRN = {N:0,E:1,S:2,W:3};
+function rng(seed){let s=(seed>>>0)||7;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+
+function parseMap(rows,d){
+  const h=rows.length,w=Math.max(...rows.map(r=>r.length));
+  const cells=[],gifts=[];let start,goal;
+  for(let y=0;y<h;y++){const row=[];for(let x=0;x<w;x++){let c=rows[y][x]||'#';
+    if(c==='S'){start={x,y,d:DIRN[d]};c='.';}
+    else if(c==='G'){goal={x,y};c='.';}
+    else if(c==='H'){goal={x,y};gifts.push({x,y});c='.';}
+    else if(c==='*'){gifts.push({x,y});c='.';}
+    row.push(c==='.'?'.':'#');}cells.push(row);}
+  return {w,h,cells,start,goal,gifts};
+}
+function ptsToMap(pts,d,giftPts,extraRoad){
+  let all=pts.concat(extraRoad||[]);
+  const minx=Math.min(...all.map(p=>p[0]))-1,miny=Math.min(...all.map(p=>p[1]))-1;
+  const maxx=Math.max(...all.map(p=>p[0]))+1,maxy=Math.max(...all.map(p=>p[1]))+1;
+  const w=maxx-minx+1,h=maxy-miny+1;
+  const cells=[];for(let y=0;y<h;y++)cells.push(Array(w).fill('#'));
+  for(const [x,y] of all)cells[y-miny][x-minx]='.';
+  const s=pts[0],g=pts[pts.length-1];
+  return {w,h,cells,start:{x:s[0]-minx,y:s[1]-miny,d},goal:{x:g[0]-minx,y:g[1]-miny},
+    gifts:(giftPts||[]).map(p=>({x:p[0]-minx,y:p[1]-miny}))};
+}
+function pathPts(spec){
+  let x=0,y=0;const pts=[[0,0]];let d0=null;
+  for(const s of spec.trim().split(/\s+/)){const d=DIRN[s[0]];if(d0===null)d0=d;const n=+s.slice(1);
+    for(let i=0;i<n;i++){x+=DIRV[d][0];y+=DIRV[d][1];pts.push([x,y]);}}
+  return {pts,d0};
+}
+function pathMap(spec,giftIdx){const {pts,d0}=pathPts(spec);return ptsToMap(pts,d0,(giftIdx||[]).map(i=>pts[i]));}
+function lineMap(n,g){return pathMap('E'+n,g);}
+function stairsMap(n,gift){let s=[];for(let i=0;i<n;i++)s.push('E1 S1');const {pts,d0}=pathPts(s.join(' '));
+  return ptsToMap(pts,d0,gift?pts.filter((p,i)=>i%2===1):[]);}
+function twoLane(L,obs){const top='#'.repeat(L+2);let l1='#',l2='#';
+  for(let x=1;x<=L;x++){l1+='.';l2+=x===1?'S':x===L?'G':obs.includes(x)?'#':'.';}
+  return parseMap([top,l1+'#',l2+'#',top],'E');}
+function alleyMap(L,alleys){const maxl=Math.max(...alleys.map(a=>a[1]));const base=maxl+1;
+  const pts=[];for(let x=0;x<=L;x++)pts.push([x,base]);const extra=[],gifts=[];
+  for(const [ax,len] of alleys){for(let k=1;k<=len;k++)extra.push([ax,base-k]);gifts.push([ax,base-len]);}
+  return ptsToMap(pts,1,gifts,extra);}
+function mazeMap(cw,ch,seed,giftCount){
+  const R=rng(seed*7919+13),W=cw*2+1,H=ch*2+1;const cells=[];for(let y=0;y<H;y++)cells.push(Array(W).fill('#'));
+  const vis=new Set();const st=[[0,0]];vis.add('0,0');cells[1][1]='.';
+  while(st.length){const [cx,cy]=st[st.length-1];const nb=[];
+    for(let d=0;d<4;d++){const nx=cx+DIRV[d][0],ny=cy+DIRV[d][1];if(nx>=0&&ny>=0&&nx<cw&&ny<ch&&!vis.has(nx+','+ny))nb.push([nx,ny,d]);}
+    if(!nb.length){st.pop();continue;}const [nx,ny,d]=nb[Math.floor(R()*nb.length)];
+    cells[cy*2+1+DIRV[d][1]][cx*2+1+DIRV[d][0]]='.';cells[ny*2+1][nx*2+1]='.';vis.add(nx+','+ny);st.push([nx,ny]);}
+  // cél: a legtávolabbi cella
+  const dist={},q=[[1,1]];dist['1,1']=0;let far=[1,1];
+  while(q.length){const [x,y]=q.shift();if(dist[x+','+y]>dist[far[0]+','+far[1]])far=[x,y];
+    for(const [dx,dy] of DIRV){const nx=x+dx,ny=y+dy;if(cells[ny][nx]==='.'&&dist[nx+','+ny]===undefined){dist[nx+','+ny]=dist[x+','+y]+1;q.push([nx,ny]);}}}
+  let d=0;for(let k=0;k<4;k++)if(cells[1+DIRV[k][1]][1+DIRV[k][0]]==='.'){d=k;break;}
+  const map={w:W,h:H,cells,start:{x:1,y:1,d},goal:{x:far[0],y:far[1]},gifts:[]};
+  if(giftCount){ // jobbkéz-szabály útvonalán lévő zsákutcákba
+    const free=(x,y)=>y>=0&&x>=0&&y<H&&x<W&&cells[y][x]==='.';
+    let x=1,y=1,dd=d,seen=[],n=0;
+    while(!(x===map.goal.x&&y===map.goal.y)&&n++<5000){const r=(dd+1)%4;
+      if(free(x+DIRV[r][0],y+DIRV[r][1])){dd=r;x+=DIRV[dd][0];y+=DIRV[dd][1];}
+      else if(free(x+DIRV[dd][0],y+DIRV[dd][1])){x+=DIRV[dd][0];y+=DIRV[dd][1];}else dd=(dd+3)%4;
+      seen.push(x+','+y);}
+    const ends=[...new Set(seen)].map(s=>s.split(',').map(Number)).filter(([a,b])=>!(a===map.goal.x&&b===map.goal.y)&&!(a===1&&b===1)&&
+      DIRV.filter(([dx,dy])=>free(a+dx,b+dy)).length===1);
+    for(let i=ends.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[ends[i],ends[j]]=[ends[j],ends[i]];}
+    map.gifts=ends.slice(0,giftCount).map(([a,b])=>({x:a,y:b}));
+  }
+  return map;
+}
+function randomPath(R,segs,minL,maxL){
+  for(let tries=0;tries<200;tries++){let x=0,y=0,d=Math.floor(R()*4);const occ=new Set(['0,0']);const pts=[[0,0]];let ok=true;const spec=[];
+    for(let s=0;s<segs&&ok;s++){if(s>0)d=(d+(R()<.5?1:3))%4;const n=minL+Math.floor(R()*(maxL-minL+1));
+      for(let i=0;i<n;i++){const nx=x+DIRV[d][0],ny=y+DIRV[d][1];
+        // ne érintse a korábbi útszakaszt
+        let bad=occ.has(nx+','+ny);for(const [dx,dy] of DIRV){const k=(nx+dx)+','+(ny+dy);if(occ.has(k)&&!(nx+dx===x&&ny+dy===y))bad=true;}
+        if(bad){ok=false;break;}x=nx;y=ny;occ.add(x+','+y);pts.push([x,y]);}
+      spec.push('NESW'[d]+n);}
+    if(ok)return spec.join(' ');}
+  return 'E4 S3 E3';
+}
+
+// ---------------- Tokenizer ----------------
+class PyF{constructor(v){this.v=v;}}
+const unF=v=>v instanceof PyF?v.v:v;
+class PyErr extends Error{constructor(msg,ln){super(msg);this.ln=ln;}}
+const KW=new Set(['if','elif','else','while','for','in','def','return','break','continue','pass','and','or','not','True','False','None','global']);
+const UNSUP=new Set(['import','class','lambda','try','except','finally','with','yield','nonlocal','async','await','from','raise','assert','del','is']);
+function tokenize(src){
+  const lines=src.replace(/\r/g,'').replace(/\t/g,'    ').split('\n');const toks=[];const ind=[0];let depth=0;
+  for(let li=0;li<lines.length;li++){const line=lines[li],ln=li+1;let i=0;
+    if(depth===0){const n=line.match(/^ */)[0].length;const rest=line.slice(n);if(rest.trim()===''||rest[0]==='#')continue;
+      if(n>ind[ind.length-1]){ind.push(n);toks.push({t:'INDENT',ln});}
+      else{while(n<ind[ind.length-1]){ind.pop();toks.push({t:'DEDENT',ln});}
+        if(n!==ind[ind.length-1])throw new PyErr('Hibás behúzás: a sor nem igazodik egyik korábbi szinthez sem.',ln);}
+      i=n;}
+    while(i<line.length){const c=line[i];
+      if(c===' '){i++;continue;} if(c==='#')break;
+      if(/[0-9]/.test(c)){let j=i;while(j<line.length&&/[0-9.]/.test(line[j]))j++;{const tx=line.slice(i,j);toks.push({t:'num',v:tx.includes('.')?new PyF(parseFloat(tx)):parseInt(tx,10),ln});}i=j;continue;}
+      if(/[\p{L}_]/u.test(c)){let j=i;while(j<line.length&&/[\p{L}\p{N}_]/u.test(line[j]))j++;const v=line.slice(i,j);
+        if(UNSUP.has(v))throw new PyErr(`A(z) „${v}” kulcsszó ebben a játékban nem támogatott.`,ln);
+        toks.push({t:KW.has(v)?'kw':'name',v,ln});i=j;continue;}
+      if(c==='"'||c==="'"){let j=i+1,s='';while(j<line.length&&line[j]!==c){if(line[j]==='\\'&&j+1<line.length){j++;s+=line[j]==='n'?'\n':line[j];}else s+=line[j];j++;}
+        if(j>=line.length)throw new PyErr('Lezáratlan szöveg: hiányzik a záró idézőjel.',ln);toks.push({t:'str',v:s,ln});i=j+1;continue;}
+      const three=line.substr(i,3),two=line.substr(i,2);
+      if(three==='//='){toks.push({t:'op',v:three,ln});i+=3;continue;}
+      if(['==','!=','<=','>=','+=','-=','*=','//','/=','%=','**'].includes(two)){toks.push({t:'op',v:two,ln});i+=2;continue;}
+      if('()[],:=+-*/%<>;'.includes(c)){if(c==='('||c==='[')depth++;if(c===')'||c===']')depth=Math.max(0,depth-1);toks.push({t:'op',v:c,ln});i++;continue;}
+      throw new PyErr(`Ismeretlen karakter: „${c}”`,ln);}
+    if(depth===0)toks.push({t:'NL',ln});}
+  if(depth>0)throw new PyErr('Lezáratlan zárójel a program végén.',lines.length);
+  while(ind.length>1){ind.pop();toks.push({t:'DEDENT',ln:lines.length});}
+  toks.push({t:'EOF',ln:lines.length});return toks;
+}
+// ---------------- Parser ----------------
+function parsePy(src){
+  const T=tokenize(src);let i=0;
+  const pk=()=>T[i],nx=()=>T[i++];
+  const isOp=v=>T[i].t==='op'&&T[i].v===v,isKw=v=>T[i].t==='kw'&&T[i].v===v;
+  const exOp=(v,msg)=>{if(!isOp(v))throw new PyErr(msg||`Itt „${v}” jelet vártam.`,pk().ln);return nx();};
+  function program(){const b=[];while(pk().t!=='EOF'){if(pk().t==='NL'){nx();continue;}
+    if(pk().t==='INDENT')throw new PyErr('Váratlan behúzás – ennek a sornak nem kellene beljebb kezdődnie.',pk().ln);b.push(...stmt());}return b;}
+  function block(kw){
+    if(pk().t==='NL'){nx();if(pk().t!=='INDENT')throw new PyErr(`A(z) „${kw}” utáni sorokat beljebb kell kezdeni (behúzás, 4 szóköz).`,pk().ln);nx();
+      const b=[];while(pk().t!=='DEDENT'&&pk().t!=='EOF'){if(pk().t==='NL'){nx();continue;}b.push(...stmt());}if(pk().t==='DEDENT')nx();return b;}
+    return simpleLine();}
+  function colon(kw){if(!isOp(':'))throw new PyErr(`Hiányzik a kettőspont (:) a(z) „${kw}” sor végéről.`,pk().ln);nx();}
+  function stmt(){const k=pk();
+    if(k.t==='kw'){
+      if(k.v==='if')return [ifS()];
+      if(k.v==='while'){nx();const c=expr();colon('while');return [{k:'while',cond:c,body:block('while'),ln:k.ln}];}
+      if(k.v==='for'){nx();const v=nx();if(v.t!=='name')throw new PyErr('A „for” után egy változónév kell (pl. for i in range(5):).',k.ln);
+        if(!isKw('in'))throw new PyErr('Hiányzik az „in” a for ciklusból (for i in range(5):).',k.ln);nx();const it=expr();colon('for');
+        return [{k:'for',v:v.v,iter:it,body:block('for'),ln:k.ln}];}
+      if(k.v==='def'){nx();const n=nx();if(n.t!=='name')throw new PyErr('A „def” után a függvény neve következik.',k.ln);
+        exOp('(','A függvény neve után zárójel kell: def nev():');const ps=[];
+        while(!isOp(')')){const p=nx();if(p.t!=='name')throw new PyErr('Hibás paraméterlista.',k.ln);ps.push(p.v);if(isOp(','))nx();else break;}
+        exOp(')','Hiányzik a záró zárójel a paraméterlista végén.');colon('def');return [{k:'def',name:n.v,params:ps,body:block('def'),ln:k.ln}];}
+      if(k.v==='elif'||k.v==='else')throw new PyErr(`„${k.v}” csak egy „if” blokk után állhat, ugyanazon a behúzási szinten.`,k.ln);}
+    return simpleLine();}
+  function ifS(){const k=nx();const c=expr();colon(k.v);const body=block(k.v);let orelse=[];
+    if(isKw('elif'))orelse=[ifS()];else if(isKw('else')){nx();colon('else');orelse=block('else');}
+    return {k:'if',cond:c,body,orelse,ln:k.ln};}
+  function simpleLine(){const out=[simple()];while(isOp(';')){nx();if(pk().t==='NL'||pk().t==='EOF')break;out.push(simple());}
+    if(pk().t==='NL')nx();else if(pk().t!=='EOF'&&pk().t!=='DEDENT'){
+      const t=pk();if(t.t==='op'&&t.v===':')throw new PyErr('Váratlan kettőspont. Elírtad a kulcsszót (if, while, for, def)?',t.ln);
+      throw new PyErr('Egy sorba csak egy utasítás kerülhet (vagy válaszd el pontosvesszővel).',t.ln);}return out;}
+  function simple(){const k=pk();
+    if(k.t==='kw'){if(k.v==='pass'){nx();return {k:'pass',ln:k.ln};}if(k.v==='break'){nx();return {k:'break',ln:k.ln};}
+      if(k.v==='continue'){nx();return {k:'continue',ln:k.ln};}
+      if(k.v==='global'){nx();const names=[];do{const n=nx();if(n.t!=='name')throw new PyErr('A „global” után változónév kell.',k.ln);names.push(n.v);}while(isOp(',')&&nx());return {k:'global',names,ln:k.ln};}
+      if(k.v==='return'){nx();let e=null;if(pk().t!=='NL'&&pk().t!=='EOF'&&!isOp(';'))e=expr();return {k:'ret',e,ln:k.ln};}}
+    if(k.t==='name'&&T[i+1].t==='op'&&['=','+=','-=','*=','/=','//=','%='].includes(T[i+1].v)){nx();const op=nx().v;return {k:'assign',name:k.v,op,e:expr(),ln:k.ln};}
+    const e=expr();
+    if(e.k==='name')throw new PyErr(`A(z) „${e.v}” önmagában nem csinál semmit. Függvényhíváshoz zárójel kell: ${e.v}()`,k.ln);
+    return {k:'expr',e,ln:k.ln};}
+  function expr(){let l=andE();while(isKw('or')){const ln=nx().ln;l={k:'or',a:l,b:andE(),ln};}return l;}
+  function andE(){let l=notE();while(isKw('and')){const ln=nx().ln;l={k:'and',a:l,b:notE(),ln};}return l;}
+  function notE(){if(isKw('not')){const ln=nx().ln;return {k:'not',a:notE(),ln};}return cmp();}
+  function cmp(){let l=add();const ops=['==','!=','<','>','<=','>='];
+    if(T[i].t==='op'&&T[i].v==='='&&T[i+1])throw new PyErr('Összehasonlításhoz dupla egyenlőségjel kell: ==',pk().ln);
+    if(!(T[i].t==='op'&&ops.includes(T[i].v)))return l;const os=[],xs=[l];
+    while(T[i].t==='op'&&ops.includes(T[i].v)){os.push(nx().v);xs.push(add());}
+    if(os.length===1)return {k:'cmp',op:os[0],a:xs[0],b:xs[1]};return {k:'cmpc',ops:os,xs};}
+  function add(){let l=mul();while(isOp('+')||isOp('-')){const op=nx().v;l={k:'bin',op,a:l,b:mul()};}return l;}
+  function mul(){let l=un();while(isOp('*')||isOp('/')||isOp('//')||isOp('%')){const op=nx().v;l={k:'bin',op,a:l,b:un()};}return l;}
+  function un(){if(isOp('-')){nx();return {k:'neg',a:un()};}if(isOp('+')){nx();return un();}return pow();}
+  function pow(){const a=atom();if(isOp('**')){nx();return {k:'bin',op:'**',a,b:un()};}return a;}
+  function atom(){const t=nx();
+    if(t.t==='num')return {k:'num',v:t.v};if(t.t==='str')return {k:'str',v:t.v};
+    if(t.t==='kw'){if(t.v==='True')return {k:'num',v:true};if(t.v==='False')return {k:'num',v:false};if(t.v==='None')return {k:'num',v:null};
+      throw new PyErr(`Itt nem állhat a(z) „${t.v}” kulcsszó.`,t.ln);}
+    if(t.t==='op'&&t.v==='('){const e=expr();exOp(')','Hiányzik a záró zárójel.');return e;}
+    if(t.t==='name'){if(isOp('(')){nx();const args=[];while(!isOp(')')){if(pk().t==='NL'||pk().t==='EOF')throw new PyErr('Hiányzik a záró zárójel a függvényhívásból.',t.ln);
+        args.push(expr());if(isOp(','))nx();else break;}exOp(')','Hiányzik a záró zárójel a függvényhívásból.');return {k:'call',name:t.v,args,ln:t.ln};}
+      return {k:'name',v:t.v,ln:t.ln};}
+    if(t.t==='NL'||t.t==='EOF')throw new PyErr('A sor váratlanul véget ért – hiányzik valami?',t.ln);
+    throw new PyErr(`Váratlan jel: „${t.v||t.t}”`,t.ln);}
+  return program();
+}
+function parseExpr(s){return parsePy(s)[0].e;}
+function exprPy(e){switch(e.k){case 'num':return e.v===true?'True':e.v===false?'False':e.v===null?'None':e.v instanceof PyF?fmtF(e.v.v):String(e.v);
+  case 'str':return JSON.stringify(e.v);case 'name':return e.v;case 'call':return e.name+'('+e.args.map(exprPy).join(', ')+')';
+  case 'not':return 'not '+exprPy(e.a);case 'and':case 'or':return exprPy(e.a)+' '+e.k+' '+exprPy(e.b);
+  case 'cmp':case 'bin':return exprPy(e.a)+' '+e.op+' '+exprPy(e.b);case 'cmpc':return e.xs.map(exprPy).reduce((a,x,i)=>a+' '+e.ops[i-1]+' '+x);case 'neg':return '-'+exprPy(e.a);}return '?';}
+function fmtF(v){return Number.isInteger(v)?v+'.0':String(v);}
+function countStmts(b){let n=0;for(const s of b){n++;if(s.body)n+=countStmts(s.body);if(s.orelse)n+=countStmts(s.orelse);}return n;}
+function astHas(b,what){for(const s of b){
+  if(what==='def'&&s.k==='def')return true;if(what==='while'&&s.k==='while')return true;if(what==='for'&&s.k==='for')return true;
+  if(what==='var'&&s.k==='assign')return true;if(what==='print'&&s.k==='expr'&&s.e.k==='call'&&s.e.name==='print')return true;
+  if(what==='param'&&s.k==='def'&&s.params.length)return true;
+  if(s.body&&astHas(s.body,what))return true;if(s.orelse&&astHas(s.orelse,what))return true;}return false;}
+
+// ---------------- Szimuláció + értelmező ----------------
+class RobotErr extends Error{}
+class Sig{constructor(k,v){this.k=k;this.v=v;}}
+const ROBOT_FUNCS={elore:'elore',előre:'elore',hatra:'hatra',hátra:'hatra',balra:'balra',jobbra:'jobbra',felvesz:'felvesz',
+  szabad:'szabad',szabad_balra:'szabad_balra',szabad_jobbra:'szabad_jobbra',ajandek:'ajandek',ajándék:'ajandek',cel:'cel',cél:'cel',celban:'cel'};
+function simulate(ast,map){
+  let x=map.start.x,y=map.start.y,d=map.start.d;const got=new Set();const frames=[];const out=[];let ref=null,ops=0,acts=0;
+  const giftKey=new Set(map.gifts.map(g=>g.x+','+g.y));
+  const free=(a,b)=>a>=0&&b>=0&&a<map.w&&b<map.h&&map.cells[b][a]==='.';
+  const snap=(act)=>frames.push({x,y,d,got:[...got],ref,act,out:out.length});
+  snap('start');
+  const act=()=>{if(++acts>1500)throw new RobotErr('Túl sok mozdulat (1500+). Lehet, hogy végtelen ciklusba került a robot?');};
+  const R={
+    elore(){act();const nx=x+DIRV[d][0],ny=y+DIRV[d][1];if(!free(nx,ny)){snap('bump');throw new RobotErr('Ütközés! Előtted ház vagy akadály van.');}x=nx;y=ny;snap('move');},
+    hatra(){act();const nx=x-DIRV[d][0],ny=y-DIRV[d][1];if(!free(nx,ny)){snap('bumpb');throw new RobotErr('Ütközés! Mögötted ház vagy akadály van.');}x=nx;y=ny;snap('move');},
+    balra(){act();d=(d+3)%4;snap('turn');},jobbra(){act();d=(d+1)%4;snap('turn');},
+    felvesz(){act();const k=x+','+y;if(!giftKey.has(k)||got.has(k)){snap('nogift');throw new RobotErr('Itt nincs felvehető ajándék!');}got.add(k);snap('pick');},
+    szabad(){return free(x+DIRV[d][0],y+DIRV[d][1]);},
+    szabad_balra(){const e=(d+3)%4;return free(x+DIRV[e][0],y+DIRV[e][1]);},
+    szabad_jobbra(){const e=(d+1)%4;return free(x+DIRV[e][0],y+DIRV[e][1]);},
+    ajandek(){const k=x+','+y;return giftKey.has(k)&&!got.has(k);},
+    cel(){return x===map.goal.x&&y===map.goal.y;}};
+  const G=Object.create(null);const funcs=Object.create(null);let depth=0;
+  const fmt=v=>v instanceof PyF?fmtF(v.v):v===true?'True':v===false?'False':v===null||v===undefined?'None':typeof v==='object'&&v.range?`range(${v.range.join(', ')})`:String(v);
+  const tname=v=>typeof v==='number'?'szám':typeof v==='string'?'szöveg':typeof v==='boolean'?'logikai':'egyéb';
+  function ev(e,L){if(++ops>200000)throw new RobotErr('Túl sok lépés – valószínűleg végtelen ciklus. (Fut a while, de semmi sem változik?)');
+    switch(e.k){case 'num':case 'str':return e.v;
+      case 'name':{if(L&&!isG(L,e.v)){if(e.v in L)return L[e.v];if(L[LOC].has(e.v))throw new PyErr(unbound(e.v),e.ln);}if(e.v in G)return G[e.v];
+        if(ROBOT_FUNCS[e.v]||funcs[e.v])throw new PyErr(`A(z) „${e.v}” egy függvény – hívd meg zárójellel: ${e.v}()`,e.ln);
+        throw new PyErr(`Ismeretlen név: „${e.v}”. Elgépelted, vagy még nem adtál neki értéket?`,e.ln);}
+      case 'not':return !truthy(ev(e.a,L));case 'and':{const a=ev(e.a,L);return truthy(a)?ev(e.b,L):a;}
+      case 'or':{const a=ev(e.a,L);return truthy(a)?a:ev(e.b,L);}
+      case 'neg':{const a=ev(e.a,L);return a instanceof PyF?new PyF(-a.v):-num(a);}
+      case 'cmp':return cmpv(e.op,ev(e.a,L),ev(e.b,L),e.ln);
+      case 'cmpc':{let a=ev(e.xs[0],L);for(let k=0;k<e.ops.length;k++){const b=ev(e.xs[k+1],L);if(!cmpv(e.ops[k],a,b,e.ln))return false;a=b;}return true;}
+      case 'bin':return binop(e.op,ev(e.a,L),ev(e.b,L),e.ln);
+      case 'call':return call(e,L);}}
+  function num(v){if(v instanceof PyF)return v.v;if(typeof v==='boolean')return +v;if(typeof v!=='number')throw new RobotErr('Itt számot vártam, de '+tname(v)+' érkezett.');return v;}
+  const isNum=v=>typeof v==='number'||typeof v==='boolean'||v instanceof PyF;
+  function cmpv(op,a,b,ln){if(isNum(a)&&isNum(b)){a=num(a);b=num(b);}else if(op!=='=='&&op!=='!='&&typeof a!==typeof b)throw new PyErr(`Nem lehet összehasonlítani: ${tname(a)} és ${tname(b)}.`,ln);
+    switch(op){case '==':return a===b;case '!=':return a!==b;case '<':return a<b;case '>':return a>b;case '<=':return a<=b;case '>=':return a>=b;}}
+  const LOC=Symbol('loc'),GL=Symbol('gl');const isG=(L,n)=>L[GL].has(n);
+  const unbound=n=>`A(z) „${n}” a függvényen belül helyi változó, de még nincs értéke. Ha a függvényen kívüli (globális) változót akarod módosítani, írd a függvény elejére: global ${n}`;
+  function assigned(b,set){for(const s of b){if(s.k==='assign')set.add(s.name);if(s.k==='for')set.add(s.v);if(s.k!=='def'){if(s.body)assigned(s.body,set);if(s.orelse)assigned(s.orelse,set);}}return set;}
+  function globalsOf(b,set){for(const s of b){if(s.k==='global')s.names.forEach(n=>set.add(n));if(s.k!=='def'){if(s.body)globalsOf(s.body,set);if(s.orelse)globalsOf(s.orelse,set);}}return set;}
+  function binop(op,a,b,ln){
+    if(op==='+'&&(typeof a==='string'||typeof b==='string')){if(typeof a!==typeof b)throw new PyErr(`Szöveget és ${tname(typeof a==='string'?b:a)}ot nem lehet összeadni. Használd: str(...)`,ln);return a+b;}
+    if(op==='*'&&typeof a==='string'&&typeof b==='number')return a.repeat(b);
+    if(typeof a==='string'||typeof b==='string')throw new PyErr(`A(z) „${op}” művelet szövegre nem használható.`,ln);
+    const fl=a instanceof PyF||b instanceof PyF;a=num(a);b=num(b);let r;
+    if((op==='/'||op==='//'||op==='%')&&b===0)throw new PyErr('Nullával nem lehet osztani!',ln);
+    switch(op){case '+':r=a+b;break;case '-':r=a-b;break;case '*':r=a*b;break;case '**':r=a**b;break;
+      case '/':r=a/b;break;case '//':r=Math.floor(a/b);break;case '%':r=((a%b)+b)%b;break;}
+    return fl||op==='/'||(op==='**'&&b<0)?new PyF(r):r;}
+  function call(e,L){const args=e.args.map(a=>ev(a,L));const n=e.name;
+    if(ROBOT_FUNCS[n]){if(args.length)throw new PyErr(`A(z) ${n}() függvénynek nincs paramétere.`,e.ln);return R[ROBOT_FUNCS[n]]();}
+    if(funcs[n]){const f=funcs[n];if(args.length!==f.params.length)throw new PyErr(`A(z) ${n}() ${f.params.length} paramétert vár, de ${args.length} kapott.`,e.ln);
+      if(++depth>60)throw new RobotErr('Túl mély függvényhívás (rekurzió?).');const loc=Object.create(null);
+      if(!f._loc){f._gl=globalsOf(f.body,new Set());f._loc=assigned(f.body,new Set(f.params));f._gl.forEach(n=>f._loc.delete(n));}
+      loc[LOC]=f._loc;loc[GL]=f._gl;f.params.forEach((p,k)=>loc[p]=args[k]);
+      try{execB(f.body,loc);}catch(s){if(s instanceof Sig&&s.k==='ret'){depth--;return s.v;}throw s;}depth--;return null;}
+    switch(n){
+      case 'print':out.push(args.map(fmt).join(' '));snap('print');return null;
+      case 'range':{if(args.length<1||args.length>3)throw new PyErr('A range() 1–3 számot vár.',e.ln);args.forEach((a,k)=>{if(typeof a==='boolean')args[k]=+a;else if(typeof a!=='number'||!Number.isInteger(a))throw new PyErr('A range() csak egész számokkal működik (pl. range(5)).',e.ln);});
+        const r=args.length===1?[0,args[0],1]:[args[0],args[1],args[2]||1];if(r[2]===0)throw new PyErr('A range() lépésköze nem lehet 0.',e.ln);return {range:r};}
+      case 'abs':{const v=args[0];return v instanceof PyF?new PyF(Math.abs(v.v)):Math.abs(num(v));}
+      case 'min':case 'max':{if(!args.length)throw new PyErr(`A(z) ${n}() legalább egy értéket vár.`,e.ln);let best=args[0];for(const a of args)if(n==='min'?num(a)<num(best):num(a)>num(best))best=a;return best;}
+      case 'float':return new PyF(typeof args[0]==='string'?parseFloat(args[0]):num(args[0]));
+      case 'round':{const v=num(args[0]);if(args.length>1){const p=10**args[1];return new PyF(Math.round(v*p)/p);}return Math.round(v);}
+      case 'int':{const v=args[0];if(typeof v==='string'){const p=parseInt(v,10);if(isNaN(p))throw new PyErr('Ez a szöveg nem alakítható számmá.',e.ln);return p;}return Math.trunc(num(v));}
+      case 'str':return fmt(args[0]);case 'len':if(typeof args[0]==='string')return args[0].length;throw new PyErr('A len() itt csak szövegre működik.',e.ln);
+      case 'input':throw new PyErr('Az input() itt nem használható – a robot nem tud billentyűzetet olvasni.',e.ln);}
+    throw new PyErr(`Ismeretlen függvény: ${n}(). Nézd meg a Súgóban a parancsokat!`,e.ln);}
+  function truthy(v){if(v instanceof PyF)return v.v!==0;return !(v===false||v===null||v===0||v===''||v===undefined);}
+  function setv(n,v,L){if(L&&!isG(L,n))L[n]=v;else G[n]=v;}
+  function getv(n,L,ln){if(L&&!isG(L,n)){if(n in L)return L[n];throw new PyErr(unbound(n),ln);}if(n in G)return G[n];throw new PyErr(`A(z) „${n}” változónak még nincs értéke, ezért nem lehet módosítani. Adj neki kezdőértéket, pl.: ${n} = 0`,ln);}
+  function execB(b,L){for(const s of b){ref=s.ln;if(++ops>200000)throw new RobotErr('Túl sok lépés – valószínűleg végtelen ciklus.');
+    switch(s.k){
+      case 'expr':ev(s.e,L);break;case 'pass':break;
+      case 'assign':{const v=ev(s.e,L);if(s.op==='=')setv(s.name,v,L);else setv(s.name,binop(s.op.slice(0,-1),getv(s.name,L,s.ln),v,s.ln),L);break;}
+      case 'if':if(truthy(ev(s.cond,L)))execB(s.body,L);else execB(s.orelse,L);break;
+      case 'while':while(true){ref=s.ln;if(!truthy(ev(s.cond,L)))break;try{execB(s.body,L);}catch(g){if(g instanceof Sig&&g.k==='brk')break;if(g instanceof Sig&&g.k==='cnt')continue;throw g;}}break;
+      case 'rep':for(let k=0;k<s.n;k++){try{execB(s.body,L);}catch(g){if(g instanceof Sig&&g.k==='brk')break;if(g instanceof Sig&&g.k==='cnt')continue;throw g;}}break;
+      case 'for':{const it=ev(s.iter,L);if(!it||!it.range)throw new PyErr('A for ciklus ebben a játékban csak range(...)-dzsel működik, pl. for i in range(5):',s.ln);
+        const [a,b2,st]=it.range;for(let k=a;st>0?k<b2:k>b2;k+=st){setv(s.v,k,L);ref=s.ln;
+          try{execB(s.body,L);}catch(g){if(g instanceof Sig&&g.k==='brk')break;if(g instanceof Sig&&g.k==='cnt')continue;throw g;}}break;}
+      case 'def':if(ROBOT_FUNCS[s.name])throw new PyErr(`A(z) „${s.name}” név foglalt – ez a robot parancsa.`,s.ln);funcs[s.name]=s;break;
+      case 'ret':if(!L)throw new PyErr('A return csak függvényen belül állhat.',s.ln);throw new Sig('ret',s.e?ev(s.e,L):null);
+      case 'global':if(!L)break;break;
+      case 'break':throw new Sig('brk');case 'continue':throw new Sig('cnt');}}}
+  let err=null;
+  try{execB(ast,null);}catch(g){if(g instanceof Sig)err={msg:g.k==='ret'?'A return csak függvényen belül állhat.':'A break/continue csak cikluson belül állhat.',ref};
+    else if(g instanceof PyErr)err={msg:g.message,ref:g.ln??ref};else if(g instanceof RobotErr)err={msg:g.message,ref};else err={msg:'Belső hiba: '+g.message,ref};}
+  const atGoal=x===map.goal.x&&y===map.goal.y;const left=map.gifts.length-got.size;
+  return {frames,out,err,atGoal,left};
+}
+function evaluate(level,ast,maps){
+  const res=maps.map(m=>{const r=simulate(ast,m);let fail=null;
+    if(r.err)fail=r.err.msg;else if(!r.atGoal)fail='A robot nem ért célba – a program véget ért, mielőtt odaért volna.';
+    else if(r.left>0)fail=`Célba értél, de maradt még ${r.left} ajándék az úton.`;
+    else if(level.expectPrint){const want=level.expectPrint(m);const got=r.out.join('\n').trim();
+      if(got!==want)fail=got===''?`Célba értél, de nem írtad ki az eredményt. (Várt kiírás: ${want})`:`Célba értél, de a kiírt érték hibás: „${got}” (helyes: ${want}).`;}
+    r.fail=fail;return r;});
+  let reqFail=null;for(const q of level.require||[]){if(!astHas(ast,q)){reqFail=REQ_TXT[q];break;}}
+  return {res,ok:res.every(r=>!r.fail)&&!reqFail,reqFail,count:countStmts(ast)};
+}
+const REQ_TXT={def:'Ebben a pályában saját függvényt kell írnod (def).',param:'Ebben a pályában paraméteres függvényt kell írnod: def nev(n):',
+  while:'Ebben a pályában while ciklust kell használnod.',for:'Ebben a pályában for ciklust kell használnod.',print:'Ebben a pályában ki kell írnod az eredményt: print(...)',var:'Ebben a pályában változót kell használnod.'};
+
+// ---------------- Blokkok ----------------
+const BLOCKDEF={
+  elore:{label:'Előre',ico:'↑',cls:'b-move',py:'elore()'},hatra:{label:'Hátra',ico:'↓',cls:'b-back',py:'hatra()'},
+  balra:{label:'Balra fordul',ico:'↰',cls:'b-left',py:'balra()'},jobbra:{label:'Jobbra fordul',ico:'↱',cls:'b-right',py:'jobbra()'},
+  felvesz:{label:'Ajándékot felvesz',ico:'✦',cls:'b-pick',py:'felvesz()'},
+  ismet:{label:'Ismételd',ico:'⟳',cls:'b-loop',c:1},amig:{label:'Amíg',ico:'∞',cls:'b-while',c:1},
+  ha:{label:'Ha',ico:'?',cls:'b-if',c:1},hak:{label:'Ha … különben',ico:'⑂',cls:'b-if',c:2}};
+const CONDS=[{k:'nemcel',l:'nem értem célba',py:'not cel()'},{k:'szabad',l:'előttem szabad',py:'szabad()'},
+  {k:'nemszabad',l:'előttem akadály',py:'not szabad()'},{k:'balszabad',l:'balra szabad',py:'szabad_balra()'},
+  {k:'jobbszabad',l:'jobbra szabad',py:'szabad_jobbra()'},{k:'ajandek',l:'ajándék van itt',py:'ajandek()'},{k:'nemajandek',l:'nincs itt ajándék',py:'not ajandek()'}];
+let _bid=1;const newBid=()=>'b'+(_bid++);
+function mkBlock(t){const b={id:newBid(),t};if(t==='ismet')b.n=3;if(t==='amig')b.cond='nemcel';if(t==='ha'||t==='hak')b.cond='szabad';
+  if(BLOCKDEF[t].c)b.body=[];if(t==='hak')b.orelse=[];return b;}
+function blocksToAst(bl){return bl.map(b=>{const D=BLOCKDEF[b.t];
+  if(!D.c)return {k:'expr',e:{k:'call',name:D.py.slice(0,-2),args:[]},ln:b.id};
+  const cond=()=>parseExpr(CONDS.find(c=>c.k===b.cond).py);
+  if(b.t==='ismet')return {k:'rep',n:b.n,body:blocksToAst(b.body),ln:b.id};
+  if(b.t==='amig')return {k:'while',cond:cond(),body:blocksToAst(b.body),ln:b.id};
+  return {k:'if',cond:cond(),body:blocksToAst(b.body),orelse:b.t==='hak'?blocksToAst(b.orelse):[],ln:b.id};});}
+function blocksToPy(bl,ind=''){if(!bl.length)return ind+'pass\n';return bl.map(b=>{const D=BLOCKDEF[b.t];
+  if(!D.c)return ind+D.py+'\n';const c=b.cond&&CONDS.find(x=>x.k===b.cond).py;
+  if(b.t==='ismet')return ind+`for i in range(${b.n}):\n`+blocksToPy(b.body,ind+'    ');
+  if(b.t==='amig')return ind+`while ${c}:\n`+blocksToPy(b.body,ind+'    ');
+  let s=ind+`if ${c}:\n`+blocksToPy(b.body,ind+'    ');if(b.t==='hak')s+=ind+'else:\n'+blocksToPy(b.orelse,ind+'    ');return s;}).join('');}
+function astToBlocks(ast){return ast.map(s=>{
+  if(s.k==='expr'){const t=Object.keys(BLOCKDEF).find(k=>BLOCKDEF[k].py===s.e.name+'()');return Object.assign(mkBlock(t));}
+  if(s.k==='for'){const b=mkBlock('ismet');const r=s.iter.args;b.n=r[0].v;b.body=astToBlocks(s.body);return b;}
+  const ck=CONDS.find(c=>c.py===exprPy(s.cond)).k;
+  if(s.k==='while'){const b=mkBlock('amig');b.cond=ck;b.body=astToBlocks(s.body);return b;}
+  const b=mkBlock(s.orelse.length?'hak':'ha');b.cond=ck;b.body=astToBlocks(s.body);if(s.orelse.length)b.orelse=astToBlocks(s.orelse);return b;});}
+
+// ================== PÁLYÁK ==================
+const B1=['elore'],B2=['elore','hatra','balra','jobbra'],B3=[...B2,'felvesz'],B4=[...B3,'ismet'];
+const B5=['elore','balra','jobbra','felvesz','ismet','amig'],B6=[...B5,'ha','hak'];
+const RHR=`while not cel():
+    if szabad_jobbra():
+        jobbra()
+        elore()
+    elif szabad():
+        elore()
+    else:
+        balra()`;
+const FOLLOW=`while not cel():
+    if szabad():
+        elore()
+    elif szabad_balra():
+        balra()
+    else:
+        jobbra()`;
+const PYSTART=`# Írd ide a programod!
+# Parancsok: elore(), hatra(), balra(), jobbra(), felvesz()
+# Érzékelők: szabad(), szabad_balra(), szabad_jobbra(), ajandek(), cel()
+`;
+const DIFFS=[
+ {key:'konnyu',name:'Könnyű',sub:'Blokkprogramozás – szekvencia és ismétlés',missions:[
+  {title:'Első lépések',desc:'Szekvencia: az utasítások sorban, egymás után futnak le.',levels:[
+   {title:'Az első adventi gyertya',blocks:B1,target:2,maps:[parseMap(['#####','#S.G#','#####'],'E')],
+    story:'Napsugárváros főterén ma gyújtják meg az első adventi gyertyát. Robi, a város segítőrobotja ott áll a gyújtóval. Vezesd el a gyertyához!',
+    goal:'Juss el a gyertyához.',concept:'Szekvencia – a blokkok fentről lefelé, egymás után hajtódnak végre.',
+    hints:['Számold meg, hány mezőre van a gyertya a robottól.','Minden „Előre” blokk pontosan egy mezőt lép.'],sol:'elore()\nelore()'},
+   {title:'A fenyő bejárata',blocks:B2,target:5,maps:[parseMap(['#####','#S..#','###.#','###G#','#####'],'E')],
+    story:'A nagy karácsonyfához a kanyargós utcán át vezet az út. Robinak be kell fordulnia a sarkon.',
+    goal:'Kanyarodj be, és érj a gyertyához.',concept:'Fordulás – a Balra/Jobbra blokk helyben fordít 90°-ot, nem lép!',
+    hints:['A fordulás a robot saját nézőpontjából értendő: nézd meg, merre néz a szeme!','Két lépés előre, aztán fordulj jobbra, majd még két lépés.'],sol:'elore()\nelore()\njobbra()\nelore()\nelore()'},
+   {title:'Kanyargós utca',blocks:B2,target:11,maps:[parseMap(['#######','#S.####','##.####','##...##','####.G#','#######'],'E')],
+    story:'Az óváros utcái cikcakkban kanyarognak. Ne menj neki a házaknak!',
+    goal:'Kövesd az utat a gyertyáig.',concept:'Hosszabb szekvencia – tervezd meg előre az egész utat!',
+    hints:['Kapcsold be az „Útvonal” jelölést, és kövesd lépésről lépésre.','Előre, Jobbra, Előre, Előre, Balra, Előre, Előre, Jobbra, Előre, Balra, Előre.'],
+    sol:'elore()\njobbra()\nelore()\nelore()\nbalra()\nelore()\nelore()\njobbra()\nelore()\nbalra()\nelore()'},
+   {title:'Az első ajándék',blocks:B3,target:5,maps:[parseMap(['#######','#S.*.G#','#######'],'E')],
+    story:'Valaki elhagyott egy ajándékot az utcán. Robi vegye fel útközben!',
+    goal:'Vedd fel az ajándékot, és érj célba.',concept:'Új parancs: Ajándékot felvesz – csak akkor működik, ha a robot az ajándékon áll.',
+    hints:['Az ajándék a második mezőn van.','Előre, Előre, Felvesz, Előre, Előre.'],sol:'elore()\nelore()\nfelvesz()\nelore()\nelore()'},
+   {title:'Tolatás',blocks:B3,target:6,maps:[parseMap(['#######','#G..S*#','#######'],'E')],
+    story:'Az ajándék Robi előtt van, a gyertya viszont mögötte. Fordulgatás helyett tolass!',
+    goal:'Vedd fel az ajándékot, majd tolass vissza a gyertyához.',concept:'Új parancs: Hátra – a robot hátrafelé lép, de nem fordul meg.',
+    hints:['Előbb lépj egyet előre, és vedd fel az ajándékot.','Utána négyszer Hátra.'],sol:'elore()\nfelvesz()\nhatra()\nhatra()\nhatra()\nhatra()'}]},
+  {title:'Ismétlés',desc:'Ciklus: ugyanazt a részt többször végrehajtjuk.',levels:[
+   {title:'Hosszú sugárút',blocks:B4,target:2,maps:[parseMap(['###########','#S.......G#','###########'],'E')],
+    story:'A Fenyő sugárút nagyon hosszú. Nyolcszor egymás alá tenni ugyanazt? Van jobb megoldás!',
+    goal:'Érj a gyertyához legfeljebb 2 blokkal.',concept:'Ismételd blokk – a benne lévő blokkokat a megadott számszor futtatja.',
+    hints:['Tegyél be egy „Ismételd” blokkot, és állítsd a számot 8-ra.','Az Ismételd blokk belsejébe egy „Előre” kerül.'],sol:'for i in range(8):\n    elore()'},
+   {title:'Ajándéksor',blocks:B4,target:4,maps:[parseMap(['#########','#S*****G#','#########'],'E')],
+    story:'A vásár standjai előtt öt ajándék sorakozik. Mindet össze kell gyűjteni!',
+    goal:'Gyűjtsd össze mind az 5 ajándékot.',concept:'Több blokk is lehet a ciklusban: lépés + felvétel együtt ismétlődik.',
+    hints:['Mi az a két lépés, ami ötször ismétlődik?','Ismételd 5×: Előre, Felvesz. Utána még egy Előre.'],sol:'for i in range(5):\n    elore()\n    felvesz()\nelore()'},
+   {title:'Lépcső',blocks:B4,target:5,maps:[stairsMap(4)],
+    story:'A domboldalon lépcsőzetes utca vezet le a tóhoz.',
+    goal:'Menj le a lépcsőn 5 blokkal.',concept:'Mintakeresés – keresd meg az ismétlődő részt!',
+    hints:['Egy lépcsőfok: előre, fordulás, előre, visszafordulás.','Ismételd 4×: Előre, Jobbra, Előre, Balra.'],sol:'for i in range(4):\n    elore()\n    jobbra()\n    elore()\n    balra()'},
+   {title:'Körbe a háztömbön',blocks:B4,target:5,maps:[parseMap(['######','#S..*#','#.##.#','#.##.#','#H..*#','######'],'E')],
+    story:'A háztömb három sarkán egy-egy ajándék vár. Az utolsó sarkon ott a gyertya is.',
+    goal:'Járd körbe a háztömböt, gyűjtsd össze az ajándékokat.',concept:'Egymásba ágyazott ciklus – ciklus a ciklusban.',
+    hints:['Egy oldal: 3 lépés, felvétel, jobbra fordulás. Ez háromszor ismétlődik.','Ismételd 3× { Ismételd 3× {Előre}, Felvesz, Jobbra }'],
+    sol:'for i in range(3):\n    for j in range(3):\n        elore()\n    felvesz()\n    jobbra()'}]},
+  {title:'Díszítsd a várost',desc:'Gyakorlás: szekvencia és ciklus vegyesen.',levels:[
+   {title:'Kettős lépés',blocks:B4,target:5,maps:[parseMap(['##########','#S.*.*.*G#','##########'],'E')],
+    story:'Minden második lámpaoszlop alatt ajándék lapul.',goal:'Gyűjts össze minden ajándékot 5 blokkal.',concept:'A ciklusmag több lépésből állhat.',
+    hints:['Két lépés, egy felvétel – ez háromszor ismétlődik.','A ciklus után még egy lépés kell.'],sol:'for i in range(3):\n    elore()\n    elore()\n    felvesz()\nelore()'},
+   {title:'Ajándékos lépcső',blocks:B4,target:6,maps:[stairsMap(4,true)],
+    story:'A lépcső minden fokán ajándék vár.',goal:'Menj le a lépcsőn, és szedd fel az összes ajándékot.',concept:'Ciklus + felvétel a megfelelő pillanatban.',
+    hints:['Hol vannak az ajándékok: a lépcsőfok előtt vagy után?','Ismételd 4×: Előre, Felvesz, Jobbra, Előre, Balra.'],sol:'for i in range(4):\n    elore()\n    felvesz()\n    jobbra()\n    elore()\n    balra()'},
+   {title:'Két utca',blocks:B4,target:8,maps:[parseMap(['#########','#S..*####','####.####','####...*#','#######.#','#######G#','#########'],'E')],
+    story:'Két egyforma utcarészlet követi egymást, mindkettő végén ajándék.',goal:'Oldd meg legfeljebb 8 blokkal.',concept:'Nagyobb ismétlődő minta felismerése.',
+    hints:['Egy minta: 3 lépés, felvétel, jobbra, 2 lépés, balra.','Ismételd 2× { Ismételd 3× {Előre}, Felvesz, Jobbra, Ismételd 2× {Előre}, Balra }'],
+    sol:'for i in range(2):\n    for j in range(3):\n        elore()\n    felvesz()\n    jobbra()\n    for j in range(2):\n        elore()\n    balra()'}]}]},
+ {key:'nehez',name:'Nehéz',sub:'Blokkok feltétellel – a program több pályán is fusson!',missions:[
+  {title:'Amíg… (feltételes ciklus)',desc:'Nem tudjuk előre, hányszor kell ismételni.',levels:[
+   {title:'Ismeretlen sugárút',blocks:['elore','balra','jobbra','ismet','amig'],target:2,maps:[lineMap(3),lineMap(6),lineMap(9)],
+    story:'Ma este minden futtatásnál más hosszú az út! A programodnak mindhárom teszten működnie kell.',goal:'Érj célba mindhárom tesztpályán.',
+    concept:'Amíg ciklus – addig ismétel, amíg a feltétel igaz.',hints:['Az „Ismételd 6×” csak az egyik pályán jó. Mi a közös mindháromban?','Amíg [nem értem célba] { Előre }'],sol:'while not cel():\n    elore()'},
+   {title:'Fordulj a falnál',blocks:['elore','balra','jobbra','amig'],target:5,maps:[pathMap('E2 S2'),pathMap('E4 S4'),pathMap('E3 S3')],
+    story:'Az utca egy ház előtt befordul. Hogy meddig tart, azt nem tudjuk.',goal:'Menj a falig, fordulj, majd menj célba.',
+    concept:'Érzékelő: „előttem szabad” – igaz, ha a következő mező járható.',hints:['Az első szakaszon addig menj, amíg előtted szabad.','Amíg [előttem szabad] {Előre}, Jobbra, Amíg [nem értem célba] {Előre}'],
+    sol:'while szabad():\n    elore()\njobbra()\nwhile not cel():\n    elore()'},
+   {title:'Ajándékvadászat',blocks:['elore','balra','jobbra','felvesz','amig','ha'],target:4,maps:[lineMap(8,[2,3,6]),lineMap(6,[1,2,4]),lineMap(10,[3,5,7,8])],
+    story:'Az ajándékok minden pályán máshol vannak. Robinak minden mezőn meg kell néznie, van-e ott valami.',goal:'Gyűjts össze minden ajándékot mindhárom pályán.',
+    concept:'Elágazás: Ha [feltétel] – a belső blokkok csak akkor futnak, ha a feltétel igaz.',hints:['Minden lépés után nézd meg, van-e ajándék.','Amíg [nem értem célba] { Előre, Ha [ajándék van itt] {Felvesz} }'],
+    sol:'while not cel():\n    elore()\n    if ajandek():\n        felvesz()'},
+   {title:'Végtelen lépcső',blocks:['elore','balra','jobbra','ismet','amig'],target:5,maps:[stairsMap(2),stairsMap(4),stairsMap(6)],
+    story:'A lépcsőfokok száma tesztenként változik.',goal:'Juss le a lépcsőn mindhárom pályán.',concept:'Amíg ciklus egy összetett ciklusmaggal.',
+    hints:['Egy lépcsőfok mindig ugyanaz a 4 blokk.','Amíg [nem értem célba] {Előre, Jobbra, Előre, Balra}'],sol:'while not cel():\n    elore()\n    jobbra()\n    elore()\n    balra()'}]},
+  {title:'Elágazások',desc:'Ha–különben: a robot dönt a helyzet alapján.',levels:[
+   {title:'Kanyargó ösvény',blocks:['elore','balra','jobbra','amig','ha','hak'],target:6,maps:[pathMap('E3 S3 E2 N2 E2'),pathMap('S2 E4 N3 E2 S2'),pathMap('E2 N2 E3 S4 W2')],
+    story:'A parkon át kanyargó ösvény vezet, de minden teszten máshogy kanyarog.',goal:'Kövesd az ösvényt mindhárom pályán.',
+    concept:'Ha–különben: ha a feltétel igaz, az első ág fut, különben a második.',hints:['Ha előtted szabad, lépj. Ha nem, döntsd el, merre fordulj.','Amíg [nem cél] { Ha [előttem szabad] {Előre} különben { Ha [balra szabad] {Balra} különben {Jobbra} } }'],sol:FOLLOW},
+   {title:'Hótorlasz',blocks:['elore','balra','jobbra','amig','ha','hak'],target:11,maps:[twoLane(9,[4,7]),twoLane(11,[3,6,9]),twoLane(8,[5])],
+    story:'Éjjel leesett a hó, és hótorlaszok zárják el az alsó sávot. A felső sávon ki lehet kerülni őket.',goal:'Kerüld ki a torlaszokat, és érj célba.',
+    concept:'Az elágazás egyik ága egy hosszabb „kerülő” utasítássor.',hints:['Kerülés: Balra, Előre, Jobbra, Előre, Előre, Jobbra, Előre, Balra.','Amíg [nem cél] { Ha [előttem szabad] {Előre} különben {kerülés} }'],
+    sol:'while not cel():\n    if szabad():\n        elore()\n    else:\n        balra()\n        elore()\n        jobbra()\n        elore()\n        elore()\n        jobbra()\n        elore()\n        balra()'},
+   {title:'Ajándékos ösvény',blocks:B6,target:8,maps:[pathMap('E3 S3 E2 N2 E2',[2,5,9]),pathMap('S2 E4 N3 E2 S2',[1,4,8,12]),pathMap('E2 N2 E3 S4 W2',[3,6,11])],
+    story:'Az ösvényen ajándékok is vannak. Robinak követnie kell az utat, és közben gyűjtögetnie.',goal:'Kövesd az ösvényt, és szedj fel minden ajándékot.',
+    concept:'Több elágazás egy cikluson belül.',hints:['Minden körben előbb nézd meg, van-e ajándék, utána mozogj.','Amíg [nem cél] { Ha [ajándék] {Felvesz}, Ha [előttem szabad] {Előre} különben {Ha [balra szabad] {Balra} különben {Jobbra}} }'],
+    sol:'while not cel():\n    if ajandek():\n        felvesz()\n'+FOLLOW.split('\n').slice(1).join('\n')}]},
+  {title:'Mesterpróba',desc:'Labirintusok – a jobbkéz-szabály.',levels:[
+   {title:'Kis labirintus',blocks:B6,target:7,maps:[mazeMap(4,4,1),mazeMap(4,4,2),mazeMap(4,4,3)],
+    story:'A vidámpark jégpalota-útvesztőjében elveszett a gyertya. Három különböző útvesztő is van.',goal:'Találj ki mindhárom labirintusból.',
+    concept:'Jobbkéz-szabály: ha a jobb kezed mindig a falon tartod, minden (hurokmentes) útvesztőből kijutsz.',hints:['Ha jobbra szabad: fordulj jobbra és lépj. Különben ha előre szabad: lépj. Különben fordulj balra.','Amíg [nem cél] { Ha [jobbra szabad] {Jobbra, Előre} különben { Ha [előttem szabad] {Előre} különben {Balra} } }'],sol:RHR},
+   {title:'Nagy labirintus',blocks:B6,target:7,maps:[mazeMap(6,6,4),mazeMap(6,6,5),mazeMap(6,6,6)],
+    story:'A városi sövénylabirintus még nagyobb. Jó algoritmussal nem számít a méret!',goal:'Juss ki a nagy labirintusokból is.',concept:'Ugyanaz az algoritmus nagyobb bemenetre – ez az általánosítás.',
+    hints:['Az előző pálya megoldása itt is működik.','Jobbkéz-szabály: Jobbra szabad → Jobbra+Előre; különben Előre szabad → Előre; különben Balra.'],sol:RHR},
+   {title:'Labirintus ajándékokkal',blocks:B6,target:9,maps:[mazeMap(5,5,7,3),mazeMap(5,5,8,3),mazeMap(5,5,9,3)],
+    story:'A labirintus zsákutcáiba ajándékokat rejtettek.',goal:'Juss ki, és szedd fel az összes ajándékot.',concept:'Algoritmus kiegészítése egy plusz feltétellel.',
+    hints:['A jobbkéz-szabály bejárja a zsákutcákat is. Csak figyelni kell az ajándékokra.','A ciklus elejére: Ha [ajándék van itt] {Felvesz}.'],
+    sol:'while not cel():\n    if ajandek():\n        felvesz()\n'+RHR.split('\n').slice(1).join('\n')}]}]},
+ {key:'emelt',name:'Emelt',sub:'Python – függvények, változók, algoritmusok',missions:[
+  {title:'Python alapok',desc:'Szöveges programozás: for ciklus, függvények.',levels:[
+   {title:'Helló, Python!',py:1,target:5,maps:[pathMap('E5 S3')],
+    story:'Robi ma szövegesen kap utasításokat. A blokkokból Python lett!',goal:'Érj célba for ciklusokkal, 5 utasításból.',
+    concept:'for i in range(5): – a behúzott sorok ötször futnak le. A behúzás (4 szóköz) jelöli a ciklusmagot!',
+    hints:['for i in range(5):\n    elore()','Utána: jobbra(), majd egy újabb for ciklus 3-mal.'],sol:'for i in range(5):\n    elore()\njobbra()\nfor i in range(3):\n    elore()'},
+   {title:'Saját függvény',py:1,target:7,require:['def'],maps:[stairsMap(5)],
+    story:'Taníts Robinak egy új szót: „lepcsofok”!',goal:'Írj egy lepcsofok() függvényt, és használd ciklusban.',
+    concept:'def nev(): – saját függvény (eljárás). Egyszer írod meg, bárhányszor meghívhatod.',hints:['def lepcsofok():\n    elore()\n    jobbra()\n    elore()\n    balra()','Utána: for i in range(5):\n    lepcsofok()'],
+    sol:'def lepcsofok():\n    elore()\n    jobbra()\n    elore()\n    balra()\n\nfor i in range(5):\n    lepcsofok()'},
+   {title:'Paraméteres függvény',py:1,target:12,require:['param'],maps:[pathMap('E2 S4 E3 N2 E4')],
+    story:'Az utcaszakaszok különböző hosszúak. Egy függvény, ami megkapja, hány lépést tegyen?',goal:'Írj menj(n) függvényt, ami n lépést tesz előre.',
+    concept:'Paraméter: def menj(n): – a függvény hívásakor adjuk meg az értékét, pl. menj(4).',hints:['def menj(n):\n    for i in range(n):\n        elore()','menj(2), jobbra(), menj(4), balra(), menj(3), balra(), menj(2), jobbra(), menj(4)'],
+    sol:'def menj(n):\n    for i in range(n):\n        elore()\n\nmenj(2)\njobbra()\nmenj(4)\nbalra()\nmenj(3)\nbalra()\nmenj(2)\njobbra()\nmenj(4)'}]},
+  {title:'Változók és kiírás',desc:'Számlálás, összegzés, maradékos osztás.',levels:[
+   {title:'Ajándékszámláló',py:1,target:7,require:['print'],expectPrint:m=>String(m.gifts.length),maps:[lineMap(8,[2,3,6]),lineMap(6,[1,2,4,5]),lineMap(11,[3,4,8])],
+    story:'A Mikulás tudni szeretné, hány ajándékot talált Robi.',goal:'Gyűjtsd össze az ajándékokat, és a végén írd ki a darabszámot.',
+    concept:'Számlálás tétele: db = 0, majd minden találatnál db += 1. A végén print(db).',hints:['db = 0 a ciklus előtt, a felvétel után db += 1.','while not cel():\n    elore()\n    if ajandek():\n        felvesz()\n        db += 1\nprint(db)'],
+    sol:'db = 0\nwhile not cel():\n    elore()\n    if ajandek():\n        felvesz()\n        db += 1\nprint(db)'},
+   {title:'Ajándékmező',py:1,target:12,maps:[parseMap(['#######','S*****.','.*****.','.*****.','.*****.','G######'],'E')],
+    story:'A téren 4 sorban 20 ajándék áll. Robi kígyóvonalban szedi fel őket.',goal:'Gyűjtsd össze mind a 20 ajándékot legfeljebb 12 utasítással.',
+    concept:'Maradékos osztás: sor % 2 == 0 páros sorban igaz – így váltogathatod a fordulás irányát.',hints:['Külső ciklus a 4 sorra, belső az 5 ajándékra. A sor végén egy lépés + fordulás.','Ha sor % 2 == 0: jobbra(), elore(), jobbra()  különben: balra(), elore(), balra()'],
+    sol:'for sor in range(4):\n    for i in range(5):\n        elore()\n        felvesz()\n    elore()\n    if sor % 2 == 0:\n        jobbra()\n        elore()\n        jobbra()\n    else:\n        balra()\n        elore()\n        balra()'},
+   {title:'Mérd meg az utat!',py:1,target:9,require:['print','while'],expectPrint:m=>String(m._len),
+    maps:[['E3 S3 E2 N2 E2'],['S2 E4 N3 E2 S2'],['E2 N2 E3 S4 W2 S2']].map(([s])=>{const m=pathMap(s);m._len=pathPts(s).pts.length-1;return m;}),
+    story:'A városi tanács tudni szeretné, hány lépés az ösvény. Robi végigmegy rajta, és megszámolja.',goal:'Kövesd az ösvényt, és írd ki a megtett lépések számát.',
+    concept:'Számláló változó + útkövető algoritmus. A fordulás nem lépés!',hints:['Csak az elore() után növeld a számlálót.','lepes = 0 … if szabad(): elore(); lepes += 1 … print(lepes)'],
+    sol:'lepes = 0\nwhile not cel():\n    if szabad():\n        elore()\n        lepes += 1\n    elif szabad_balra():\n        balra()\n    else:\n        jobbra()\nprint(lepes)'}]},
+  {title:'Emelt szintű kihívások',desc:'Összetett algoritmusok, egymásba ágyazott ciklusok.',levels:[
+   {title:'Mellékutcák',py:1,target:12,maps:[alleyMap(9,[[2,2],[5,3],[7,1]]),alleyMap(10,[[3,3],[6,1]]),alleyMap(8,[[1,1],[3,2],[5,3],[7,2]])],
+    story:'A főutcából zsákutcák nyílnak balra, mindegyik végén egy ajándék. Hány zsákutca van, és milyen hosszúak? Mindig más!',goal:'Járd be az összes mellékutcát, és gyűjts össze minden ajándékot.',
+    concept:'Ciklus a cikluson belül: a mellékutcában oda-vissza egy while szabad() ciklussal mehetsz.',hints:['Minden lépés után: ha balra szabad, ott mellékutca van. Fordulj be, menj végig, vedd fel, fordulj meg, gyere vissza.',
+     'while not cel():\n    elore()\n    if szabad_balra():\n        balra()\n        while szabad():\n            elore()\n        felvesz()\n        balra()\n        balra()\n        while szabad():\n            elore()\n        balra()'],
+    sol:'while not cel():\n    elore()\n    if szabad_balra():\n        balra()\n        while szabad():\n            elore()\n        felvesz()\n        balra()\n        balra()\n        while szabad():\n            elore()\n        balra()'},
+   {title:'A nagy labirintus',py:1,target:9,maps:[mazeMap(7,7,11,4),mazeMap(7,7,12,4),mazeMap(7,7,13,4)],
+    story:'Az utolsó küldetés: a Mikulás-útvesztő. A zsákutcákban ajándékok, a végén a negyedik adventi gyertya.',goal:'Juss ki, és szedj fel minden ajándékot.',
+    concept:'A jobbkéz-szabály Pythonban: while + if/elif/else.',hints:['if szabad_jobbra(): jobbra(); elore()  elif szabad(): elore()  else: balra()','A ciklus elején: if ajandek(): felvesz()'],
+    sol:'while not cel():\n    if ajandek():\n        felvesz()\n'+RHR.split('\n').slice(1).join('\n')},
+   {title:'Gyertyagyújtás',py:1,target:11,require:['def','print'],expectPrint:m=>String(m._len),
+    maps:[['E4 S3 W2 S2 E5'],['S3 E3 N2 E3 S4'],['E2 S2 E2 S2 E2 N4 E2']].map(([s])=>{const m=pathMap(s);m._len=s.split(' ').length-1;return m;}),
+    story:'Az ösvény minden kanyarjában egy gyertyát kell meggyújtani. Hány kanyar van?',goal:'Kövesd az ösvényt, és írd ki a kanyarok (fordulások) számát. Használj saját függvényt!',
+    concept:'Függvény visszatérési értékkel vagy számláló – válaszd, amelyik tetszik!',hints:['Írj egy fordul() függvényt, ami eldönti, merre kell fordulni.','kanyar = 0 … else: fordul(); kanyar += 1 … print(kanyar)'],
+    sol:'def fordul():\n    if szabad_balra():\n        balra()\n    else:\n        jobbra()\n\nkanyar = 0\nwhile not cel():\n    if szabad():\n        elore()\n    else:\n        fordul()\n        kanyar += 1\nprint(kanyar)'}]}]}];
+// azonosítók
+DIFFS.forEach((D,di)=>{let n=0;D.missions.forEach((M,mi)=>M.levels.forEach(L=>{n++;L.id=D.key+'-'+n;L.num=n;L.diff=di;L.mission=mi;}));});
+const ALL_LEVELS=DIFFS.flatMap(D=>D.missions.flatMap(M=>M.levels));
+
+// Végtelen gyakorlás
+function practiceLevel(di,seed){const R=rng(seed);
+  if(di===0){const spec=randomPath(R,3+Math.floor(R()*2),1,4);const segs=spec.split(' ');
+    const target=segs.reduce((a,s)=>a+Math.min(+s.slice(1),2),0)+segs.length-1;
+    return {id:'gyak',practice:1,diff:0,title:'Gyakorló pálya',blocks:B4,target,maps:[pathMap(spec)],story:'Véletlenszerűen generált útvonal.',goal:'Érj célba minél kevesebb blokkal (Ismételd segít!).',concept:'Szekvencia + ismétlés',hints:['Bontsd egyenes szakaszokra az utat.','Minden egyenes szakasz: Ismételd N× {Előre}.'],sol:null};}
+  if(di===1){const maps=[0,1,2].map(()=>{const spec=randomPath(R,4+Math.floor(R()*3),2,4);const n=pathPts(spec).pts.length;const g=[];for(let i=1;i<n-1;i++)if(R()<.25)g.push(i);return pathMap(spec,g);});
+    return {id:'gyak',practice:1,diff:1,title:'Gyakorló ösvény',blocks:B6,target:8,maps,story:'Három véletlen ösvény ajándékokkal.',goal:'Kövesd az ösvényt, gyűjts össze minden ajándékot.',concept:'Útkövetés elágazásokkal',hints:['Ajándékellenőrzés, utána: ha szabad előre lépj, különben fordulj a szabad irányba.'],sol:'while not cel():\n    if ajandek():\n        felvesz()\n'+FOLLOW.split('\n').slice(1).join('\n')};}
+  const sz=5+Math.floor(R()*3);const maps=[0,1,2].map(()=>mazeMap(sz,sz,Math.floor(R()*1e9),2+Math.floor(R()*3)));
+  return {id:'gyak',practice:1,diff:2,py:1,title:'Gyakorló labirintus',target:9,maps,story:'Három véletlen labirintus, zsákutcákban ajándékokkal.',goal:'Juss ki mindhárom labirintusból, minden ajándékkal.',concept:'Jobbkéz-szabály',hints:['if ajandek(): felvesz() – utána jobbkéz-szabály.'],sol:'while not cel():\n    if ajandek():\n        felvesz()\n'+RHR.split('\n').slice(1).join('\n')};}
+
+// ================== IZOMETRIKUS MEGJELENÍTŐ ==================
+function hsh(x,y,s){let h=(Math.imul(x+101,374761393)+Math.imul(y+211,668265263)+Math.imul(s||0,1442695041))>>>0;h=Math.imul(h^(h>>>13),1274126177)>>>0;return ((h^(h>>>16))>>>0)/4294967296;}
+const WALLS=['#d6b48c','#c08d6c','#e2cfb0','#a98472','#cdb79a','#b9a7c4','#9fb4c8'],ROOFS=['#b3412f','#8c3b2b','#3f5f73','#9a5530','#6c3b55','#2f6a5a'],LIGHTS=['#ff5b4d','#ffd34d','#6be0ff','#8dff7a','#ff8ce0'];
+class Iso{
+  constructor(cv){this.cv=cv;this.ctx=cv.getContext('2d');this.z=1;this.fitZ=1;this.pan={x:0,y:0};this.pad=2;this.trailOn=true;
+    this.snow=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,v:.02+Math.random()*.04,w:Math.random()*6}));
+    this.st={fx:0,fy:0,ang:0,got:new Set(),trail:[],bump:0,lit:false,pick:0};this.onZoom=null;
+    const ro=new ResizeObserver(()=>this.resize());ro.observe(cv);this.ro=ro;this.resize();}
+  resize(){const r=this.cv.getBoundingClientRect();const dpr=Math.min(2,window.devicePixelRatio||1);this.W=r.width;this.H=r.height;
+    this.cv.width=Math.max(1,Math.round(r.width*dpr));this.cv.height=Math.max(1,Math.round(r.height*dpr));this.ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(this.map){const keep=this.z/this.fitZ;this.computeFit();this.z=this.fitZ*keep;}}
+  setMap(m,keepView){this.map=m;this.decor={};const p=this.pad;
+    for(let y=-p;y<m.h+p;y++)for(let x=-p;x<m.w+p;x++){const inside=x>=0&&y>=0&&x<m.w&&y<m.h;if(inside&&m.cells[y][x]==='.')continue;
+      const r=hsh(x,y,1);let t=r<.55?'house':r<.88?'tree':'lawn';
+      if(!inside&&r>.8)t='lawn';
+      const wk=(a,b)=>a>=0&&b>=0&&a<m.w&&b<m.h&&m.cells[b][a]==='.';const low=wk(x-1,y)||wk(x,y-1)||wk(x-1,y-1)||wk(x-2,y-1)||wk(x-1,y-2);
+      if(low&&t==='house'&&r>.3)t='tree';
+      this.decor[x+','+y]={t,low,h:low?.32+hsh(x,y,2)*.15:.55+hsh(x,y,2)*.7,wall:WALLS[Math.floor(hsh(x,y,3)*WALLS.length)],roof:ROOFS[Math.floor(hsh(x,y,4)*ROOFS.length)],s:hsh(x,y,5)};}
+    this.computeFit();if(!keepView){this.z=this.fitZ;this.pan={x:0,y:0};}this.reset();}
+  computeFit(){const m=this.map,p=this.pad;const cols=m.w+2,rows=m.h+2;const wpx=(cols+rows)*32,hpx=(cols+rows)*16+40;
+    this.fitZ=Math.max(.2,Math.min(this.W/wpx,this.H/hpx)*1.18);}
+  reset(){const s=this.map.start;Object.assign(this.st,{fx:s.x,fy:s.y,ang:s.d*90,got:new Set(),trail:[[s.x,s.y]],bump:0,lit:false,pick:0,crash:0});}
+  P(x,y){const m=this.map,tw=32*this.z,th=16*this.z;const cx=(m.w-1)/2,cy=(m.h-1)/2;
+    return [this.W/2+this.pan.x+((x-cx)-(y-cy))*tw,this.H/2+this.pan.y+((x-cx)+(y-cy))*th+8*this.z];}
+  diamond(x,y,f){const c=this.ctx,[px,py]=this.P(x,y),tw=32*this.z,th=16*this.z;c.beginPath();c.moveTo(px,py-th*f);c.lineTo(px+tw*f,py);c.lineTo(px,py+th*f);c.lineTo(px-tw*f,py);c.closePath();}
+  draw(t){const c=this.ctx,m=this.map;if(!m)return;const z=this.z,p=this.pad;
+    const g=c.createLinearGradient(0,0,0,this.H);g.addColorStop(0,'#08101f');g.addColorStop(1,'#13233d');c.fillStyle=g;c.fillRect(0,0,this.W,this.H);
+    // talaj
+    for(let y=-p;y<m.h+p;y++)for(let x=-p;x<m.w+p;x++){const d=this.decor[x+','+y];this.diamond(x,y,1.002);
+      if(!d){c.fillStyle=(x+y)%2?'#3b4558':'#394356';c.fill();this.diamond(x,y,.86);c.strokeStyle='rgba(255,255,255,.05)';c.lineWidth=1;c.stroke();}
+      else{const v=hsh(x,y,9);c.fillStyle=d.t==='lawn'?(v<.5?'#dfe8f2':'#d4dfec'):(v<.5?'#c9d6e4':'#c2cfdf');c.fill();}}
+    // célgyűrű
+    const G=m.goal,[gx,gy]=this.P(G.x,G.y);const pulse=.6+.25*Math.sin(t/300);
+    c.save();c.translate(gx,gy);c.scale(1,.5);c.beginPath();c.arc(0,0,22*z*pulse+6*z,0,7);c.strokeStyle='rgba(246,194,77,.85)';c.lineWidth=3*z;c.stroke();
+    c.beginPath();c.arc(0,0,12*z,0,7);c.fillStyle='rgba(226,81,59,.55)';c.fill();c.restore();
+    // útvonal
+    if(this.trailOn&&this.st.trail.length>1){c.beginPath();this.st.trail.forEach(([x,y],i)=>{const [a,b]=this.P(x,y);i?c.lineTo(a,b):c.moveTo(a,b);});
+      const [ax,ay]=this.P(this.st.fx,this.st.fy);c.lineTo(ax,ay);c.strokeStyle='rgba(246,194,77,.75)';c.lineWidth=Math.max(2,4*z);c.setLineDash([6*z,6*z]);c.lineCap='round';c.stroke();c.setLineDash([]);}
+    // tárgyak mélység szerint
+    const L=[];
+    const [rx,ry]=this.P(this.st.fx,this.st.fy),rd=this.st.fx+this.st.fy;
+    for(const k in this.decor){const d=this.decor[k];if(d.t==='lawn')continue;const [x,y]=k.split(',').map(Number);
+      const [ox,oy]=this.P(x,y);const fade=x+y>rd&&Math.abs(ox-rx)<44*z&&oy-ry<70*z&&oy>ry;
+      L.push([x+y,()=>{if(fade)this.ctx.globalAlpha=.3;d.t==='house'?this.house(x,y,d,t):this.tree(x,y,d,t);this.ctx.globalAlpha=1;}]);}
+    for(const gf of m.gifts){const k=gf.x+','+gf.y;if(!this.st.got.has(k))L.push([gf.x+gf.y+.1,()=>this.gift(gf.x,gf.y,t)]);}
+    L.push([G.x+G.y+.2,()=>this.candle(G.x,G.y,t)]);
+    L.push([this.st.fx+this.st.fy+.3,()=>this.robot(t)]);
+    L.sort((a,b)=>a[0]-b[0]);for(const [,f] of L)f();
+    // hó
+    c.fillStyle='rgba(255,255,255,.75)';for(const s of this.snow){s.y+=s.v*.016*(1+z*.2);if(s.y>1.05){s.y=-.05;s.x=Math.random();}
+      const x=(s.x+Math.sin(t/1000+s.w)*.01)*this.W;c.beginPath();c.arc(x,s.y*this.H,s.r,0,7);c.fill();}}
+  house(x,y,d,t){const c=this.ctx,z=this.z,[px,py]=this.P(x,y),hw=28*z,hh=14*z,H=d.h*34*z,rh=(14+d.s*10)*z;
+    const Lp=[px-hw,py],B=[px,py+hh],R=[px+hw,py],T=[px,py-hh];const up=p=>[p[0],p[1]-H];
+    const poly=(pts,f)=>{c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fillStyle=f;c.fill();};
+    poly([Lp,B,up(B),up(Lp)],shade(d.wall,-.22));poly([B,R,up(R),up(B)],shade(d.wall,-.05));
+    // ablakok
+    const win=(A,Bq,u,v,w,hgt,lit)=>{const pt=(uu,vv)=>[A[0]+(Bq[0]-A[0])*uu,A[1]+(Bq[1]-A[1])*uu-H*vv];
+      c.beginPath();const a=pt(u,v),b=pt(u+w,v),cc=pt(u+w,v+hgt),dd=pt(u,v+hgt);c.moveTo(...a);c.lineTo(...b);c.lineTo(...cc);c.lineTo(...dd);c.closePath();
+      c.fillStyle=lit?'#ffd36b':'#263247';c.fill();if(lit){c.shadowColor='#ffb63b';c.shadowBlur=8*z;c.fill();c.shadowBlur=0;}};
+    const lit1=hsh(x,y,6)<.75,lit2=hsh(x,y,7)<.6;
+    win(Lp,B,.18,.4,.22,.3,lit1);win(Lp,B,.6,.4,.22,.3,lit2);
+    if(d.s<.5){win(B,R,.38,0,.24,.45,false);}else{win(B,R,.2,.4,.22,.3,lit2);}win(B,R,.62,.4,.2,.3,lit1);
+    // tető
+    const k=1.14,ap=[px,py-H-rh],e=q=>[px+(q[0]-px)*k,py-H+(q[1]-py)*k];
+    poly([e(T),e(Lp),ap],shade(d.roof,-.1));poly([e(R),e(T),ap],shade(d.roof,-.05));
+    poly([e(Lp),e(B),ap],shade(d.roof,-.25));poly([e(B),e(R),ap],d.roof);
+    // hó a tetőn
+    c.beginPath();const sn=(q)=>[ap[0]+(q[0]-ap[0])*.38,ap[1]+(q[1]-ap[1])*.38];c.moveTo(...ap);c.lineTo(...sn(e(Lp)));c.lineTo(...sn(e(B)));c.lineTo(...sn(e(R)));c.closePath();c.fillStyle='rgba(240,246,255,.9)';c.fill();
+    // fényfüzér
+    if(d.s>.35){const edge=[e(Lp),e(B),e(R)];for(let i=0;i<2;i++)for(let j=1;j<6;j++){const a=edge[i],b=edge[i+1],u=j/6;
+      const blink=Math.sin(t/400+j+i*3+x)>-.3;c.fillStyle=blink?LIGHTS[(j+i+x+y)%LIGHTS.length]:'#555';c.beginPath();c.arc(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u+2*z,1.7*z,0,7);c.fill();}}}
+  tree(x,y,d,t){const c=this.ctx,z=this.z,[px,py]=this.P(x,y),s=(d.low?.55+d.s*.2:.75+d.s*.45)*z;
+    c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(px,py,14*s,7*s,0,0,7);c.fill();
+    c.fillStyle='#5b3b26';c.fillRect(px-2.5*s,py-8*s,5*s,9*s);
+    for(let i=0;i<3;i++){const by=py-6*s-i*12*s,w=(17-i*4.5)*s,h=20*s;
+      c.beginPath();c.moveTo(px,by-h);c.lineTo(px+w,by);c.lineTo(px-w,by);c.closePath();c.fillStyle=i%2?'#1f5d3c':'#256b45';c.fill();
+      c.beginPath();c.moveTo(px,by-h);c.lineTo(px+w*.35,by-h*.65);c.lineTo(px-w*.35,by-h*.65);c.closePath();c.fillStyle='#eef4fb';c.fill();}
+    if(d.s>.45)for(let j=0;j<6;j++){const a=hsh(x,y,20+j);const ly=py-8*s-a*34*s,lx=px+(hsh(x,y,30+j)-.5)*(1-a*.8)*26*s;
+      c.fillStyle=Math.sin(t/350+j*2+x)>0?LIGHTS[j%5]:'#333';c.beginPath();c.arc(lx,ly,1.6*z,0,7);c.fill();}}
+  gift(x,y,t){const c=this.ctx,z=this.z,[px,py0]=this.P(x,y),py=py0-3*z-Math.abs(Math.sin(t/380+x))*4*z,w=10*z,h=5*z,H=10*z;
+    c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(px,py0,11*z,5.5*z,0,0,7);c.fill();
+    const poly=(pts,f)=>{c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fillStyle=f;c.fill();};
+    poly([[px-w,py],[px,py+h],[px,py+h-H],[px-w,py-H]],'#b8352a');poly([[px,py+h],[px+w,py],[px+w,py-H],[px,py+h-H]],'#e14a3a');
+    poly([[px-w,py-H],[px,py+h-H],[px+w,py-H],[px,py-h-H]],'#ff6a55');
+    c.strokeStyle='#ffd34d';c.lineWidth=2*z;c.beginPath();c.moveTo(px-w/2,py-H-h/2);c.lineTo(px+w/2,py-H+h/2);c.moveTo(px+w/2,py-H-h/2);c.lineTo(px-w/2,py-H+h/2);
+    c.moveTo(px-w/2,py+h/2);c.lineTo(px-w/2,py+h/2-H);c.moveTo(px+w/2,py+h/2);c.lineTo(px+w/2,py+h/2-H);c.stroke();
+    c.fillStyle='#ffd34d';c.beginPath();c.ellipse(px-3*z,py-H-3*z,3*z,2*z,-.5,0,7);c.ellipse(px+3*z,py-H-3*z,3*z,2*z,.5,0,7);c.fill();}
+  candle(x,y,t){const c=this.ctx,z=this.z,[px,py]=this.P(x,y),w=6*z,H=24*z;
+    c.fillStyle='#2b5a3a';c.beginPath();c.ellipse(px,py,14*z,7*z,0,0,7);c.fill();
+    c.fillStyle='#c63b2c';c.fillRect(px-w,py-H,w*2,H);c.fillStyle='#e45b48';c.fillRect(px-w,py-H,w*.8,H);
+    c.fillStyle='#ef6b57';c.beginPath();c.ellipse(px,py-H,w,w*.45,0,0,7);c.fill();
+    c.strokeStyle='#222';c.lineWidth=1.5*z;c.beginPath();c.moveTo(px,py-H);c.lineTo(px,py-H-4*z);c.stroke();
+    if(this.st.lit){const f=1+.15*Math.sin(t/90);const gr=c.createRadialGradient(px,py-H-8*z,1,px,py-H-8*z,40*z);gr.addColorStop(0,'rgba(255,200,80,.55)');gr.addColorStop(1,'rgba(255,200,80,0)');
+      c.fillStyle=gr;c.beginPath();c.arc(px,py-H-8*z,40*z,0,7);c.fill();
+      c.fillStyle='#ffb52e';c.beginPath();c.ellipse(px,py-H-9*z,3.6*z,8*z*f,0,0,7);c.fill();c.fillStyle='#fff3b0';c.beginPath();c.ellipse(px,py-H-7*z,1.8*z,4*z*f,0,0,7);c.fill();}}
+  robot(t){const c=this.ctx,z=this.z,S=this.st;let [px,py]=this.P(S.fx,S.fy);const a=S.ang*Math.PI/180;const dx=Math.sin(a),dy=-Math.cos(a);
+    const sx=(dx-dy),sy=(dx+dy)/2,nl=Math.hypot(sx,sy)||1,ux=sx/nl,uy=sy/nl;
+    if(S.bump){const b=Math.sin(S.bump*Math.PI)*6*z;px+=ux*b;py+=uy*b;}
+    if(S.crash){px+=Math.sin(t/30)*2*z;}
+    const bob=Math.sin(t/220)*1.5*z,r=12*z;
+    // irányjelző a talajon
+    c.fillStyle='rgba(246,194,77,.9)';c.beginPath();const tx=px+ux*24*z,ty=py+uy*24*z;c.moveTo(tx+ux*7*z,ty+uy*7*z);c.lineTo(tx-uy*6*z*2,ty+ux*6*z*.5);c.lineTo(tx+uy*6*z*2,ty-ux*6*z*.5);c.closePath();c.fill();
+    c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(px,py,15*z,7.5*z,0,0,7);c.fill();
+    const by=py-6*z+bob;
+    // kerék/talp
+    c.fillStyle='#24384f';c.beginPath();c.ellipse(px,by,r,r*.5,0,0,7);c.fill();
+    c.fillStyle='#2fa58f';c.fillRect(px-r,by-18*z,r*2,18*z);c.beginPath();c.ellipse(px,by,r,r*.5,0,0,Math.PI);c.fill();
+    c.fillStyle='#3cc2aa';c.beginPath();c.ellipse(px,by-18*z,r,r*.5,0,0,7);c.fill();
+    // fej
+    const hy=by-24*z;c.fillStyle='#e8eef6';c.beginPath();c.ellipse(px,hy,r*.95,r*.8,0,0,7);c.fill();
+    c.fillStyle='#e2513b';c.fillRect(px-r*.95,hy+2*z,r*1.9,3*z);
+    if(uy>-.35){const ex=px+ux*r*.45,ey=hy+uy*r*.35;c.fillStyle='#0c1626';c.beginPath();c.ellipse(ex,ey,r*.62,r*.36,0,0,7);c.fill();
+      c.fillStyle='#f6c24d';const px2=-uy,py2=ux*.5;for(const s of [-1,1]){c.beginPath();c.arc(ex+px2*s*r*.28,ey+py2*s*r*.28,2.3*z,0,7);c.fill();}}
+    c.strokeStyle='#9fb2c8';c.lineWidth=2*z;c.beginPath();c.moveTo(px,hy-r*.75);c.lineTo(px,hy-r*1.35);c.stroke();
+    c.fillStyle=Math.sin(t/250)>0?'#e2513b':'#ff8a6b';c.beginPath();c.arc(px,hy-r*1.45,3*z,0,7);c.fill();
+    if(S.pick>0){c.fillStyle=`rgba(255,215,90,${S.pick})`;for(let i=0;i<6;i++){const an=i/6*6.28+t/300;c.beginPath();c.arc(px+Math.cos(an)*20*z,hy-10*z+Math.sin(an)*10*z,2.5*z,0,7);c.fill();}}}
+}
+function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return `rgb(${f(r)},${f(g)},${f(b)})`;}
+
+// ================== FELÜLET ==================
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='kodkaland.v1';let save={stars:{},sol:{},code:{},unlock:false,diff:0,prac:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)save=Object.assign(save,s);}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}};
+const SPEEDS=[.5,1,2,4,8];
+let cur=null,iso=null,prog=[],selSlot={pid:null,arm:'body'},pyView=false,vIdx=0,result=null,player=null,hintStep=0;
+
+
+// ---------- Hang (Web Audio, fájlok nélkül) ----------
+if(save.snd===undefined)save.snd=true;if(save.mus===undefined)save.mus=false;
+const SND={c:null};
+function actx(){try{if(!SND.c){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;const c=new C();SND.c=c;
+  SND.m=c.createGain();SND.m.gain.value=.55;SND.m.connect(c.destination);SND.mg=c.createGain();SND.mg.gain.value=0;SND.mg.connect(SND.m);
+  const len=c.sampleRate*.3,nb=c.createBuffer(1,len,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;SND.nb=nb;}
+  if(SND.c.state==='suspended')SND.c.resume();return SND.c;}catch(e){return null;}}
+function tone(f,t0,dur,o){o=o||{};const c=SND.c,os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t0);
+  if(o.slide)os.frequency.exponentialRampToValueAtTime(o.slide,t0+dur);const v=o.vol||.2;
+  g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+(o.att||.006));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  os.connect(g);g.connect(o.out||SND.m);os.start(t0);os.stop(t0+dur+.03);}
+function bell(f,t0,dur,vol,out){tone(f,t0,dur,{vol,out});tone(f*2.01,t0,dur*.6,{vol:vol*.3,out});tone(f*3.98,t0,dur*.3,{vol:vol*.12,out});}
+function noise(t0,dur,vol){const c=SND.c,s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();s.buffer=SND.nb;f.type='lowpass';f.frequency.value=900;
+  g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(f);f.connect(g);g.connect(SND.m);s.start(t0);s.stop(t0+dur);}
+const NF={C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880,C6:1046.5,C4:261.63,G4:392,E4:329.63};
+function sfx(k){if(!save.snd)return;const c=actx();if(!c)return;const t=c.currentTime+.01;
+  switch(k){
+    case 'step':tone(620,t,.07,{type:'triangle',vol:.1});tone(930,t+.02,.05,{type:'sine',vol:.04});break;
+    case 'back':tone(470,t,.08,{type:'triangle',vol:.1});break;
+    case 'turn':tone(420,t,.08,{type:'triangle',vol:.08,slide:600});break;
+    case 'pick':[1318.5,1661.2,1975.5,2637].forEach((f,i)=>bell(f,t+i*.06,.6,.12));break;
+    case 'bump':tone(150,t,.28,{type:'sawtooth',vol:.18,slide:45});noise(t,.18,.35);break;
+    case 'print':tone(1200,t,.04,{type:'square',vol:.04});tone(1600,t+.05,.04,{type:'square',vol:.04});break;
+    case 'add':tone(500,t,.06,{type:'triangle',vol:.09,slide:760});break;
+    case 'del':tone(600,t,.08,{type:'triangle',vol:.08,slide:300});break;
+    case 'fail':tone(392,t,.2,{type:'triangle',vol:.16});tone(311,t+.2,.4,{type:'triangle',vol:.16});break;
+    case 'win':{const mel=[['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4]];let x=t;const b=.15;
+      for(const [n,l] of mel){bell(NF[n],x,Math.max(.35,l*b*1.6),.16);x+=l*b;}
+      bell(NF.C4,x-4*b,1.2,.1);bell(NF.G4,x-4*b,1.2,.07);bell(NF.C6,x-4*b+.1,1,.05);break;}}}
+// háttérzene: saját, csengettyűs akkordfelbontás (C – Am – F – G)
+const CH=[[261.63,329.63,392,523.25],[220,261.63,329.63,440],[174.61,220,261.63,349.23],[196,246.94,293.66,392]];
+const PAT=[0,1,2,3,2,1,2,1];const MEL=[[659.25,0],[0,0],[587.33,0],[523.25,0],[523.25,0],[0,0],[587.33,0],[493.88,0]];
+let musT=0,musI=0,musTimer=null;
+function musicOn(){const c=actx();if(!c)return;SND.mg.gain.cancelScheduledValues(c.currentTime);SND.mg.gain.setTargetAtTime(.5,c.currentTime,.4);
+  if(musTimer)return;musT=c.currentTime+.1;musI=0;const e=.32;
+  musTimer=setInterval(()=>{while(musT<c.currentTime+.6){const bar=Math.floor(musI/8)%4,st=musI%8;
+      bell(CH[bar][PAT[st]],musT,1.1,.06,SND.mg);if(st===0){tone(CH[bar][0]/2,musT,e*7.5,{vol:.07,att:.08,out:SND.mg});}
+      const mi=Math.floor(musI/8)%8;if(st===0||st===4){const m=[[659.25,587.33],[523.25,523.25],[523.25,587.33],[587.33,493.88],[783.99,698.46],[659.25,523.25],[698.46,659.25],[587.33,587.33]][mi][st/4];bell(m,musT+.01,1.4,.05,SND.mg);}
+      musT+=e;musI++;}},150);}
+function musicOff(){if(!SND.c)return;SND.mg.gain.setTargetAtTime(0,SND.c.currentTime,.25);clearInterval(musTimer);musTimer=null;}
+function updSndBtns(){$('#sndBtn').setAttribute('aria-pressed',save.snd);$('#musBtn').setAttribute('aria-pressed',save.mus);}
+$('#sndBtn').onclick=()=>{save.snd=!save.snd;store();updSndBtns();if(save.snd){SND.unlocked=false;unlockAudio();sfx('add');}else if(!save.mus&&silentEl)silentEl.pause();};
+$('#musBtn').onclick=()=>{save.mus=!save.mus;store();updSndBtns();if(save.mus){SND.unlocked=false;unlockAudio();musicOn();}else{musicOff();if(!save.snd&&silentEl)silentEl.pause();}};
+// Mobil feloldás: az első (és minden további) érintésnél elindítjuk/folytatjuk a hangot
+let silentEl=null;
+function silentWav(){const sr=8000,n=sr/2,buf=new ArrayBuffer(44+n*2),v=new DataView(buf);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  let s='';const b=new Uint8Array(buf);for(let i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return 'data:audio/wav;base64,'+btoa(s);}
+function unlockAudio(){if(!save.snd&&!save.mus)return;
+  try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';}catch(e){}
+  const c=actx();if(!c)return;
+  if(!SND.unlocked){try{const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0);}catch(e){}
+    // iOS: egy néma, ismétlődő <audio> „lejátszás” módba kapcsolja a hangot, így a némító kapcsoló nem némítja el
+    try{if(!silentEl){silentEl=new Audio(silentWav());silentEl.loop=true;silentEl.volume=0.01;silentEl.setAttribute('playsinline','');}const p=silentEl.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+    SND.unlocked=true;}
+  if(c.state!=='running'){const p=c.resume();if(p&&p.catch)p.catch(()=>{});}}
+['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!SND.c)return;if(document.hidden)SND.c.suspend();else if(save.mus||save.snd){const p=SND.c.resume();if(p&&p.catch)p.catch(()=>{});}if(silentEl){document.hidden?silentEl.pause():(SND.unlocked&&silentEl.play().catch(()=>{}));}});
+// ---------- Kezdőlap ----------
+function totalStars(){return Object.values(save.stars).reduce((a,b)=>a+b,0);}
+function updTop(){const done=ALL_LEVELS.filter(l=>save.stars[l.id]).length;$('#pTxt').textContent=`${done} / ${ALL_LEVELS.length} pálya kész`;
+  $('#pBar').style.width=(done/ALL_LEVELS.length*100)+'%';$('#pStar').textContent=`${totalStars()} / ${ALL_LEVELS.length*3} ★`;}
+function unlocked(L){if(save.unlock)return true;const D=DIFFS[L.diff];const list=D.missions.flatMap(m=>m.levels);const i=list.indexOf(L);return i===0||!!save.stars[list[i-1].id];}
+function starStr(n){return '★'.repeat(n)+`<span class="e">${'★'.repeat(3-n)}</span>`;}
+function renderHome(){updTop();const di=save.diff;
+  $('#dTabs').innerHTML=DIFFS.map((D,i)=>`<button class="tab" role="tab" aria-selected="${i===di}" data-d="${i}"><strong>${D.name}</strong><small>${D.sub}</small></button>`).join('');
+  const D=DIFFS[di];let html='';
+  D.missions.forEach((M,mi)=>{html+=`<section class="mis"><h2>${mi+1}. küldetés: ${esc(M.title)} <small>${esc(M.desc)}</small></h2><div class="lv">`+
+    M.levels.map(L=>{const ok=unlocked(L),s=save.stars[L.id]||0;return `<button class="card ${ok?'':'lock'} ${s?'done':''}" data-id="${L.id}" ${ok?'':'aria-disabled="true"'}>
+      <span class="n">${String(L.num).padStart(2,'0')}</span><h3>${esc(L.title)}</h3><small style="color:var(--mut)">${L.py?'Python':'Blokk'} · ${L.maps.length>1?L.maps.length+' teszt':'1 pálya'}</small>
+      <span class="st">${ok?starStr(s):'Zárolva'}</span></button>`;}).join('')+'</div></section>';});
+  html+=`<section class="mis"><h2>Végtelen gyakorlás <small>Minden kattintásra új, véletlen pálya. Eddig megoldva: ${save.prac||0}</small></h2><div class="lv">
+    <button class="card prac" data-prac="${di}"><span class="n">∞</span><h3>${['Véletlen útvonal','Véletlen ösvények','Véletlen labirintusok'][di]}</h3><small style="color:var(--mut)">${['Blokk – szekvencia, ismétlés','Blokk – feltételek, 3 teszt','Python – algoritmus, 3 teszt'][di]}</small><span class="st">Új pálya →</span></button></div></section>`;
+  $('#missions').innerHTML=html;$('#unl').setAttribute('aria-checked',save.unlock);}
+$('#dTabs').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;save.diff=+b.dataset.d;store();renderHome();};
+$('#missions').onclick=e=>{const b=e.target.closest('.card');if(!b)return;
+  if(b.dataset.prac!==undefined){openLevel(practiceLevel(+b.dataset.prac,Math.floor(Math.random()*1e9)));return;}
+  const L=ALL_LEVELS.find(l=>l.id===b.dataset.id);if(!unlocked(L)){modal(`<h2>Még zárolva</h2><p>Előbb oldd meg az előző pályát – vagy kapcsold be a tanári módot az oldal alján.</p><div class="row"><button class="btn gold" data-close>Rendben</button></div>`);return;}openLevel(L);};
+$('#unl').onclick=()=>{save.unlock=!save.unlock;store();renderHome();};
+$('#resetAll').onclick=()=>modal(`<h2>Haladás törlése?</h2><p>Minden csillag és mentett program törlődik ezen a gépen.</p><div class="row"><button class="btn" data-close>Mégse</button><button class="btn red" id="doReset">Törlés</button></div>`,()=>{$('#doReset').onclick=()=>{save={stars:{},sol:{},code:{},unlock:false,diff:save.diff,prac:0,snd:save.snd,mus:save.mus};store();closeModal();renderHome();};});
+$('#contBtn').onclick=()=>{const L=ALL_LEVELS.find(l=>l.diff===save.diff&&!save.stars[l.id]&&unlocked(l))||ALL_LEVELS.find(l=>!save.stars[l.id]&&unlocked(l))||ALL_LEVELS[0];openLevel(L);};
+$('#howBtn').onclick=()=>modal(`<h2>Hogyan működik?</h2>
+  <p><b>1.</b> Válassz szintet: <b>Könnyű</b> (blokkok), <b>Nehéz</b> (blokkok feltételekkel, több tesztpályán) vagy <b>Emelt</b> (Python).</p>
+  <p><b>2.</b> Rakd össze a programot: húzd a blokkokat a jobb oldalra, vagy koppints rájuk. Pythonban gépeld be a kódot.</p>
+  <p><b>3.</b> Nyomd meg az <b>Indulás</b> gombot. A robot végrehajtja a programot; a futó sor kiemelődik.</p>
+  <p><b>4.</b> Csillagok: 3★ ha a blokkok/utasítások száma legfeljebb a cél, 2★ ha legfeljebb 2-vel több. A <b>Segítség</b> gomb tippeket ad; a megoldás betöltése után legfeljebb 1★ jár.</p>
+  <p>A haladás ebben a böngészőben mentődik.</p><div class="row"><button class="btn gold" data-close>Kezdjük!</button></div>`);
+
+// hero animáció
+let hero=null;
+function initHero(){const cv=$('#heroCv');hero=new Iso(cv);hero.pad=3;const m=mazeMap(9,4,42,4);hero.setMap(m);hero.z=hero.fitZ*1.25;
+  const r=simulate(parsePy(ALL_LEVELS.find(l=>l.title==='A nagy labirintus').sol),m);hero.frames=r.frames;hero.fi=0;hero.ft=0;}
+
+// ---------- Pálya megnyitása ----------
+function openLevel(L){updSndBtns();if(save.mus)musicOn();cur=L;vIdx=0;result=null;hintStep=0;stopPlay();
+  $('#home').hidden=true;$('#top').hidden=true;$('#game').hidden=false;window.scrollTo(0,0);
+  const D=DIFFS[L.diff];const total=D.missions.flatMap(m=>m.levels).length;
+  $('#gNum').textContent=L.practice?'∞':`${String(L.num).padStart(2,'0')} / ${total}`;$('#gTitle').textContent=L.title;document.title=L.title+' · KódKaland';
+  if(!iso){iso=new Iso($('#cv'));bindCanvas();}
+  iso.setMap(L.maps[0]);updZoom();
+  // program betöltése
+  const saved=save.code[L.id];
+  if(L.py){pyView=false;$('#pyToggle').hidden=true;$('#progTab').textContent='program.py';buildPy(L.practice?PYSTART:(saved||PYSTART));}
+  else{$('#pyToggle').hidden=false;$('#progTab').textContent='program.blokk';try{prog=saved?JSON.parse(saved):[];reId(prog);}catch(e){prog=[];}selSlot={pid:null,arm:'body'};buildBlocks();}
+  renderTests();renderMission();renderHelp();setTab('prog');
+  toast(`<span>${esc(L.goal)}</span><button class="btn gold" id="tGo">Kezdődhet a küldetés! →</button>`);$('#tGo').onclick=()=>toast('');
+  updCount();}
+function reId(bl){for(const b of bl){b.id=newBid();if(b.body)reId(b.body);if(b.orelse)reId(b.orelse);}}
+function goHome(){stopPlay();$('#game').hidden=true;$('#home').hidden=false;$('#top').hidden=false;document.title='KódKaland – Advent Napsugárvárosban';renderHome();}
+$('#back').onclick=goHome;
+function renderTests(st){const n=cur.maps.length;
+  $('#tests').innerHTML=n<2?'':cur.maps.map((m,i)=>`<button aria-pressed="${i===vIdx}" data-v="${i}" class="${st?st[i]?'ok':'no':''}" title="${i+1}. tesztpálya">${st?st[i]?'✓':'✗':''} ${i+1}</button>`).join('');}
+$('#tests').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;stopPlay();vIdx=+b.dataset.v;iso.setMap(cur.maps[vIdx]);updZoom();clearHl();
+  renderTests(result?result.res.map(r=>!r.fail):null);if(result)showOutput(result.res[vIdx].out);};
+
+// ---------- Fülek ----------
+function setTab(t){document.querySelectorAll('.etabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  $('#pProg').hidden=t!=='prog';$('#pMis').hidden=t!=='mis';$('#pHelp').hidden=t!=='help';$('#ctl').hidden=t!=='prog';}
+document.querySelector('.etabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)setTab(b.dataset.t);};
+$('#storyBtn').onclick=()=>setTab('mis');
+function renderMission(){const L=cur;const req=(L.require||[]).map(r=>({def:'saját függvény (def)',param:'paraméteres függvény',while:'while ciklus',for:'for ciklus',print:'print() kiírás',var:'változó'}[r]));
+  const cmds=L.py?['elore()','hatra()','balra()','jobbra()','felvesz()','szabad()','szabad_balra()','szabad_jobbra()','ajandek()','cel()','print()']:L.blocks.map(b=>BLOCKDEF[b].label);
+  $('#misDoc').innerHTML=`<h3>${esc(L.title)}</h3><p>${esc(L.story)}</p>
+   <div class="box"><b>Feladat:</b> ${esc(L.goal)}<br><b>Cél:</b> legfeljebb ${L.target} ${L.py?'utasítás':'blokk'} a 3 csillaghoz.${L.maps.length>1?`<br><b>Tesztek:</b> a programnak mind a ${L.maps.length} tesztpályán működnie kell.`:''}${req.length?`<br><b>Kötelező:</b> ${req.join(', ')}`:''}${L.expectPrint?'<br><b>Kiírás:</b> a program végén írd ki a kért számot.':''}</div>
+   <h3>Új fogalom</h3><p>${esc(L.concept)}</p><h3>Használható ${L.py?'parancsok':'blokkok'}</h3><div class="chips">${cmds.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`;}
+function renderHelp(){const py=cur.py;
+  $('#helpDoc').innerHTML=`<h3>Robi parancsai</h3><table>
+   <tr><td><code>elore()</code></td><td>Előre: egy mezőt lép abba az irányba, amerre néz.</td></tr>
+   <tr><td><code>hatra()</code></td><td>Hátra: egy mezőt lép hátrafelé, nem fordul meg.</td></tr>
+   <tr><td><code>balra()</code> / <code>jobbra()</code></td><td>Helyben fordul 90°-ot a <b>saját</b> nézőpontjából. A sárga nyíl mutatja, merre néz.</td></tr>
+   <tr><td><code>felvesz()</code></td><td>Felveszi az ajándékot a mezőről. Ha nincs ott ajándék, hiba!</td></tr></table>
+   <h3>Érzékelők (feltételek)</h3><table>
+   <tr><td><code>szabad()</code></td><td>Igaz, ha az előtte lévő mező járható.</td></tr>
+   <tr><td><code>szabad_balra()</code> <code>szabad_jobbra()</code></td><td>Igaz, ha bal/jobb kéz felől járható a mező.</td></tr>
+   <tr><td><code>ajandek()</code></td><td>Igaz, ha ajándékon áll.</td></tr><tr><td><code>cel()</code></td><td>Igaz, ha a gyertyánál (célban) áll.</td></tr></table>
+   ${py?`<h3>Python emlékeztető</h3><pre>for i in range(4):     # 4-szer ismétel
+    elore()
+
+while not cel():       # amíg nem ér célba
+    if szabad():       # elágazás
+        elore()
+    else:
+        jobbra()
+
+def lepcso(n):         # saját függvény
+    for i in range(n):
+        elore()
+
+db = 0                 # változó
+db += 1
+print(db)              # kiírás</pre><p>A behúzás (4 szóköz) jelöli, mi tartozik a ciklushoz vagy elágazáshoz. <b>Ctrl+Enter</b>: futtatás.</p>`:
+   `<h3>Blokkok használata</h3><p>Húzd a blokkot a program területre, vagy <b>koppints</b> rá: ilyenkor a kijelölt (sárga szaggatott keretes) helyre kerül. Egy ciklus vagy elágazás fejére koppintva azt jelölöd ki.</p>
+   <p>Blokk áthelyezése: fogd meg a <b>⋮⋮</b> fogantyúnál. Törlés: <b>✕</b> gomb, vagy húzd vissza a palettára.</p><p>A <b>&lt;/&gt;</b> gomb megmutatja a programod Python-változatát.</p>`}
+   <h3>Csillagok</h3><p>★★★ ha legfeljebb a célnyi ${py?'utasítást':'blokkot'} használod, ★★ ha legfeljebb 2-vel többet, ★ egyébként. Megoldás betöltése után legfeljebb ★ jár.</p>`;}
+
+// ---------- Blokkszerkesztő ----------
+function findArr(pid,arm){if(!pid)return prog;const b=findBlk(prog,pid);return b?b[arm]:prog;}
+function findBlk(bl,id){for(const b of bl){if(b.id===id)return b;for(const a of ['body','orelse'])if(b[a]){const r=findBlk(b[a],id);if(r)return r;}}return null;}
+function removeBlk(bl,id){const i=bl.findIndex(b=>b.id===id);if(i>=0)return bl.splice(i,1)[0];for(const b of bl)for(const a of ['body','orelse'])if(b[a]){const r=removeBlk(b[a],id);if(r)return r;}return null;}
+function blkHTML(b){const D=BLOCKDEF[b.t];
+  const condSel=()=>`<select data-cond="${b.id}" aria-label="Feltétel">${CONDS.map(c=>`<option value="${c.k}" ${c.k===b.cond?'selected':''}>${c.l}</option>`).join('')}</select>`;
+  const head=`<div class="blk ${D.cls}" data-id="${b.id}"><span class="grip" data-grip="${b.id}" aria-hidden="true">⋮⋮</span><span class="ic">${D.ico}</span><span>${D.label}</span>`+
+    (b.t==='ismet'?`<span class="num"><button data-dec="${b.id}" aria-label="Kevesebb">−</button><span>${b.n}</span><button data-inc="${b.id}" aria-label="Több">+</button></span><span>×</span>`:'')+
+    (b.cond?condSel():'')+`<button class="x" data-del="${b.id}" aria-label="Blokk törlése">✕</button></div>`;
+  if(!D.c)return head;const col={ismet:'#d9821f',amig:'#b58a12',ha:'#c24a83',hak:'#c24a83'}[b.t];
+  const slot=(arm)=>`<div class="arm" style="border-color:${col}"><div class="slot ${selSlot.pid===b.id&&selSlot.arm===arm?'sel':''}" data-pid="${b.id}" data-arm="${arm}">${b[arm].length?b[arm].map(blkHTML).join(''):'<div class="ph">+ Húzd ide a blokkokat</div>'}</div></div>`;
+  return `<div class="cb" data-cid="${b.id}">${head}${slot('body')}${b.t==='hak'?`<div class="mid" style="background:${col}">különben</div>${slot('orelse')}`:''}<div class="foot" style="background:${col}"></div></div>`;}
+function buildBlocks(){const L=cur;
+  $('#pProg').innerHTML=`<div class="bk"><div class="pal" id="pal"><div class="hint">Húzd vagy koppints!</div>${L.blocks.map(t=>{const D=BLOCKDEF[t];return `<div class="blk ${D.cls}" data-new="${t}" tabindex="0" role="button" aria-label="${D.label} blokk hozzáadása"><span class="ic">${D.ico}</span>${D.label}</div>`;}).join('')}</div>
+    <div class="prg" id="prg"><div class="slot ${!selSlot.pid?'sel':''}" data-pid="" data-arm="body" id="root"></div></div></div><pre class="pyv" id="pyv" hidden></pre>`;
+  drawProg();}
+function drawProg(){const r=$('#root');if(!r)return;r.className='slot'+(!selSlot.pid?' sel':'');
+  r.innerHTML=prog.length?prog.map(blkHTML).join(''):'<div class="ph">+ Húzz ide egy blokkot (vagy koppints a bal oldali blokkokra)</div>';
+  const pv=$('#pyv');pv.hidden=!pyView;if(pyView)pv.textContent='# A blokkprogramod Pythonban:\n'+blocksToPy(prog);
+  persist();updCount();}
+function persist(){if(player)stopPlay();if(cur&&!cur.practice){save.code[cur.id]=cur.py?$('#ta').value:JSON.stringify(prog);store();}result=null;}
+function addBlock(t){sfx('add');const b=mkBlock(t);findArr(selSlot.pid,selSlot.arm).push(b);if(BLOCKDEF[t].c)selSlot={pid:b.id,arm:'body'};drawProg();}
+$('#pProg').addEventListener('click',e=>{if(cur.py)return;const t=e.target;
+  if(t.dataset.del){sfx('del');removeBlk(prog,t.dataset.del);if(selSlot.pid&&!findBlk(prog,selSlot.pid))selSlot={pid:null,arm:'body'};drawProg();return;}
+  if(t.dataset.inc||t.dataset.dec){const b=findBlk(prog,t.dataset.inc||t.dataset.dec);b.n=Math.max(1,Math.min(30,b.n+(t.dataset.inc?1:-1)));drawProg();return;}
+  if(t.closest('select'))return;
+  const cb=t.closest('.cb>.blk');if(cb&&t.closest('#prg')){const id=cb.dataset.id;selSlot={pid:id,arm:'body'};drawProg();return;}
+  const sl=t.closest('.slot');if(sl&&t.closest('#prg')&&!t.closest('.blk')){selSlot={pid:sl.dataset.pid||null,arm:sl.dataset.arm};drawProg();}});
+$('#pProg').addEventListener('change',e=>{const s=e.target.closest('[data-cond]');if(s){findBlk(prog,s.dataset.cond).cond=s.value;drawProg();}});
+$('#pProg').addEventListener('keydown',e=>{const n=e.target.closest('[data-new]');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();addBlock(n.dataset.new);}});
+// húzás
+let drag=null;
+$('#pProg').addEventListener('pointerdown',e=>{if(cur.py||e.button>0)return;const nw=e.target.closest('[data-new]'),gr=e.target.closest('[data-grip]');
+  if(!nw&&!gr)return;e.preventDefault();
+  drag={src:nw?{t:nw.dataset.new}:{id:gr.dataset.grip},x0:e.clientX,y0:e.clientY,on:false,el:nw||gr.closest('.cb')||gr.closest('.blk')};
+  try{e.target.setPointerCapture(e.pointerId);}catch(_){}});
+window.addEventListener('pointermove',e=>{if(!drag)return;
+  if(!drag.on){if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<6)return;drag.on=true;const r=drag.el.getBoundingClientRect();
+    const g=drag.el.cloneNode(true);g.classList.add('dragG');g.style.width=Math.min(r.width,300)+'px';document.body.appendChild(g);drag.g=g;drag.ox=e.clientX-r.left;drag.oy=e.clientY-r.top;
+    if(drag.src.id)drag.el.style.opacity=.35;}
+  drag.g.style.left=(e.clientX-drag.ox)+'px';drag.g.style.top=(e.clientY-drag.oy)+'px';
+  document.querySelectorAll('.ind').forEach(x=>x.remove());drag.tgt=null;
+  const el=document.elementFromPoint(e.clientX,e.clientY);let sl=el&&el.closest('#prg .slot');
+  if(!sl&&el&&el.closest('#prg'))sl=$('#root');
+  if(sl&&drag.src.id){const me=document.querySelector(`[data-cid="${drag.src.id}"]`);if(me&&me.contains(sl))sl=null;}
+  if(sl){const kids=[...sl.children].filter(k=>k.matches('.blk,.cb'));let idx=kids.length;
+    for(let i=0;i<kids.length;i++){const r=kids[i].getBoundingClientRect();if(e.clientY<r.top+r.height/2){idx=i;break;}}
+    const ind=document.createElement('div');ind.className='ind';sl.insertBefore(ind,kids[idx]||null);drag.tgt={pid:sl.dataset.pid||null,arm:sl.dataset.arm,idx};
+    const p=$('#prg'),pr=p.getBoundingClientRect();if(e.clientY>pr.bottom-30)p.scrollTop+=10;if(e.clientY<pr.top+30)p.scrollTop-=10;}});
+window.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;document.querySelectorAll('.ind').forEach(x=>x.remove());if(d.g)d.g.remove();if(d.el)d.el.style.opacity='';
+  if(!d.on){if(d.src.t)addBlock(d.src.t);return;}
+  if(d.tgt){let b;if(d.src.t)b=mkBlock(d.src.t);else{const arr=findArr(d.tgt.pid,d.tgt.arm);const old=arr.findIndex(x=>x.id===d.src.id);b=removeBlk(prog,d.src.id);
+      if(old>=0&&old<d.tgt.idx)d.tgt.idx--;}
+    sfx('add');findArr(d.tgt.pid,d.tgt.arm).splice(d.tgt.idx,0,b);if(d.src.t&&BLOCKDEF[d.src.t].c)selSlot={pid:b.id,arm:'body'};}
+  else if(d.src.id){sfx('del');removeBlk(prog,d.src.id);if(selSlot.pid&&!findBlk(prog,selSlot.pid))selSlot={pid:null,arm:'body'};}
+  drawProg();});
+$('#pyToggle').onclick=()=>{pyView=!pyView;$('#pyToggle').setAttribute('aria-pressed',pyView);drawProg();};
+$('#clr').onclick=()=>modal(`<h2>Program törlése?</h2><p>A teljes ${cur.py?'kód':'blokkprogram'} törlődik.</p><div class="row"><button class="btn" data-close>Mégse</button><button class="btn red" id="doClr">Törlés</button></div>`,()=>{
+  $('#doClr').onclick=()=>{closeModal();stopPlay();if(cur.py){$('#ta').value=PYSTART;pyUpd();persist();}else{prog=[];selSlot={pid:null,arm:'body'};drawProg();}};});
+
+// ---------- Python szerkesztő ----------
+const PYKEYS=['⇥','elore()','balra()','jobbra()','felvesz()','hatra()','for i in range():','while not cel():','if szabad():','elif ','else:','szabad()','szabad_balra()','szabad_jobbra()','ajandek()','cel()','print()','def ','= 0','+= 1'];
+function buildPy(code){
+  $('#pProg').innerHTML=`<div style="display:flex;flex-direction:column;height:100%"><div style="flex:1;overflow:auto" id="codeWrap"><div class="code"><div class="gut" id="gut"></div><div class="ed"><pre id="hl" aria-hidden="true"></pre><textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python kód"></textarea></div></div></div>
+   <div class="keys" id="keys">${PYKEYS.map(k=>`<button data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div><pre class="cons" id="cons">Konzol – itt jelennek meg a hibaüzenetek és a kiírások.</pre></div>`;
+  const ta=$('#ta');ta.value=code;pyUpd();
+  ta.addEventListener('input',()=>{pyUpd();persist();updCount();});
+  ta.addEventListener('keydown',e=>{
+    if(e.key==='Tab'){e.preventDefault();ins('    ');}
+    else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();}
+    else if(e.key==='Enter'){e.preventDefault();const v=ta.value,p=ta.selectionStart;const ls=v.lastIndexOf('\n',p-1)+1;const line=v.slice(ls,p);let ind=line.match(/^ */)[0];
+      if(/:\s*(#.*)?$/.test(line))ind+='    ';ins('\n'+ind);}
+    else if(e.key==='Backspace'&&ta.selectionStart===ta.selectionEnd){const v=ta.value,p=ta.selectionStart;const ls=v.lastIndexOf('\n',p-1)+1;const before=v.slice(ls,p);
+      if(before.length>=4&&/^ +$/.test(before)){e.preventDefault();const n=before.length%4||4;ta.setRangeText('',p-n,p,'end');pyUpd();persist();}}});
+  $('#keys').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;let k=b.dataset.k;
+    if(k==='⇥')k='    ';ins(k);if(k==='for i in range():'){ta.selectionStart=ta.selectionEnd=ta.selectionStart-2;}else if(k==='print()'){ta.selectionStart=ta.selectionEnd=ta.selectionStart-1;}ta.focus();};
+  function ins(s){ta.setRangeText(s,ta.selectionStart,ta.selectionEnd,'end');pyUpd();persist();updCount();}}
+let pyHl={run:null,err:null};
+function pyUpd(){const ta=$('#ta');if(!ta)return;const lines=ta.value.split('\n');
+  $('#hl').innerHTML=lines.map((l,i)=>`<span class="ln ${pyHl.run===i+1?'run':''} ${pyHl.err===i+1?'err':''}">${hlLine(l)||' '}</span>`).join('');
+  $('#gut').innerHTML=lines.map((_,i)=>`<span class="${pyHl.run===i+1?'run':''}${pyHl.err===i+1?'err':''}">${i+1}</span>`).join('\n');
+  ta.style.height='auto';ta.style.height=ta.scrollHeight+'px';
+  const ed=ta.parentElement,code=ed.parentElement;ed.style.minWidth='';code.style.minWidth='';
+  if(ta.scrollWidth>ta.clientWidth+2){const need=ta.scrollWidth+16;ed.style.minWidth=need+'px';code.style.minWidth=($('#gut').offsetWidth+need)+'px';}}
+function hlLine(l){return l.replace(/(#.*$)|("[^"]*"?|'[^']*'?)|\b(if|elif|else|while|for|in|def|return|break|continue|pass|and|or|not|True|False|None)\b|\b(elore|hatra|balra|jobbra|felvesz|szabad_balra|szabad_jobbra|szabad|ajandek|cel)\b|\b(print|range|abs|min|max|int|str|len)\b|\b(\d+)\b|([&<>])/g,
+  (m,c,s,k,f,b,n,h)=>c?`<span class="t-c">${esc(c)}</span>`:s?`<span class="t-s">${esc(s)}</span>`:k?`<span class="t-k">${k}</span>`:f?`<span class="t-f">${f}</span>`:b?`<span class="t-b">${b}</span>`:n?`<span class="t-n">${n}</span>`:esc(h));}
+function cons(html){const c=$('#cons');if(c)c.innerHTML=html;}
+
+// ---------- Számláló ----------
+function getAst(){if(cur.py)return parsePy($('#ta').value);return blocksToAst(prog);}
+function updCount(){let n=null;try{n=countStmts(getAst());}catch(e){}const el=$('#cnt');const unit=cur.py?'utasítás':'blokk';
+  el.textContent=`${n===null?'?':n} ${unit} · Cél: ${cur.target}`;el.className='cnt '+(n===null||n===0?'':n<=cur.target?'ok':'over');}
+
+// ---------- Futtatás és lejátszás ----------
+function clearHl(){document.querySelectorAll('.run,.err').forEach(e=>{if(e.closest('#pProg'))e.classList.remove('run','err');});if(cur&&cur.py){pyHl={run:null,err:null};pyUpd();}}
+function hl(ref,cls){if(ref==null)return;if(cur.py){pyHl[cls]=ref;pyUpd();return;}
+  document.querySelectorAll('#prg .'+cls).forEach(e=>e.classList.remove(cls));const el=document.querySelector(`#prg [data-cid="${ref}"]`)||document.querySelector(`#prg .blk[data-id="${ref}"]`);
+  if(el){el.classList.add(cls);const p=$('#prg'),r=el.getBoundingClientRect(),pr=p.getBoundingClientRect();if(r.top<pr.top||r.top>pr.bottom-40)p.scrollTop+=r.top-pr.top-60;}}
+function compile(){clearHl();try{const a=getAst();if(!a.length){toast(`<b>A program üres.</b> <span>${cur.py?'Írj be legalább egy parancsot!':'Tegyél be legalább egy blokkot!'}</span>`,1);return null;}return a;}
+  catch(e){if(e instanceof PyErr){pyHl.err=e.ln;pyUpd();cons(`<span class="e">Hiba a(z) ${e.ln}. sorban: ${esc(e.message)}</span>`);toast(`<b>Hiba a(z) ${e.ln}. sorban:</b> <span>${esc(e.message)}</span>`,1);return null;}throw e;}}
+function run(step){
+  if(player&&player.playing&&!step){stopPlay();return;}
+  if(player&&!player.done&&player.frames){player.playing=!step;if(step)player.stepReq=true;setRunBtn();toast('');return;}
+  const ast=compile();if(!ast)return;
+  result=evaluate(cur,ast,cur.maps);const fi=result.res.findIndex(r=>r.fail);
+  vIdx=fi>=0?fi:(cur.maps.length>1?cur.maps.length-1:0);if(cur.maps.length>1&&fi<0)vIdx=0;
+  iso.setMap(cur.maps[vIdx],true);renderTests();
+  if(cur.py)cons('<span>Fut…</span>');
+  {const br=document.querySelector('.board').getBoundingClientRect();if(br.bottom<80||br.top<-br.height/2)document.querySelector('.board').scrollIntoView({behavior:'smooth',block:'start'});}
+  let fr=result.res[vIdx].frames;const er=result.res[vIdx].err;if(er&&/Túl sok|végtelen|mély/.test(er.msg)&&fr.length>48)fr=fr.slice(0,48);
+  player={frames:fr,i:0,p:0,playing:!step,stepReq:step,done:false,res:result.res[vIdx]};setRunBtn();toast('');showOutput([]);}
+function setRunBtn(){const b=$('#runBtn');b.textContent=player&&player.playing?'■ Leállítás':'▶ Indulás';b.className='btn '+(player&&player.playing?'red':'gold');}
+function stopPlay(keep){if(player){player.playing=false;}if(!keep){player=null;if(iso&&cur){iso.setMap(cur.maps[vIdx],true);}clearHl();showOutput([]);}setRunBtn();}
+$('#runBtn').onclick=()=>run(false);$('#stepBtn').onclick=()=>run(true);
+$('#resetBtn').onclick=()=>{stopPlay();toast('');};
+$('#spd').oninput=()=>{$('#spdL').textContent=SPEEDS[$('#spd').value]+'×';};
+window.addEventListener('keydown',e=>{if(!$('#game').hidden&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(false);}if(e.key==='Escape'&&!$('#modal').hidden)closeModal();});
+function showOutput(lines){const o=$('#outBox');o.hidden=!lines.length;o.textContent=lines.join('\n');}
+function applyFrame(f){const S=iso.st;S.fx=f.x;S.fy=f.y;S.ang=nearAng(S.ang,f.d*90);S.got=new Set(f.got);
+  const last=S.trail[S.trail.length-1];if(!last||last[0]!==f.x||last[1]!==f.y)S.trail.push([f.x,f.y]);
+  if(f.act==='pick')S.pick=1;if(f.act==='bump'||f.act==='bumpb'){S.bump=.001;S.bdir=f.act==='bumpb'?-1:1;}
+  const m=iso.map;S.lit=f.x===m.goal.x&&f.y===m.goal.y;
+  hl(f.ref,'run');showOutput(player.res.out.slice(0,f.out));
+  sfx({move:'step',turn:'turn',pick:'pick',bump:'bump',bumpb:'bump',print:'print'}[f.act]||'');}
+function nearAng(a,b){let d=((b-a)%360+540)%360-180;return a+d;}
+function tick(dt){if(!player||!player.frames)return;const P=player;if(P.done)return;
+  if(!P.playing&&!P.stepReq)return;
+  const dur=380/SPEEDS[$('#spd').value];const A=P.frames[P.i],B=P.frames[P.i+1];
+  if(!B){finish();return;}
+  P.p+=dt/dur;const S=iso.st;const k=Math.min(1,P.p),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+  if(B.act==='bump'||B.act==='bumpb'){S.bump=Math.min(1,k)*(B.act==='bumpb'?-1:1);}
+  else{S.fx=A.x+(B.x-A.x)*e;S.fy=A.y+(B.y-A.y)*e;const a0=A.d*90,a1=nearAng(a0,B.d*90);S.ang=a0+(a1-a0)*e;}
+  if(P.p>=1){P.p=0;P.i++;S.bump=0;applyFrame(B);if(P.stepReq){P.stepReq=false;}if(!P.frames[P.i+1])finish();}}
+function finish(){const P=player;if(P.done)return;P.done=true;P.playing=false;setRunBtn();const r=P.res;const S=iso.st;
+  renderTests(result.res.map(x=>!x.fail));
+  if(r.err){hl(r.err.ref,'err');S.crash=1;setTimeout(()=>{if(iso)iso.st.crash=0;},600);}
+  if(cur.py)cons((r.out.length?`<span class="o">${esc(r.out.join('\n'))}</span>\n`:'')+(r.fail?`<span class="e">${esc(r.fail)}</span>`:result.ok?'Siker!':''));
+  if(r.fail){if(!r.err||!/Ütközés/.test(r.err.msg))setTimeout(()=>sfx('fail'),250);const multi=cur.maps.length>1?`<b>${vIdx+1}. teszt:</b> `:'';toast(`<b>${multi}Nem sikerült.</b><span>${esc(r.fail)}</span><button class="btn" id="tHint">Tipp kérése</button>`,1);$('#tHint').onclick=openHints;return;}
+  if(result.reqFail){toast(`<b>Majdnem!</b><span>${esc(result.reqFail)}</span>`,1);return;}
+  setTimeout(win,500);}
+function win(){sfx('win');const n=result.count,t=cur.target;let s=n<=t?3:n<=t+2?2:1;const usedSol=save.sol[cur.id];if(usedSol)s=1;
+  if(cur.practice){save.prac=(save.prac||0)+1;store();
+    modal(`<h2>Megoldva!</h2><div class="stars">${starStr(s)}</div><p>${n} ${cur.py?'utasítás':'blokk'} (cél: ${t}). Jöhet a következő véletlen pálya?</p><div class="row"><button class="btn" id="mHome">Pályák</button><button class="btn gold" id="mNext">Új pálya →</button></div>`,
+    ()=>{$('#mHome').onclick=()=>{closeModal();goHome();};$('#mNext').onclick=()=>{closeModal();const p=practiceLevel(cur.diff,Math.floor(Math.random()*1e9));openLevel(p);};});return;}
+  const prev=save.stars[cur.id]||0;save.stars[cur.id]=Math.max(prev,s);store();updTop();
+  const list=ALL_LEVELS;const next=list[list.indexOf(cur)+1];
+  const tip=n>t?`<p>Sikerült, de lehet rövidebben is: ${n} ${cur.py?'utasítás':'blokk'} helyett elég ${t}. Próbáld meg a 3 csillagért!</p>`:`<p>Tökéletes megoldás: ${n} ${cur.py?'utasítás':'blokk'}.</p>`;
+  const tests=cur.maps.length>1?`<p>Mind a ${cur.maps.length} teszt sikeres.</p>`:'';
+  modal(`<h2>Gyertya meggyújtva!</h2><div class="stars">${starStr(s)}</div>${tip}${tests}${usedSol?'<p>A megoldás betöltése miatt ezen a pályán 1 csillag jár.</p>':''}
+   <div class="row"><button class="btn" data-close>Maradok</button>${next?`<button class="btn gold" id="mNext">Következő feladat →</button>`:`<button class="btn gold" id="mHome">Vissza a pályákhoz</button>`}</div>`,
+   ()=>{if(next)$('#mNext').onclick=()=>{closeModal();if(next.diff!==cur.diff){save.diff=next.diff;store();}openLevel(next);};else $('#mHome').onclick=()=>{closeModal();goHome();};});}
+
+// ---------- Segítség ----------
+function openHints(){const L=cur;const hs=L.hints||[];hintStep=Math.max(hintStep,1);
+  const shown=hs.slice(0,hintStep).map((h,i)=>`<div class="tip"><b>${i+1}. tipp</b>${h.includes('\n')?`<pre>${esc(h)}</pre>`:`<p style="color:var(--ink);margin:4px 0 0">${esc(h)}</p>`}</div>`).join('');
+  const more=hintStep<hs.length;
+  modal(`<h2>Segítség</h2><p>${esc(L.goal)}</p>${shown}<div class="row">${more?`<button class="btn gold" id="hMore">Következő tipp</button>`:''}${L.sol?`<button class="btn ${more?'':'red'}" id="hSol">Megoldás betöltése</button>`:''}<button class="btn" data-close>Bezárás</button></div>`,
+   ()=>{if(more)$('#hMore').onclick=()=>{hintStep++;openHints();};if(L.sol)$('#hSol').onclick=()=>modal(`<h2>Biztosan?</h2><p>A megoldás betöltése után ezen a pályán legfeljebb 1 csillagot kaphatsz. Érdemes előbb a tippekkel próbálkozni!</p>
+     <div class="row"><button class="btn" data-close>Mégse</button><button class="btn red" id="hYes">Megoldás mutatása</button></div>`,()=>{$('#hYes').onclick=()=>{closeModal();stopPlay();if(!L.practice){save.sol[L.id]=1;store();}
+       if(L.py){$('#ta').value=L.sol;pyUpd();persist();updCount();}else{prog=astToBlocks(parsePy(L.sol));selSlot={pid:null,arm:'body'};drawProg();}
+       toast('<span>A megoldás betöltve. Nézd végig lépésenként a <b>⏭ Lépés</b> gombbal, hogy megértsd!</span>');};});});}
+$('#hintBtn').onclick=openHints;
+
+// ---------- Modal, toast ----------
+function modal(html,after){$('#mbox').innerHTML=html;$('#modal').hidden=false;if(after)after();const f=$('#mbox').querySelector('.btn.gold,.btn.red,.btn');if(f)f.focus();}
+function closeModal(){$('#modal').hidden=true;}
+$('#modal').onclick=e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal();};
+let toastT=null;function toast(html,bad){clearTimeout(toastT);if(html&&!bad)toastT=setTimeout(()=>{$('#toast').innerHTML='';},8000);$('#toast').innerHTML=html?`<div class="${bad?'bad':''}">${html}<button class="tx" aria-label="Üzenet bezárása">✕</button></div>`:'';const x=$('#toast .tx');if(x)x.onclick=()=>toast('');}
+
+// ---------- Vászon: nagyítás, mozgatás ----------
+function updZoom(){$('#zPct').textContent=Math.round(iso.z/iso.fitZ*100)+'%';}
+function bindCanvas(){const cv=$('#cv');let pd=null;const pts=new Map();
+  $('#zIn').onclick=()=>{iso.z=Math.min(iso.fitZ*4,iso.z*1.2);updZoom();};$('#zOut').onclick=()=>{iso.z=Math.max(iso.fitZ*.5,iso.z/1.2);updZoom();};
+  $('#zFit').onclick=()=>{iso.z=iso.fitZ;iso.pan={x:0,y:0};updZoom();};
+  $('#trail').onchange=e=>{iso.trailOn=e.target.checked;};
+  cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);pd={x:e.clientX,y:e.clientY,px:iso.pan.x,py:iso.pan.y,d:null,z:iso.z};
+    if(pts.size===2){const [a,b]=[...pts.values()];pd.d=Math.hypot(a[0]-b[0],a[1]-b[1]);}});
+  cv.addEventListener('pointermove',e=>{if(!pd||!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===2&&pd.d){const [a,b]=[...pts.values()];iso.z=Math.max(iso.fitZ*.5,Math.min(iso.fitZ*4,pd.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pd.d));updZoom();return;}
+    iso.pan.x=pd.px+e.clientX-pd.x;iso.pan.y=pd.py+e.clientY-pd.y;});
+  const up=e=>{pts.delete(e.pointerId);if(!pts.size)pd=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{e.preventDefault();iso.z=Math.max(iso.fitZ*.5,Math.min(iso.fitZ*4,iso.z*(e.deltaY<0?1.1:1/1.1)));updZoom();},{passive:false});}
+
+// ---------- Fő ciklus ----------
+let last=performance.now();
+function loop(t){const dt=Math.min(100,t-last);last=t;
+  if(!$('#game').hidden&&iso){tick(dt);const S=iso.st;if(S.pick>0)S.pick=Math.max(0,S.pick-dt/600);iso.draw(t);}
+  else if(hero&&!$('#home').hidden){hero.ft+=dt;const F=hero.frames;if(hero.ft>300){hero.ft=0;hero.fi++;if(hero.fi>=F.length+8){hero.fi=0;hero.reset();}}
+    const f=F[Math.min(hero.fi,F.length-1)],g=F[Math.min(hero.fi+1,F.length-1)],k=hero.ft/300,S=hero.st;
+    S.fx=f.x+(g.x-f.x)*k;S.fy=f.y+(g.y-f.y)*k;S.ang=f.d*90+(nearAng(f.d*90,g.d*90)-f.d*90)*k;S.got=new Set(f.got);S.lit=hero.fi>=F.length-1;
+    if(!S.trail.length||S.trail[S.trail.length-1][0]!==f.x||S.trail[S.trail.length-1][1]!==f.y)S.trail.push([f.x,f.y]);hero.draw(t);}
+  requestAnimationFrame(loop);}
+renderHome();initHero();requestAnimationFrame(loop);
+
+}
+</script>
+</body>
+</html>
