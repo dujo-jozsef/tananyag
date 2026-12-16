@@ -30,11 +30,21 @@
   .msg.err{display:block;background:#fef2f2;color:#b91c1c}
   .msg.ok{display:block;background:#f0fdf4;color:#15803d}
   .hidden{display:none}
-  ul.courses{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
-  ul.courses a{display:block;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;
-    text-decoration:none;color:#0f172a;font-weight:600}
-  ul.courses a:hover{border-color:#3b82f6;background:#eff6ff}
-  ul.courses small{display:block;font-weight:400;color:#64748b;margin-top:2px}
+  .card.wide{max-width:1080px}
+  ul.courses{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px;
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+  ul.courses li{display:flex}
+  ul.courses a{flex:1;display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid #e2e8f0;
+    border-radius:18px;text-decoration:none;color:#0f172a;background:#f8fafc;
+    transition:transform .15s,box-shadow .15s,border-color .15s}
+  ul.courses a:hover,ul.courses a:focus-visible{transform:translateY(-3px);border-color:#3b82f6;
+    background:#eff6ff;box-shadow:0 10px 24px rgba(29,78,216,.15);outline:none}
+  ul.courses .ic{font-size:34px;line-height:1}
+  ul.courses b{font-size:18px}
+  ul.courses .lvl{font-size:13px;font-weight:600;color:#1d4ed8}
+  ul.courses p{margin:2px 0 0;font-size:14px;line-height:1.45;color:#475569}
+  ul.courses .go{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;color:#1d4ed8}
+  @media (prefers-reduced-motion:reduce){ul.courses a{transition:none}ul.courses a:hover{transform:none}}
   .who{font-size:14px;color:#475569}
 </style>
 </head>
@@ -66,18 +76,19 @@
   <!-- Belépés után: kurzuslista -->
   <section id="home-box" class="hidden">
     <h1>Tananyagok</h1>
+    <p class="sub">Válaszd ki, melyik tananyaggal szeretnél foglalkozni. Ott folytathatod, ahol legutóbb abbahagytad.</p>
     <p class="who">Belépve: <strong id="who"></strong></p>
     <ul class="courses">
-      <!-- Új oldal felvétele: másold le az egyik sort, és írd át a mappa nevét. -->
-      <li><a href="python/">🐍 PyPálya <small>Python a nulláról az emelt szintű érettségiig</small></a></li>
-      <li><a href="csharp/">🟪 C# pálya <small>Nulláról az érettségiig</small></a></li>
-      <li><a href="javascript/">🟨 JavaScript <small>A nulláról az emelt érettségiig</small></a></li>
-      <li><a href="web/">🌐 Web pálya <small>HTML, CSS, Bootstrap</small></a></li>
-      <li><a href="sql/">🗄️ SQL-pálya <small>Adatbázis-kezelés a nulláról az emelt érettségiig</small></a></li>
-      <li><a href="excel/">📊 ExcelPálya <small>Táblázatkezelés nulláról az emelt szintű érettségiig – lecke-feladatokkal és záróvizsgával</small></a></li>
-      <li><a href="english/">🇬🇧 English-Pálya <small>Angol nulláról az érettségiig</small></a></li>
-      <li><a href="deutsch/">🇩🇪 Deutsch-Pálya <small>Német nulláról az érettségiig</small></a></li>
-      <li><a href="kodkaland/">🎄 KódKaland <small>Advent Napsugárvárosban</small></a></li>
+      <!-- Új oldal felvétele: másold le az egyik <li> sort, és írd át a mappa nevét, a címet és a leírást. -->
+      <li><a href="python/"><span class="ic" aria-hidden="true">🐍</span><b>PyPálya</b><span class="lvl">Python a nulláról az emelt szintű érettségiig</span><p>Modulokba szedett leckék, gyakorló feladatok és dolgozatok, a végén érettségi szintű programozási feladatokkal.</p><span class="go">Megnyitás →</span></a></li>
+      <li><a href="csharp/"><span class="ic" aria-hidden="true">🟪</span><b>C# pálya</b><span class="lvl">Nulláról az érettségiig</span><p>A C# programozás alapjaitól a közép- és emelt szintű érettségi feladatokig, gyakorlással, dolgozatokkal és feladattárral.</p><span class="go">Megnyitás →</span></a></li>
+      <li><a href="javascript/"><span class="ic" aria-hidden="true">🟨</span><b>JavaScript</b><span class="lvl">A nulláról az emelt érettségiig</span><p>Programozás JavaScriptben lépésről lépésre: változók, elágazások, ciklusok, függvények és érettségi jellegű feladatok.</p><span class="go">Megnyitás →</span></a></li>
+      <li><a href="web/"><span class="ic" aria-hidden="true">🌐</span><b>Web pálya</b><span class="lvl">HTML, CSS, Bootstrap</span><p>Weboldalkészítés az alapoktól: HTML-szerkezet, CSS-formázás és reszponzív oldalak Bootstrappel, gyakorló feladatokkal.</p><span class="go">Megnyitás →</span></a></li>
+      <li><a href="sql/"><span class="ic" aria-hidden="true">🗄️</span><b>SQL-pálya</b><span class="lvl">Adatbázis-kezelés a nulláról az emelt érettségiig</span><p>Lekérdezések írása valódi adatbázison: szűrés, rendezés, csoportosítás, táblák összekapcsolása, érettségi feladatokkal.</p><span class="go">Megnyitás →</span></a></li>
+      <li><a href="excel/"><span class="ic" aria-hidden="true">📊</span><b>ExcelPálya</b><span class="lvl">Táblázatkezelés nulláról az emelt szintű érettségiig</span><p>Függvények, képletek és diagramok leckékben, lecke-feladatokkal és záróvizsgával.</p><span class="go">Megnyitás →</span></a></li>
+      <li><a href="english/"><span class="ic" aria-hidden="true">🇬🇧</span><b>English-Pálya</b><span class="lvl">Angol nulláról az érettségiig</span><p>Leckék, szótár, hallás utáni értés, olvasás, játékok és tesztek, felolvasott angol szövegekkel.</p><span class="go">Megnyitás →</span></a></li>
+      <li><a href="deutsch/"><span class="ic" aria-hidden="true">🇩🇪</span><b>Deutsch-Pálya</b><span class="lvl">Német nulláról az érettségiig</span><p>Leckék, szótár, hallás utáni értés, olvasás, játékok és tesztek, felolvasott német szövegekkel.</p><span class="go">Megnyitás →</span></a></li>
+      <li><a href="kodkaland/"><span class="ic" aria-hidden="true">🎄</span><b>KódKaland</b><span class="lvl">Advent Napsugárvárosban</span><p>Adventi programozós kaland: küldetésről küldetésre programozod Robit, és a teljesített küldetések után újak nyílnak meg.</p><span class="go">Megnyitás →</span></a></li>
     </ul>
     <button class="link" id="logout" type="button">Kilépés</button>
   </section>
@@ -192,8 +203,10 @@ onAuthStateChanged(auth, (user) => {
     $("who").textContent = user.email;
     $("auth-box").classList.add("hidden");
     $("home-box").classList.remove("hidden");
+    document.querySelector(".card").classList.add("wide");
   } else {
     $("home-box").classList.add("hidden");
+    document.querySelector(".card").classList.remove("wide");
     $("auth-box").classList.remove("hidden");
   }
 });
