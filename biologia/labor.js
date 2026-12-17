@@ -1,0 +1,668 @@
+/* Bio-Pálya – 🧪 Labor (3D modellek, virtuális kísérletek) és 🎬 Videók (animált magyarázók).
+   A motor (erettsegi-palya.js) a COURSE.routes-on keresztül hívja meg ezeket a nézeteket. */
+(function () {
+  'use strict';
+  const C = window.COURSE;
+  let CLEAN = [];
+  const cleanup = () => { CLEAN.forEach(f => { try { f(); } catch (e) { } }); CLEAN = []; };
+  C.onLeave = cleanup;
+
+  // ---------- közös stílus ----------
+  const css = document.createElement('style');
+  css.textContent = `
+  .labgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-bottom:8px}
+  .labcard{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:20px;color:#fff;text-decoration:none;min-height:140px;box-shadow:0 8px 20px rgba(0,0,0,.12);transition:transform .15s}
+  .labcard:hover{transform:translateY(-3px)}
+  .labcard .gi{font-size:38px}.labcard b{font-size:19px}.labcard span{font-weight:700;opacity:.93;line-height:1.35}
+  .lab3d{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+  @media(max-width:900px){.lab3d{grid-template-columns:1fr}}
+  .stage{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1e2a44,#0b1020);height:min(70vh,560px);touch-action:none;cursor:grab}
+  .stage canvas{display:block;width:100%;height:100%}
+  .stage .hint{position:absolute;left:12px;bottom:10px;right:12px;color:#c5d0e6;font-size:13px;font-weight:700;pointer-events:none}
+  .stage .tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:#1c2333;border-radius:12px;padding:8px 12px;font-weight:800;max-width:70%;pointer-events:none}
+  .parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .parts button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer;min-height:38px;font-size:14px}
+  .parts button.on{border-color:var(--acc);background:var(--soft);color:var(--acc)}
+  .parts i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .exp{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+  @media(max-width:900px){.exp{grid-template-columns:1fr}}
+  .cv{width:100%;border-radius:18px;background:#f8fbff;box-shadow:var(--sh);display:block}
+  .ctrl{display:grid;gap:12px}
+  .ctrl label{display:grid;gap:4px;font-weight:800;font-size:15px}
+  .ctrl input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+  .ctrl select{font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid var(--line);background:#fff}
+  .ctrl .val{color:var(--acc)}
+  .state{background:var(--soft);border-radius:14px;padding:12px 14px;font-weight:700}
+  .mtab{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  .mtab th,.mtab td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+  .pun{border-collapse:collapse;margin:8px 0;font-size:18px}
+  .pun td,.pun th{border:2px solid #ced4da;width:64px;height:56px;text-align:center;font-weight:800}
+  .pun th{background:#f1f3f5}
+  .bars div{display:grid;grid-template-columns:120px 1fr 50px;gap:8px;align-items:center;margin:4px 0;font-weight:700;font-size:14px}
+  .bars i{display:block;height:18px;border-radius:6px;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+  .player{max-width:900px;margin:0 auto}
+  .player .cv{background:#fff}
+  .pbar{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .pbar input[type=range]{flex:1;min-width:160px;accent-color:var(--acc)}
+  .cap{margin-top:10px;background:#1f2937;color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;min-height:56px}
+  .chap{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .chap button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer;font-size:13px}
+  .chap button.on{border-color:var(--acc);color:var(--acc);background:var(--soft)}
+  .qbox{margin-top:16px}
+  `;
+  document.head.appendChild(css);
+
+  if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function seeded(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function fitCanvas(cv, ratio) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1); const w = cv.clientWidth; const h = Math.round(w * ratio);
+    cv.style.height = h + 'px'; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return { ctx, w, h };
+  }
+  function loop(fn) { let id, last = performance.now(), on = true; const f = t => { if (!on) return; const dt = Math.min(0.05, (t - last) / 1000); last = t; fn(dt, t / 1000); id = requestAnimationFrame(f); }; id = requestAnimationFrame(f); CLEAN.push(() => { on = false; cancelAnimationFrame(id); }); }
+  const awarded = new Set();
+  function award(api, key, n) { if (awarded.has(key)) return; awarded.add(key); api.addXP(n); api.toast('🧪 +' + n + ' XP – szép munka!'); }
+  function head(title, sub, back) { return '<a class="btn sm ghost" href="' + (back || '#labor') + '">← ' + (back === '#videok' ? 'Videók' : 'Labor') + '</a><h1 style="margin:12px 0 4px">' + title + '</h1><p class="mut" style="margin-top:0">' + sub + '</p>'; }
+  // ellenőrző kérdések a kísérletek végén
+  function quizBox(api, key, qs) {
+    return { html: '<div class="card qbox" id="qb"><h3>✅ Ellenőrizd magad</h3>' + qs.map((q, i) => '<div style="margin:10px 0"><b>' + (i + 1) + '. ' + api.esc(q[0]) + '</b><div class="opts" style="margin-top:6px">' + api.shuf(q.slice(1).map((o, j) => [o, j])).map(([o, j]) => '<button class="opt" data-q="' + i + '" data-j="' + j + '">' + api.esc(o) + '</button>').join('') + '</div></div>').join('') + '</div>',
+      bind() { const done = {}; $$('#qb .opt').forEach(b => b.onclick = () => { const i = b.dataset.q; if (done[i]) return; done[i] = 1; const ok = b.dataset.j === '0'; b.classList.add(ok ? 'right' : 'wrong'); if (!ok) $('#qb .opt[data-q="' + i + '"][data-j="0"]').classList.add('right'); if (Object.keys(done).length === qs.length) award(api, key, 15); }); } };
+  }
+
+  // ================= LABOR – áttekintés =================
+  const MODELS3D = [
+    ['dns', '🧬', 'DNS kettős spirál', 'Bázispárok, cukor-foszfát gerinc – forgasd és fedezd fel!', '#5f3dc4', '#9775fa'],
+    ['allati', '🔴', 'Állati sejt', 'Sejtmag, mitokondrium, ER, Golgi, lizoszóma, centriólum.', '#c2255c', '#f06595'],
+    ['novenyi', '🌿', 'Növényi sejt', 'Sejtfal, zöld színtest, sejtüreg – és ami közös az állatival.', '#2b8a3e', '#69db7c'],
+    ['neuron', '⚡', 'Idegsejt', 'Dendritek, sejttest, axon, velőshüvely, Ranvier-befűződés.', '#1864ab', '#4dabf7'],
+    ['virus', '🦠', 'Bakteriofág vírus', 'Fehérjeburok, DNS, farok, farokrostok.', '#495057', '#adb5bd']
+  ];
+  const EXPS = [
+    ['ozmozis', '💧', 'Ozmózis', 'Vörösvértest és hagymasejt különböző töménységű sóoldatban.', '#0b7285', '#3bc9db'],
+    ['enzim', '🔑', 'Enzimaktivitás', 'Hogyan hat a hőmérséklet és a pH az enzimekre?', '#e67700', '#ffc078'],
+    ['fotoszintezis', '☀️', 'Fotoszintézis', 'Számold a vízipestis buborékait különböző fényben!', '#5c940d', '#a9e34b'],
+    ['punnett', '🫛', 'Öröklődés – Punnett-tábla', 'Keresztezések, vércsoportok, nemhez kötött öröklődés.', '#862e9c', '#da77f2'],
+    ['populacio', '🦊', 'Ragadozó–zsákmány', 'Rókák és nyulak populációjának változása.', '#d9480f', '#ffa94d']
+  ];
+  function viewLab(app, h, api) {
+    app.innerHTML = '<h1 style="margin-bottom:6px">🧪 Labor</h1><p class="mut" style="margin-top:0">Forgatható 3D modellek és virtuális kísérletek. Minden befejezett kísérlet és megvizsgált modell pontot ér.</p>' +
+      '<h2 class="sec">🧊 3D modellek</h2><div class="labgrid">' + MODELS3D.map(m => '<a class="labcard" href="#labor-3d-' + m[0] + '" style="background:linear-gradient(135deg,' + m[4] + ',' + m[5] + ')"><span class="gi">' + m[1] + '</span><b>' + m[2] + '</b><span>' + m[3] + '</span></a>').join('') + '</div>' +
+      '<h2 class="sec">🔬 Virtuális kísérletek</h2><div class="labgrid">' + EXPS.map(m => '<a class="labcard" href="#labor-' + m[0] + '" style="background:linear-gradient(135deg,' + m[4] + ',' + m[5] + ')"><span class="gi">' + m[1] + '</span><b>' + m[2] + '</b><span>' + m[3] + '</span></a>').join('') + '</div>';
+  }
+
+  // ================= 3D =================
+  function loadThree(cb, fail) {
+    if (window.THREE) return cb();
+    const s = document.createElement('script'); s.src = '../assets/vendor/three-0.149.min.js'; s.onload = cb; s.onerror = fail; document.head.appendChild(s);
+  }
+  const PARTINFO = {
+    dns: [
+      ['gerinc', 'Cukor-foszfát gerinc', '#dee2e6', 'A két szál „korlátja”: dezoxiribóz cukor és foszfátcsoport váltakozik. A két szál ellentétes lefutású (antiparallel).'],
+      ['A', 'Adenin (A)', '#e03131', 'Purinbázis. A DNS-ben mindig timinnel (T) párosodik, két hidrogénkötéssel.'],
+      ['T', 'Timin (T)', '#1c7ed6', 'Pirimidinbázis. Adeninnel párosodik. Az RNS-ben helyette uracil (U) van.'],
+      ['G', 'Guanin (G)', '#2f9e44', 'Purinbázis. Citozinnal párosodik, három hidrogénkötéssel – ezért a G–C pár erősebb.'],
+      ['C', 'Citozin (C)', '#f59f00', 'Pirimidinbázis. Guaninnal párosodik.']],
+    allati: [
+      ['membran', 'Sejthártya', '#ff8fab', 'Kettős foszfolipidréteg fehérjékkel. Határol, és szabályozza az anyagok ki- és beáramlását.'],
+      ['mag', 'Sejtmag', '#7048e8', 'Kettős maghártya, benne a DNS. A sejt működésének irányítója.'],
+      ['magvacska', 'Sejtmagvacska', '#3b1f9e', 'A sejtmagon belül: itt készülnek a riboszóma-alegységek.'],
+      ['mito', 'Mitokondrium', '#f76707', 'Kettős hártyás, a belső hártya krisztákat alkot. A sejtlégzés helye, ATP-termelés – a sejt „erőműve”.'],
+      ['er', 'Durva felszínű ER', '#1c7ed6', 'Riboszómákkal borított hártyarendszer: fehérjék szintézise és szállítása.'],
+      ['golgi', 'Golgi-készülék', '#fab005', 'Lapos hártyazsákok halmaza: a fehérjék módosítása, csomagolása, kiválasztása.'],
+      ['lizo', 'Lizoszóma', '#c2255c', 'Emésztőenzimeket tartalmazó hólyag: lebontja a felvett anyagokat és az elöregedett sejtalkotókat.'],
+      ['ribo', 'Riboszómák', '#343a40', 'Hártya nélküli, apró sejtalkotók: a fehérjeszintézis helyei.'],
+      ['centri', 'Centriólum (sejtközpont)', '#12b886', 'Két egymásra merőleges henger; az állati sejt osztódásában a húzófonalak szervezője.']],
+    novenyi: [
+      ['fal', 'Sejtfal', '#8d6e3f', 'Cellulózból álló merev réteg a sejthártyán kívül: alakot ad, véd, ellenáll a turgornak.'],
+      ['membran', 'Sejthártya', '#ffa8a8', 'Közvetlenül a sejtfal alatt; szabályozza az anyagforgalmat.'],
+      ['vakuolum', 'Központi sejtüreg (vakuólum)', '#74c0fc', 'Nagy, folyadékkal telt tér: víz, ionok, festékek tárolása; a turgor (feszesség) fenntartása.'],
+      ['kloro', 'Zöld színtest', '#2f9e44', 'Kloroplasztisz: a fotoszintézis helye; klorofillt tartalmaz, saját DNS-e van.'],
+      ['mag', 'Sejtmag', '#7048e8', 'A DNS-t tartalmazó irányító központ; a növényi sejtben gyakran a szélre szorul.'],
+      ['mito', 'Mitokondrium', '#f76707', 'A növényi sejtben is van! A sejtlégzés helye.']],
+    neuron: [
+      ['soma', 'Sejttest', '#7048e8', 'Itt van a sejtmag; az idegsejt anyagcseréjének központja.'],
+      ['dendrit', 'Dendritek', '#4dabf7', 'Rövid, elágazó nyúlványok: más idegsejtektől fogadják az ingerületet.'],
+      ['axon', 'Axon (idegrost)', '#fcc419', 'Hosszú nyúlvány: az ingerületet a sejttesttől elvezeti.'],
+      ['mielin', 'Velőshüvely (mielin)', '#f8f9fa', 'Szigetelő burok; az ingerület a befűződések között „ugrálva”, gyorsabban halad.'],
+      ['ranvier', 'Ranvier-befűződés', '#e03131', 'A velőshüvely megszakadása: itt keletkezik újra az akciós potenciál.'],
+      ['vegbunko', 'Szinaptikus végbunkók', '#e64980', 'Az axon végződései: ingerületátvivő anyagot ürítenek a szinapszisba.']],
+    virus: [
+      ['fej', 'Fej (fehérjeburok, kapszid)', '#91a7ff', 'Fehérjékből álló, húszlapú (ikozaéder) burok, amely az örökítőanyagot védi.'],
+      ['dns', 'Örökítőanyag (DNS)', '#e03131', 'A fertőzéskor a baktériumba jut, és átprogramozza azt új vírusok gyártására.'],
+      ['farok', 'Farok (összehúzódó hüvely)', '#adb5bd', 'Összehúzódva „befecskendezi” a DNS-t a baktériumba.'],
+      ['alaplemez', 'Alaplemez', '#495057', 'A farok végén; a baktérium felszínéhez kapcsolódik.'],
+      ['rost', 'Farokrostok', '#f59f00', 'Felismerik és megragadják a baktérium sejtfalának receptorait.']]
+  };
+  function view3D(app, id, api) {
+    const M = MODELS3D.find(m => m[0] === id); if (!M) { location.hash = '#labor'; return; }
+    const P = PARTINFO[id];
+    app.innerHTML = head(M[1] + ' ' + M[2], M[3]) + '<div class="lab3d"><div class="stage" id="stage"><div class="tag" id="tag">Koppints egy részre!</div><div class="hint">🖱️ Húzd: forgatás · görgő / két ujj: nagyítás · koppintás: részlet</div></div>' +
+      '<aside class="card"><h3 id="pt">Részek</h3><div id="pi" class="mut">Koppints a modellen egy részre, vagy válassz a listából.</div><div class="parts">' + P.map(p => '<button data-p="' + p[0] + '"><i style="background:' + p[2] + '"></i>' + api.esc(p[1]) + '</button>').join('') + '</div><p class="mut" style="font-size:13px;margin-bottom:0">A modell leegyszerűsített, a méretarányok nem valósak.</p></aside></div>';
+    const stage = $('#stage');
+    loadThree(() => build3D(stage, id, P, api), () => { stage.innerHTML = '<p style="color:#fff;padding:20px">A 3D-könyvtár nem tölthető be.</p>'; });
+  }
+  function build3D(stage, id, P, api) {
+    const T = window.THREE;
+    let renderer;
+    try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { stage.insertAdjacentHTML('beforeend', '<p style="color:#fff;padding:60px 20px">Ez az eszköz nem támogatja a 3D megjelenítést (WebGL).</p>'); return; }
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    stage.insertBefore(renderer.domElement, stage.firstChild);
+    const scene = new T.Scene();
+    const cam = new T.PerspectiveCamera(42, 1, 0.1, 200); cam.position.set(0, 0, 14);
+    scene.add(new T.AmbientLight(0xffffff, 0.55));
+    const dl = new T.DirectionalLight(0xffffff, 0.9); dl.position.set(5, 8, 10); scene.add(dl);
+    const dl2 = new T.DirectionalLight(0x9db4ff, 0.35); dl2.position.set(-6, -4, -5); scene.add(dl2);
+    const root = new T.Group(); scene.add(root);
+    const col = k => (P.find(p => p[0] === k) || [0, 0, '#ccc'])[2];
+    const mats = {};
+    const mat = (k, o) => { const key = k + JSON.stringify(o || {}); if (!mats[key]) mats[key] = new T.MeshStandardMaterial(Object.assign({ color: col(k), roughness: .55, metalness: .05 }, o || {})); return mats[key]; };
+    const tagged = [];
+    const add = (mesh, k, parent) => { mesh.userData.part = k; (parent || root).add(mesh); tagged.push(mesh); return mesh; };
+    const V = (x, y, z) => new T.Vector3(x, y, z);
+    function cyl(a, b, r, m, k, parent) { const d = new T.Vector3().subVectors(b, a); const g = new T.CylinderGeometry(r, r, d.length(), 10); const mesh = new T.Mesh(g, m); mesh.position.copy(a).addScaledVector(d, .5); mesh.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize()); return add(mesh, k, parent); }
+    function sph(p, r, m, k, sx, sy, sz, parent) { const mesh = new T.Mesh(new T.SphereGeometry(r, 24, 16), m); mesh.position.copy(p); if (sx) mesh.scale.set(sx, sy, sz); return add(mesh, k, parent); }
+    const R = seeded(7);
+    const inBall = (rad, avoid, ar) => { for (let i = 0; i < 200; i++) { const p = V(R() * 2 - 1, R() * 2 - 1, R() * 2 - 1).multiplyScalar(rad); if (p.length() < rad && (!avoid || p.distanceTo(avoid) > ar)) return p; } return V(0, 0, 0); };
+
+    if (id === 'dns') {
+      const n = 26, rad = 1.6, rise = .42, turn = Math.PI * 2 / 10, seq = 'ATGCGTACCGATTGCAGCTAGGCTAT';
+      let prev1, prev2;
+      for (let i = 0; i < n; i++) {
+        const a = i * turn, y = (i - n / 2) * rise;
+        const p1 = V(Math.cos(a) * rad, y, Math.sin(a) * rad), p2 = V(Math.cos(a + Math.PI * .78) * rad, y, Math.sin(a + Math.PI * .78) * rad);
+        sph(p1, .2, mat('gerinc'), 'gerinc'); sph(p2, .2, mat('gerinc'), 'gerinc');
+        if (prev1) { cyl(prev1, p1, .08, mat('gerinc'), 'gerinc'); cyl(prev2, p2, .08, mat('gerinc'), 'gerinc'); }
+        prev1 = p1; prev2 = p2;
+        const b = seq[i % seq.length], pair = { A: 'T', T: 'A', G: 'C', C: 'G' }[b];
+        const mid = p1.clone().add(p2).multiplyScalar(.5);
+        cyl(p1, mid, .13, mat(b), b); cyl(mid, p2, .13, mat(pair), pair);
+      }
+      root.rotation.z = .25; cam.position.z = 16;
+    } else if (id === 'allati') {
+      sph(V(0, 0, 0), 4, mat('membran', { transparent: true, opacity: .18, depthWrite: false, side: T.DoubleSide }), 'membran');
+      const nuc = V(.4, .2, 0);
+      sph(nuc, 1.35, mat('mag', { transparent: true, opacity: .75 }), 'mag');
+      sph(nuc.clone().add(V(.35, .3, .3)), .45, mat('magvacska'), 'magvacska');
+      for (let i = 0; i < 7; i++) { const p = inBall(3.1, nuc, 2.1); const m = new T.Mesh(new T.CapsuleGeometry(.22, .7, 6, 12), mat('mito')); m.position.copy(p); m.rotation.set(R() * 3, R() * 3, R() * 3); add(m, 'mito'); }
+      for (let i = 0; i < 4; i++) { const t = new T.Mesh(new T.TorusGeometry(1.75 + i * .28, .07, 8, 40, Math.PI * 1.1), mat('er')); t.position.copy(nuc); t.rotation.set(.3 * i, 1.2 + .2 * i, .4); add(t, 'er'); }
+      for (let i = 0; i < 40; i++) { const a = R() * Math.PI * 1.1, rr = 1.75 + Math.floor(R() * 4) * .28; const p = V(Math.cos(a) * rr, Math.sin(a) * rr, 0); const e = new T.Euler(.3 * Math.floor(R() * 4), 1.3, .4); p.applyEuler(e).add(nuc); sph(p, .06, mat('ribo'), 'ribo'); }
+      for (let i = 0; i < 30; i++) sph(inBall(3.5, nuc, 1.6), .05, mat('ribo'), 'ribo');
+      const gp = V(-2.1, -.9, .6);
+      for (let i = 0; i < 5; i++) { const d = new T.Mesh(new T.CylinderGeometry(.75 - i * .07, .75 - i * .07, .09, 24, 1, false, 0, Math.PI), mat('golgi')); d.position.copy(gp).add(V(0, i * .17, 0)); d.rotation.set(0, .8, 0); add(d, 'golgi'); }
+      for (let i = 0; i < 5; i++) sph(inBall(3.2, nuc, 2), .22, mat('lizo'), 'lizo');
+      const cp = V(-1.6, 1.8, .9);
+      cyl(cp.clone().add(V(-.25, 0, 0)), cp.clone().add(V(.25, 0, 0)), .1, mat('centri'), 'centri');
+      cyl(cp.clone().add(V(.1, -.25, .25)), cp.clone().add(V(.1, .25, .25)), .1, mat('centri'), 'centri');
+    } else if (id === 'novenyi') {
+      const box = (w, h, d, m, k) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), m); return add(b, k); };
+      box(8, 5, 5, mat('fal', { transparent: true, opacity: .28, depthWrite: false }), 'fal');
+      const e = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(8, 5, 5)), new T.LineBasicMaterial({ color: 0x8d6e3f })); e.userData.part = 'fal'; root.add(e);
+      box(7.6, 4.6, 4.6, mat('membran', { transparent: true, opacity: .12, depthWrite: false }), 'membran');
+      sph(V(.4, 0, 0), 1, mat('vakuolum', { transparent: true, opacity: .45, depthWrite: false }), 'vakuolum', 3, 1.8, 1.8);
+      for (let i = 0; i < 14; i++) { const side = i % 4; const x = (R() * 2 - 1) * 3.3; const y = side < 2 ? (side ? 1.95 : -1.95) : (R() * 2 - 1) * 1.8; const z = side >= 2 ? (side === 2 ? 1.95 : -1.95) : (R() * 2 - 1) * 1.8; const m = sph(V(x, y, z), .34, mat('kloro'), 'kloro', 1.4, .7, 1); m.rotation.set(R() * 2, R() * 2, R() * 2); }
+      sph(V(-3, 1.2, 1.2), .75, mat('mag'), 'mag');
+      for (let i = 0; i < 4; i++) { const m = new T.Mesh(new T.CapsuleGeometry(.16, .5, 6, 10), mat('mito')); m.position.set((R() * 2 - 1) * 3.2, -1.8 + R() * .3, (R() * 2 - 1) * 1.6); m.rotation.set(R() * 3, R() * 3, R() * 3); add(m, 'mito'); }
+      cam.position.z = 15;
+    } else if (id === 'neuron') {
+      const so = V(-4, 0, 0);
+      sph(so, .9, mat('soma'), 'soma');
+      const branch = (from, dir, len, r, depth) => { const to = from.clone().addScaledVector(dir, len); cyl(from, to, r, mat('dendrit'), 'dendrit'); if (depth > 0) for (let k = 0; k < 2; k++) { const nd = dir.clone().add(V(R() - .5, R() - .5, R() - .5)).normalize(); branch(to, nd, len * .7, r * .7, depth - 1); } };
+      for (let i = 0; i < 6; i++) { const a = Math.PI * (.55 + i * .18); const d = V(Math.cos(a), Math.sin(a) * (i % 2 ? 1 : -1), (R() - .5) * .8).normalize(); branch(so.clone().addScaledVector(d, .8), d, 1.2, .1, 2); }
+      const ax0 = so.clone().add(V(.85, 0, 0)), ax1 = V(5, 0, 0);
+      cyl(ax0, ax1, .1, mat('axon'), 'axon');
+      for (let x = -2.6; x < 4.3; x += 1.15) { cyl(V(x, 0, 0), V(x + .9, 0, 0), .26, mat('mielin', { roughness: .3 }), 'mielin'); sph(V(x + 1.02, 0, 0), .13, mat('ranvier'), 'ranvier'); }
+      for (let i = 0; i < 5; i++) { const d = V(1, (i - 2) * .45, (R() - .5) * .6).normalize(); const end = ax1.clone().addScaledVector(d, 1.2); cyl(ax1, end, .07, mat('axon'), 'axon'); sph(end, .2, mat('vegbunko'), 'vegbunko'); }
+      cam.position.z = 13;
+    } else if (id === 'virus') {
+      const headM = new T.Mesh(new T.IcosahedronGeometry(1.5, 0), mat('fej', { transparent: true, opacity: .55, flatShading: true })); headM.position.set(0, 2.7, 0); headM.scale.set(1, 1.25, 1); add(headM, 'fej');
+      const wire = new T.LineSegments(new T.EdgesGeometry(new T.IcosahedronGeometry(1.5, 0)), new T.LineBasicMaterial({ color: 0x3b5bdb })); wire.position.copy(headM.position); wire.scale.copy(headM.scale); wire.userData.part = 'fej'; root.add(wire);
+      const pts = []; for (let i = 0; i < 160; i++) { const t = i / 160 * Math.PI * 12; pts.push(V(Math.cos(t) * .7 * Math.sin(i / 160 * Math.PI), 2.7 + (i / 160 - .5) * 2.4, Math.sin(t) * .7 * Math.sin(i / 160 * Math.PI))); }
+      add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 300, .05, 6, false), mat('dns')), 'dns');
+      cyl(V(0, 1.15, 0), V(0, -1.4, 0), .32, mat('farok'), 'farok');
+      for (let y = 1; y > -1.4; y -= .28) { const ring = new T.Mesh(new T.TorusGeometry(.34, .05, 6, 20), mat('farok')); ring.position.set(0, y, 0); ring.rotation.x = Math.PI / 2; add(ring, 'farok'); }
+      const plate = new T.Mesh(new T.CylinderGeometry(.75, .75, .18, 6), mat('alaplemez')); plate.position.set(0, -1.5, 0); add(plate, 'alaplemez');
+      for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; const p0 = V(Math.cos(a) * .7, -1.5, Math.sin(a) * .7); const p1 = V(Math.cos(a) * 1.9, -.6, Math.sin(a) * 1.9); const p2 = V(Math.cos(a) * 2.6, -2.9, Math.sin(a) * 2.6); cyl(p0, p1, .05, mat('rost'), 'rost'); cyl(p1, p2, .05, mat('rost'), 'rost'); }
+      root.position.y = -.4; cam.position.z = 13;
+    }
+
+    // --- interakció ---
+    let rx = .25, ry = 0, auto = true, dist = cam.position.z;
+    const ptrs = new Map(); let pinch0 = 0, dist0 = dist, moved = 0;
+    const el = renderer.domElement;
+    el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; auto = false; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); dist0 = dist; } });
+    el.addEventListener('pointermove', e => { const p = ptrs.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; moved += Math.abs(dx) + Math.abs(dy); if (ptrs.size === 1) { ry += dx * .01; rx = Math.max(-1.4, Math.min(1.4, rx + dy * .01)); } p.x = e.clientX; p.y = e.clientY; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0) dist = Math.max(5, Math.min(30, dist0 * pinch0 / d)); } });
+    const up = e => { if (ptrs.size === 1 && moved < 8) pick(e); ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0; };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', e => ptrs.delete(e.pointerId));
+    el.addEventListener('wheel', e => { e.preventDefault(); dist = Math.max(5, Math.min(30, dist * (e.deltaY > 0 ? 1.08 : .92))); }, { passive: false });
+    const ray = new T.Raycaster(), mv = new T.Vector2();
+    let sel = null; const seen = new Set();
+    function select(k) {
+      sel = k; tagged.forEach(m => { const on = m.userData.part === k; if (m.material.emissive) { m.material = m.material.clone(); m.material.emissive = new T.Color(on ? 0x444444 : 0x000000); } });
+      const info = P.find(p => p[0] === k); if (!info) return;
+      $('#tag').textContent = info[1]; $('#pt').textContent = info[1]; $('#pi').textContent = info[3];
+      $$('.parts button').forEach(b => b.classList.toggle('on', b.dataset.p === k));
+      seen.add(k); if (seen.size >= Math.min(P.length, 4)) award(api, '3d-' + id, 10);
+    }
+    function pick(e) { const r = el.getBoundingClientRect(); mv.x = ((e.clientX - r.left) / r.width) * 2 - 1; mv.y = -((e.clientY - r.top) / r.height) * 2 + 1; ray.setFromCamera(mv, cam); const hit = ray.intersectObjects(tagged, false).find(h => !(h.object.material.opacity < .2)) || ray.intersectObjects(tagged, false)[0]; if (hit) select(hit.object.userData.part); }
+    $$('.parts button').forEach(b => b.onclick = () => select(b.dataset.p));
+    const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    const ro = new ResizeObserver(resize); ro.observe(stage); resize();
+    loop(dt => { if (auto) ry += dt * .35; root.rotation.y = ry; root.rotation.x = rx; cam.position.z += (dist - cam.position.z) * .2; renderer.render(scene, cam); });
+    CLEAN.push(() => { ro.disconnect(); renderer.dispose(); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); }); });
+  }
+
+  // ================= KÍSÉRLETEK =================
+  function expShell(app, api, title, sub, ctrlHTML, ratio) {
+    app.innerHTML = head(title, sub) + '<div class="exp"><div><canvas class="cv" id="cv"></canvas><div class="state" id="st" style="margin-top:12px"></div></div><aside class="card ctrl" id="ctrl">' + ctrlHTML + '</aside></div><div id="extra"></div>';
+    const cv = $('#cv'); let g = fitCanvas(cv, ratio);
+    const ro = new ResizeObserver(() => { g = fitCanvas(cv, ratio); }); ro.observe(cv); CLEAN.push(() => ro.disconnect());
+    return () => g;
+  }
+  const slider = (id, label, min, max, step, val, unit) => '<label>' + label + ': <span class="val" id="' + id + 'v">' + val + (unit || '') + '</span><input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '"></label>';
+
+  // --- Ozmózis ---
+  function expOsmosis(app, api) {
+    const G = expShell(app, api, '💧 Ozmózis', 'Tedd a sejtet különböző töménységű konyhasóoldatba, és figyeld, merre áramlik a víz!',
+      '<label>Sejt<select id="ty"><option value="rbc">Emberi vörösvértest</option><option value="plant">Vöröshagyma-hámsejt</option></select></label>' + slider('nacl', 'NaCl-koncentráció', 0, 3, .1, .9, ' %') +
+      '<p class="mut" style="margin:0;font-size:14px">Az emberi sejtekkel a 0,9%-os konyhasóoldat (fiziológiás sóoldat) izotóniás.</p>', .62);
+    let ty = 'rbc', c = .9, size = 1, burst = 0, t = 0; const R = seeded(3); const drops = Array.from({ length: 26 }, () => ({ a: R() * 6.3, r: R(), s: .5 + R() }));
+    let tried = new Set();
+    const upd = () => { ty = $('#ty').value; c = +$('#nacl').value; $('#cv').setAttribute('aria-label', 'Ozmózis-szimuláció'); $('#cv').setAttribute('role', 'img'); $('#naclv').textContent = c.toFixed(1).replace('.', ',') + ' %'; burst = 0; const k = c < .85 ? 'hipo' : c > .95 ? 'hiper' : 'izo'; tried.add(ty + k); if (tried.size >= 4) award(api, 'osm', 10); };
+    $('#ty').onchange = upd; $('#nacl').oninput = upd; upd();
+    loop(dt => {
+      t += dt; const { ctx, w, h } = G(); ctx.clearRect(0, 0, w, h);
+      const tone = c < .85 ? -1 : c > .95 ? 1 : 0; // -1 hipotóniás, 1 hipertóniás
+      ctx.fillStyle = 'rgba(116,192,252,' + (.15 + c * .12) + ')'; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 60; i++) { ctx.fillStyle = '#fff'; ctx.globalAlpha = .55; const x = (i * 97 % w), y = (i * 53 % h); ctx.beginPath(); ctx.arc(x, y, 1.5 + c, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+      const cx = w / 2, cy = h / 2, base = Math.min(w, h) * .27;
+      let target, msg;
+      if (ty === 'rbc') {
+        if (c < .4) { target = 1.45; msg = '💥 **Erősen hipotóniás** oldat: a víz beáramlik, a vörösvértest megduzzad és szétreped (**hemolízis**).'; }
+        else if (tone < 0) { target = 1 + (.9 - c) * .9; msg = '⬇️ **Hipotóniás** oldat: hígabb, mint a sejt belseje – a víz **beáramlik**, a sejt megduzzad.'; }
+        else if (tone > 0) { target = Math.max(.62, 1 - (c - .9) * .22); msg = '⬆️ **Hipertóniás** oldat: töményebb – a víz **kiáramlik**, a sejt összezsugorodik (fodros lesz).'; }
+        else { target = 1; msg = '⚖️ **Izotóniás** oldat: a víz be- és kiáramlása egyensúlyban – a sejt alakja nem változik.'; }
+        size += (target - size) * dt * 1.6;
+        if (c < .4 && size > 1.38) burst = Math.min(1, burst + dt * .8);
+        ctx.save(); ctx.translate(cx, cy);
+        if (burst > 0) { ctx.globalAlpha = 1 - burst; }
+        ctx.beginPath(); const rr = base * size, crenate = tone > 0 ? Math.min(1, (c - .9) / 1.2) : 0;
+        for (let i = 0; i <= 120; i++) { const a = i / 120 * Math.PI * 2; const r = rr * (1 + crenate * .09 * Math.sin(a * 14)); const x = Math.cos(a) * r, y = Math.sin(a) * r * .82; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        ctx.closePath(); const gr = ctx.createRadialGradient(0, 0, rr * .15, 0, 0, rr); gr.addColorStop(0, '#ff8787'); gr.addColorStop(.5, '#e03131'); gr.addColorStop(1, '#a51111'); ctx.fillStyle = gr; ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.ellipse(0, 0, rr * .45 * (2 - size) * .6, rr * .35 * (2 - size) * .6, 0, 0, 7); ctx.fill();
+        if (burst > 0) { ctx.globalAlpha = burst; ctx.fillStyle = '#e03131'; for (let i = 0; i < 18; i++) { const a = i / 18 * 6.28; ctx.beginPath(); ctx.arc(Math.cos(a) * rr * (1 + burst), Math.sin(a) * rr * (1 + burst) * .8, 4, 0, 7); ctx.fill(); } }
+        ctx.restore();
+      } else {
+        const wallW = base * 2.6, wallH = base * 1.7;
+        let target2; if (c <= 1) { target2 = 1; msg = c < .85 ? '⬇️ **Hipotóniás** oldat: víz áramlik be, de a **sejtfal** megakadályozza a szétrepedést – a sejt feszes (**turgor**).' : '⚖️ Közel **izotóniás** oldat: a sejt feszes, a protoplaszt kitölti a sejtfalat.'; }
+        else { target2 = Math.max(.45, 1 - (c - 1) * .3); msg = '⬆️ **Hipertóniás** oldat: a víz kiáramlik, a protoplaszt elválik a sejtfaltól – ez a **plazmolízis**.'; }
+        size += (target2 - size) * dt * 1.6;
+        ctx.save(); ctx.translate(cx, cy);
+        ctx.fillStyle = '#e9f5db'; ctx.strokeStyle = '#8d6e3f'; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(-wallW / 2, -wallH / 2, wallW, wallH, 14); ctx.fill(); ctx.stroke();
+        const pw = (wallW - 14) * size, ph = (wallH - 14) * (size * .9 + .1);
+        ctx.fillStyle = '#d0bfff'; ctx.strokeStyle = '#7950f2'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(-pw / 2, -ph / 2, pw, ph, 18 + (1 - size) * 40); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(116,192,252,.7)'; ctx.beginPath(); ctx.ellipse(0, 0, pw * .38, ph * .34, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = '#5f3dc4'; ctx.beginPath(); ctx.arc(-pw * .34, -ph * .2, Math.min(pw, ph) * .1, 0, 7); ctx.fill();
+        ctx.restore();
+      }
+      // vízmolekulák mozgása
+      drops.forEach(d => { const dir = tone < 0 ? -1 : tone > 0 ? 1 : 0; d.r += dir * dt * .25 * d.s; if (d.r > 1) d.r = 0; if (d.r < 0) d.r = 1; const rr = base * (1.05 + d.r * .9); const x = cx + Math.cos(d.a) * rr, y = cy + Math.sin(d.a) * rr * .8; ctx.fillStyle = '#1c7ed6'; ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 7); ctx.fill(); });
+      ctx.fillStyle = '#1c2333'; ctx.font = '700 15px Nunito, sans-serif'; ctx.fillText('NaCl: ' + c.toFixed(1).replace('.', ',') + ' %', 12, 22);
+      ctx.fillText('💧 = víz' + (tone ? (tone < 0 ? ' – befelé áramlik' : ' – kifelé áramlik') : ' – egyensúly'), 12, 42);
+      $('#st').innerHTML = api.inl(msg);
+    });
+    const q = quizBox(api, 'osm-q', [['Milyen oldatban zsugorodik össze a vörösvértest?', 'hipertóniás', 'hipotóniás', 'izotóniás', 'desztillált vízben'], ['Mi a plazmolízis?', 'a protoplaszt elválása a sejtfaltól hipertóniás oldatban', 'a vörösvértest szétrepedése', 'a sejtfal feloldódása', 'a sejtmag osztódása'], ['Miért nem reped szét a növényi sejt desztillált vízben?', 'a sejtfal ellenáll a turgornak', 'nincs benne víz', 'nincs sejthártyája', 'a vakuólum kilöki a vizet']]);
+    $('#extra').innerHTML = q.html; q.bind();
+  }
+
+  // --- Enzimaktivitás ---
+  const ENZ = { amilaz: ['Nyál-amiláza (keményítőbontó)', 37, 6.8], pepszin: ['Pepszin (gyomor, fehérjebontó)', 37, 2], tripszin: ['Tripszin (vékonybél, fehérjebontó)', 37, 8], taq: ['Hőkedvelő baktérium DNS-polimeráza', 72, 8] };
+  function activity(e, T, pH) {
+    const [, To, pHo] = ENZ[e];
+    let fT = T <= To ? Math.pow(2, (T - To) / 10) : Math.max(0, 1 - Math.pow((T - To) / 16, 2));
+    if (T > To + 16) fT = 0;
+    const fp = Math.exp(-Math.pow((pH - pHo) / 1.6, 2));
+    return Math.max(0, fT * fp);
+  }
+  function expEnzyme(app, api) {
+    const G = expShell(app, api, '🔑 Enzimaktivitás', 'Állítsd be a hőmérsékletet és a pH-t – figyeld, milyen gyorsan alakítja át az enzim a szubsztrátot!',
+      '<label>Enzim<select id="en">' + Object.entries(ENZ).map(([k, v]) => '<option value="' + k + '">' + v[0] + '</option>').join('') + '</select></label>' + slider('T', 'Hőmérséklet', 0, 90, 1, 37, ' °C') + slider('pH', 'pH', 1, 13, .5, 7, '') +
+      '<button class="btn pri" id="rec">📋 Mérés rögzítése</button><table class="mtab" id="tab"><tr><th>Enzim</th><th>°C</th><th>pH</th><th>Aktivitás</th></tr></table>', .62);
+    const R = seeded(11); const parts = Array.from({ length: 70 }, () => ({ x: R(), y: R(), vx: R() - .5, vy: R() - .5, p: false }));
+    let e = 'amilaz', T = 37, pH = 7, prod = 0, rows = 0;
+    const upd = () => { e = $('#en').value; T = +$('#T').value; pH = +$('#pH').value; $('#Tv').textContent = T + ' °C'; $('#pHv').textContent = String(pH).replace('.', ','); };
+    $('#en').onchange = () => { upd(); parts.forEach(p => p.p = false); prod = 0; }; $('#T').oninput = upd; $('#pH').oninput = upd; upd();
+    $('#rec').onclick = () => { const a = activity(e, T, pH); rows++; $('#tab').insertAdjacentHTML('beforeend', '<tr><td>' + ENZ[e][0].split(' (')[0] + '</td><td>' + T + '</td><td>' + pH + '</td><td>' + Math.round(a * 100) + '%</td></tr>'); if (rows >= 4) award(api, 'enz', 10); };
+    let reset = 0;
+    loop(dt => {
+      const { ctx, w, h } = G(); ctx.clearRect(0, 0, w, h);
+      const a = activity(e, T, pH); const half = w * .55;
+      // részecskék
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, half, h); ctx.clip();
+      ctx.fillStyle = '#f1f8ff'; ctx.fillRect(0, 0, half, h);
+      const ez = [[.3, .35], [.7, .6], [.45, .8]];
+      ez.forEach(([x, y]) => { ctx.fillStyle = a > .02 ? '#7048e8' : '#adb5bd'; ctx.beginPath(); const X = x * half, Y = y * h; ctx.moveTo(X - 18, Y - 14); ctx.lineTo(X + 18, Y - 14); ctx.lineTo(X + 18, Y + 14); ctx.lineTo(X + 4, Y + 14); ctx.lineTo(X + 4, Y + 4); ctx.lineTo(X - 4, Y + 4); ctx.lineTo(X - 4, Y + 14); ctx.lineTo(X - 18, Y + 14); ctx.closePath(); ctx.fill(); });
+      parts.forEach(p => { p.x += p.vx * dt * .25; p.y += p.vy * dt * .25; if (p.x < 0 || p.x > 1) p.vx *= -1; if (p.y < 0 || p.y > 1) p.vy *= -1; if (!p.p && Math.random() < a * dt * .35) { p.p = true; prod++; } ctx.fillStyle = p.p ? '#f76707' : '#1c7ed6'; ctx.beginPath(); ctx.arc(p.x * half, p.y * h, p.p ? 4 : 6, 0, 7); ctx.fill(); });
+      ctx.restore();
+      if (parts.every(p => p.p)) { reset += dt; if (reset > 1.5) { parts.forEach(p => p.p = false); reset = 0; } }
+      ctx.fillStyle = '#1c2333'; ctx.font = '700 13px Nunito, sans-serif'; ctx.fillText('🟦 szubsztrát  🟧 termék  🟪 enzim', 10, h - 10);
+      // grafikon: aktivitás – hőmérséklet
+      const gx = half + 24, gw = w - gx - 14, gy = 24, gh = h - 70;
+      ctx.strokeStyle = '#495057'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+      ctx.strokeStyle = '#7048e8'; ctx.lineWidth = 2.5; ctx.beginPath(); for (let x = 0; x <= 90; x++) { const X = gx + x / 90 * gw, Y = gy + gh - activity(e, x, pH) * gh; x ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } ctx.stroke();
+      ctx.fillStyle = '#e03131'; ctx.beginPath(); ctx.arc(gx + T / 90 * gw, gy + gh - a * gh, 6, 0, 7); ctx.fill();
+      ctx.fillStyle = '#1c2333'; ctx.font = '700 12px Nunito, sans-serif'; ctx.fillText('aktivitás', gx + 4, gy - 8); ctx.fillText('0 °C', gx - 6, gy + gh + 16); ctx.fillText('90 °C', gx + gw - 30, gy + gh + 16);
+      ctx.fillText('optimum: ' + ENZ[e][1] + ' °C, pH ' + String(ENZ[e][2]).replace('.', ','), gx, gy + gh + 34);
+      let msg = 'Aktivitás: **' + Math.round(a * 100) + '%**. ';
+      if (T > ENZ[e][1] + 8) msg += 'Túl magas a hőmérséklet: az enzim fehérjeszerkezete **denaturálódik**, működése leáll.';
+      else if (T < ENZ[e][1] - 15) msg += 'Hidegben a molekulák lassan mozognak – a reakció lassú, de az enzim nem károsodik.';
+      else if (Math.abs(pH - ENZ[e][2]) > 2) msg += 'A pH messze van az enzim optimumától – az aktív centrum alakja megváltozik.';
+      else msg += 'Közel az optimumhoz: gyors reakció!';
+      $('#st').innerHTML = api.inl(msg);
+    });
+    const q = quizBox(api, 'enz-q', [['Mi történik az emberi enzimmel 70 °C-on?', 'denaturálódik, aktivitása megszűnik', 'gyorsabban működik', 'nem változik', 'megkettőződik'], ['Melyik enzim működik savas közegben?', 'pepszin', 'nyál-amiláza', 'tripszin', 'egyik sem'], ['Miért működik a hőkedvelő baktérium enzime 72 °C-on?', 'a hőforrásokhoz alkalmazkodott, hőstabil fehérje', 'mert nem fehérje', 'mert nincs aktív centruma', 'mert a pH-ja 2']]);
+    $('#extra').innerHTML = q.html; q.bind();
+  }
+
+  // --- Fotoszintézis ---
+  function expPhoto(app, api) {
+    const G = expShell(app, api, '☀️ Fotoszintézis – buborékszámlálás', 'A vízipestis (Elodea) hajtása fényben oxigénbuborékokat termel. Hogyan függ ez a fényerősségtől?',
+      slider('L', 'Fényerősség', 0, 100, 5, 50, ' %') + '<label>CO₂ a vízben<select id="co"><option value="4">kevés</option><option value="9" selected>közepes</option><option value="15">sok (szódavíz)</option></select></label>' + slider('Tt', 'Hőmérséklet', 5, 45, 1, 25, ' °C') +
+      '<button class="btn pri" id="rec">📋 Mérés rögzítése</button><table class="mtab" id="tab"><tr><th>Fény</th><th>CO₂</th><th>°C</th><th>buborék/perc</th></tr></table>', .62);
+    let L = 50, co = 9, Tt = 25, acc = 0; const bubbles = []; const pts = [];
+    const fT = t => t <= 27 ? Math.max(0, (t - 3) / 24) : Math.max(0, 1 - (t - 27) / 14);
+    const rate = () => co * (L / (L + 30)) * 2.2 * fT(Tt);
+    const upd = () => { L = +$('#L').value; co = +$('#co').value; Tt = +$('#Tt').value; $('#Lv').textContent = L + ' %'; $('#Ttv').textContent = Tt + ' °C'; };
+    ['L', 'Tt'].forEach(i => $('#' + i).oninput = upd); $('#co').onchange = upd; upd();
+    $('#rec').onclick = () => { const r = Math.round(rate()); pts.push([L, r, co]); $('#tab').insertAdjacentHTML('beforeend', '<tr><td>' + L + '%</td><td>' + $('#co').selectedOptions[0].text + '</td><td>' + Tt + '</td><td>' + r + '</td></tr>'); if (pts.length >= 5) award(api, 'photo', 10); };
+    loop(dt => {
+      const { ctx, w, h } = G(); ctx.clearRect(0, 0, w, h);
+      const r = rate(); acc += r / 60 * dt * 6; while (acc > 1) { acc--; bubbles.push({ x: 0, y: 0, s: 3 + Math.random() * 3 }); }
+      const bx = w * .42, by = h * .12, bw = w * .3, bh = h * .78;
+      // lámpa
+      const lx = w * .1, ly = h * .45; const glow = ctx.createRadialGradient(lx, ly, 4, lx, ly, 60 + L * 2); glow.addColorStop(0, 'rgba(255,224,102,' + (L / 100) + ')'); glow.addColorStop(1, 'rgba(255,224,102,0)'); ctx.fillStyle = glow; ctx.fillRect(0, 0, w * .6, h);
+      ctx.fillStyle = '#495057'; ctx.fillRect(lx - 14, ly - 22, 28, 44); ctx.fillStyle = L ? '#ffe066' : '#868e96'; ctx.beginPath(); ctx.arc(lx + 16, ly, 13, 0, 7); ctx.fill();
+      // főzőpohár
+      ctx.fillStyle = 'rgba(165,216,255,.45)'; ctx.fillRect(bx, by + 20, bw, bh - 20); ctx.strokeStyle = '#495057'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by); ctx.stroke();
+      // tölcsér és kémcső
+      const tx = bx + bw / 2; ctx.strokeStyle = '#868e96'; ctx.beginPath(); ctx.moveTo(tx - bw * .32, by + bh * .55); ctx.lineTo(tx - 8, by + bh * .3); ctx.lineTo(tx - 8, by + 10); ctx.moveTo(tx + bw * .32, by + bh * .55); ctx.lineTo(tx + 8, by + bh * .3); ctx.lineTo(tx + 8, by + 10); ctx.stroke();
+      // növény
+      ctx.strokeStyle = '#2b8a3e'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(tx, by + bh - 4); ctx.lineTo(tx, by + bh * .62); ctx.stroke();
+      for (let i = 0; i < 9; i++) { const y = by + bh - 10 - i * (bh * .38 / 9); ctx.fillStyle = '#37b24d'; ctx.beginPath(); ctx.ellipse(tx - 10, y, 10, 4, -.5, 0, 7); ctx.ellipse(tx + 10, y - 3, 10, 4, .5, 0, 7); ctx.fill(); }
+      // buborékok
+      bubbles.forEach(b => { b.y += dt * 90; const y = by + bh * .6 - b.y; const x = tx + Math.sin(b.y / 12) * 3; ctx.strokeStyle = '#1971c2'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, b.s, 0, 7); ctx.stroke(); });
+      while (bubbles.length && by + bh * .6 - bubbles[0].y < by + 14) bubbles.shift();
+      // grafikon
+      const gx = w * .78, gw = w * .2, gy = h * .1, gh = h * .62;
+      ctx.strokeStyle = '#495057'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+      pts.forEach(p => { ctx.fillStyle = p[2] === 15 ? '#2f9e44' : p[2] === 4 ? '#f59f00' : '#1c7ed6'; ctx.beginPath(); ctx.arc(gx + p[0] / 100 * gw, gy + gh - Math.min(1, p[1] / 30) * gh, 4, 0, 7); ctx.fill(); });
+      ctx.fillStyle = '#1c2333'; ctx.font = '700 11px Nunito, sans-serif'; ctx.fillText('buborék/perc', gx - 4, gy - 6); ctx.fillText('fény →', gx + gw - 34, gy + gh + 14);
+      ctx.font = '800 18px Nunito, sans-serif'; ctx.fillText(Math.round(r) + ' buborék/perc', 12, 26);
+      let msg = 'A fotoszintézis sebessége: **' + Math.round(r) + ' buborék/perc**. ';
+      if (L === 0) msg += 'Sötétben nincs fényszakasz – nem keletkezik oxigén.';
+      else if (L >= 70 && co < 9) msg += 'Hiába erős a fény: most a **kevés CO₂ a limitáló tényező**.';
+      else if (Tt > 35) msg += 'Túl meleg: a fotoszintézis enzimjei károsodnak.';
+      else if (L >= 70) msg += 'Erős fényben a görbe **telítődik** – a további fény már alig gyorsít.';
+      else msg += 'A fényerősség növelésével nő a buborékok száma.';
+      $('#st').innerHTML = api.inl(msg);
+    });
+    const q = quizBox(api, 'photo-q', [['Mi a buborékokban távozó gáz?', 'oxigén', 'szén-dioxid', 'nitrogén', 'vízgőz'], ['Mi történik, ha erős fényben kevés a CO₂?', 'a CO₂ lesz a limitáló tényező, nem nő tovább a sebesség', 'a sebesség korlátlanul nő', 'a növény széndioxidot termel', 'megáll a légzés'], ['Honnan származik a felszabaduló oxigén?', 'a víz bontásából', 'a CO₂-ből', 'a glükózból', 'a talajból']]);
+    $('#extra').innerHTML = q.html; q.bind();
+  }
+
+  // --- Punnett ---
+  const PMODES = {
+    mono: { t: 'Egy gén, teljes dominancia (borsó magszíne)', opts: ['AA', 'Aa', 'aa'], ph: g => g.includes('A') ? 'sárga' : 'zöld', split: g => [g[0], g[1]] },
+    inter: { t: 'Intermedier öröklődés (csodatölcsér virágszíne)', opts: ['PP', 'PF', 'FF'], ph: g => g === 'PP' ? 'piros' : g === 'FF' ? 'fehér' : 'rózsaszín', split: g => [g[0], g[1]] },
+    abo: { t: 'AB0 vércsoport (kodominancia)', opts: ['AA', 'A0', 'BB', 'B0', 'AB', '00'], ph: g => { const s = g.split('').sort().join(''); return s === '00' ? '0' : s.includes('A') && s.includes('B') ? 'AB' : s.includes('A') ? 'A' : 'B'; }, split: g => [g[0], g[1]] },
+    xl: { t: 'X-hez kötött recesszív (színtévesztés)', opts: ['XX', 'XXᶜ', 'XᶜXᶜ', 'XY', 'XᶜY'], ph: g => { const male = g.includes('Y'); const c = (g.match(/Xᶜ/g) || []).length; return male ? (c ? 'színtévesztő fiú' : 'ép fiú') : (c === 2 ? 'színtévesztő lány' : c === 1 ? 'hordozó lány (ép)' : 'ép lány'); }, split: g => g.match(/Xᶜ|X|Y/g) }
+  };
+  function expPunnett(app, api) {
+    app.innerHTML = head('🫛 Öröklődés – Punnett-tábla', 'Válaszd ki a szülők genotípusát, és nézd meg az utódok lehetséges genotípusait és arányait!') +
+      '<div class="exp"><div class="card" id="pres"></div><aside class="card ctrl"><label>Öröklésmenet<select id="pm">' + Object.entries(PMODES).map(([k, v]) => '<option value="' + k + '">' + v.t + '</option>').join('') + '</select></label><label>Anya<select id="pa"></select></label><label>Apa<select id="pb"></select></label><button class="btn pri" id="sim">🎲 100 utód szimulálása</button><div id="simres"></div></aside></div><div id="extra"></div>';
+    let n = 0;
+    const fill = () => { const m = PMODES[$('#pm').value]; const fem = $('#pm').value === 'xl' ? m.opts.filter(o => !o.includes('Y')) : m.opts; const mal = $('#pm').value === 'xl' ? m.opts.filter(o => o.includes('Y')) : m.opts; $('#pa').innerHTML = fem.map(o => '<option>' + o + '</option>').join(''); $('#pb').innerHTML = mal.map(o => '<option>' + o + '</option>').join(''); if (fem.length > 1) $('#pa').selectedIndex = 1; if (mal.length > 1) $('#pb').selectedIndex = Math.min(1, mal.length - 1); draw(); };
+    const kids = () => { const m = PMODES[$('#pm').value]; const a = m.split($('#pa').value), b = m.split($('#pb').value); const out = []; a.forEach(x => b.forEach(y => { const ord = { mono: 'Aa', inter: 'PF', abo: 'AB0' }[$('#pm').value] || ''; let g = $('#pm').value === 'xl' ? (y === 'Y' ? x + 'Y' : [x, y].sort((p, q) => p.length - q.length).join('')) : [x, y].sort((p, q) => ord.indexOf(p) - ord.indexOf(q)).join(''); out.push(g); })); return { a, b, out, m }; };
+    const draw = () => {
+      const { a, b, out, m } = kids(); const cnt = {}; out.forEach(g => { const p = m.ph(g); cnt[p] = (cnt[p] || 0) + 1; });
+      $('#pres').innerHTML = '<h3>Punnett-tábla</h3><div class="scroll"><table class="pun"><tr><th>♀ \\ ♂</th>' + b.map(x => '<th>' + x + '</th>').join('') + '</tr>' + a.map((x, i) => '<tr><th>' + x + '</th>' + b.map((y, j) => '<td>' + out[i * b.length + j] + '<div style="font-size:11px;font-weight:700;color:#667085">' + m.ph(out[i * b.length + j]) + '</div></td>').join('') + '</tr>').join('') + '</table></div>' +
+        '<h3>Várható fenotípus-arány</h3><div class="bars">' + Object.entries(cnt).map(([k, v]) => '<div><span>' + k + '</span><i style="width:' + (v / out.length * 100) + '%"></i><span>' + Math.round(v / out.length * 100) + '%</span></div>').join('') + '</div>';
+      n++; if (n >= 6) award(api, 'pun', 10);
+    };
+    $('#pm').onchange = () => { $('#simres').innerHTML = ''; fill(); }; $('#pa').onchange = draw; $('#pb').onchange = draw; fill();
+    $('#sim').onclick = () => { const { out, m } = kids(); const c = {}; for (let i = 0; i < 100; i++) { const p = m.ph(out[Math.floor(Math.random() * out.length)]); c[p] = (c[p] || 0) + 1; } $('#simres').innerHTML = '<p class="mut" style="margin:6px 0 0">100 véletlen utód:</p><div class="bars">' + Object.entries(c).map(([k, v]) => '<div><span>' + k + '</span><i style="width:' + v + '%"></i><span>' + v + '</span></div>').join('') + '</div><p class="mut" style="font-size:13px">A véletlen miatt a valós arány eltérhet a várttól – minél több utód, annál közelebb kerül hozzá.</p>'; };
+    const q = quizBox(api, 'pun-q', [['Aa × Aa: hány százalék lesz recesszív fenotípusú?', '25%', '50%', '75%', '0%'], ['A0 × B0 szülők gyermeke milyen vércsoportú lehet?', 'A, B, AB vagy 0', 'csak AB', 'csak A vagy B', 'csak 0'], ['Hordozó anya (XXᶜ) és ép apa (XY) fiainak hány százaléka színtévesztő?', '50%', '25%', '100%', '0%']]);
+    $('#extra').innerHTML = q.html; q.bind();
+  }
+
+  // --- Ragadozó–zsákmány ---
+  function expPop(app, api) {
+    const G = expShell(app, api, '🦊 Ragadozó–zsákmány modell', 'Nyulak és rókák populációjának változása (Lotka–Volterra-modell). Változtasd a paramétereket, és figyeld a ciklusokat!',
+      slider('a', 'Nyulak szaporodása', .2, 1.5, .05, .8, '') + slider('b', 'Ragadozás erőssége', .005, .05, .005, .02, '') + slider('d', 'Rókák elhullása', .2, 1.2, .05, .6, '') + slider('e', 'Rókák szaporodása zsákmányból', .002, .02, .001, .008, '') +
+      '<button class="btn pri" id="run">▶ Újraindítás</button>', .55);
+    let pts = [], i = 0, runs = 0;
+    const sim = () => { const a = +$('#a').value, b = +$('#b').value, d = +$('#d').value, e = +$('#e').value; ['a', 'b', 'd', 'e'].forEach(k => $('#' + k + 'v').textContent = String(+$('#' + k).value).replace('.', ',')); let x = 80, y = 20; pts = []; const dt = .02; for (let k = 0; k < 2500; k++) { const dx = a * x - b * x * y, dy = e * x * y - d * y; x = Math.max(.01, x + dx * dt); y = Math.max(.01, y + dy * dt); if (k % 5 === 0) pts.push([x, y]); } i = 0; runs++; if (runs >= 4) award(api, 'pop', 10); };
+    ['a', 'b', 'd', 'e'].forEach(k => $('#' + k).oninput = sim); $('#run').onclick = sim; sim();
+    loop(dt => {
+      const { ctx, w, h } = G(); ctx.clearRect(0, 0, w, h); i = Math.min(pts.length, i + dt * 120);
+      const mx = Math.max(...pts.map(p => Math.max(p[0], p[1]))) * 1.1; const gx = 40, gy = 20, gw = w - 60, gh = h - 60;
+      ctx.strokeStyle = '#495057'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+      [[0, '#2f9e44', '🐰 nyulak'], [1, '#e8590c', '🦊 rókák']].forEach(([k, c, l], j) => { ctx.strokeStyle = c; ctx.lineWidth = 2.5; ctx.beginPath(); for (let n = 0; n < i; n++) { const X = gx + n / pts.length * gw, Y = gy + gh - pts[n][k] / mx * gh; n ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } ctx.stroke(); ctx.fillStyle = c; ctx.font = '800 14px Nunito, sans-serif'; ctx.fillText(l, gx + 10 + j * 110, gy + 14); });
+      ctx.fillStyle = '#1c2333'; ctx.font = '700 12px Nunito, sans-serif'; ctx.fillText('egyedszám', 4, gy + 4); ctx.fillText('idő →', gx + gw - 30, gy + gh + 18);
+    });
+    $('#st').innerHTML = api.inl('Figyeld meg: a **rókák csúcsa mindig késik** a nyulakéhoz képest. Sok nyúl → több táplálék → több róka → kevesebb nyúl → éhező rókák → újra sok nyúl. A két populáció **ciklikusan ingadozik**.');
+    const q = quizBox(api, 'pop-q', [['Miért késik a rókák egyedszámának csúcsa a nyulakéhoz képest?', 'a rókák szaporodásához előbb sok zsákmány kell', 'a rókák lassabban mozognak', 'a nyulak megeszik a rókákat', 'véletlen egybeesés'], ['Mi történik a rókákkal, ha a nyulak száma nagyon lecsökken?', 'a rókák száma is csökken', 'a rókák száma nő', 'a rókák nyulakká alakulnak', 'semmi']]);
+    $('#extra').innerHTML = q.html; q.bind();
+  }
+
+  // ================= VIDEÓK (animált magyarázók) =================
+  const VIDS = [
+    ['mitozis', '✂️', 'A mitózis', 'A számtartó sejtosztódás szakaszai, lépésről lépésre.', '#5f3dc4', '#9775fa'],
+    ['sziv', '🫀', 'A szívciklus', 'Pitvarok, kamrák, billentyűk – így pumpál a szív.', '#c92a2a', '#ff8787'],
+    ['feherje', '🧬', 'A fehérjeszintézis', 'Átírás a sejtmagban, fordítás a riboszómán.', '#0b7285', '#3bc9db'],
+    ['ingerulet', '⚡', 'Az ingerület terjedése', 'Nyugalmi potenciál, akciós potenciál, szinapszis.', '#e67700', '#ffc078']
+  ];
+  const YT = [
+    ['Sejtbiológia', 'sejt felépítése sejtalkotók biológia érettségi'], ['Fotoszintézis', 'fotoszintézis fényszakasz sötétszakasz érettségi'], ['Sejtlégzés', 'sejtlégzés glikolízis citromsavciklus terminális oxidáció'],
+    ['Genetika', 'mendel öröklődés biológia érettségi'], ['Fehérjeszintézis', 'fehérjeszintézis transzkripció transzláció'], ['Keringés', 'szív működése vérkeringés biológia érettségi'],
+    ['Idegrendszer', 'idegsejt akciós potenciál szinapszis'], ['Immunrendszer', 'immunrendszer működése ellenanyag védőoltás'], ['Evolúció', 'evolúció természetes szelekció darwin']
+  ];
+  function viewVideos(app, h, api) {
+    app.innerHTML = '<h1 style="margin-bottom:6px">🎬 Videók</h1><p class="mut" style="margin-top:0">Animált magyarázó videók narrációval (a 🔊 gombbal felolvastathatod), fejezetekkel. Megnézésük pontot ér.</p>' +
+      '<div class="labgrid">' + VIDS.map(m => '<a class="labcard" href="#videok-' + m[0] + '" style="background:linear-gradient(135deg,' + m[4] + ',' + m[5] + ')"><span class="gi">' + m[1] + '</span><b>' + m[2] + '</b><span>' + m[3] + '</span></a>').join('') + '</div>' +
+      '<h2 class="sec">📺 További videók témakörönként</h2><div class="card"><p class="mut" style="margin-top:0">Ezek a gombok YouTube-keresést nyitnak meg az adott témára – válassz megbízható csatornát (pl. iskolai, egyetemi, ismeretterjesztő).</p><div class="parts">' +
+      YT.map(y => '<a class="btn sm" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(y[1]) + '">▶ ' + y[0] + '</a>').join('') + '</div></div>';
+  }
+  // rajzoló segédek
+  function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+  function arrow(ctx, x1, y1, x2, y2, c, wdt) { ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = wdt || 3; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); const a = Math.atan2(y2 - y1, x2 - x1); ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - 12 * Math.cos(a - .4), y2 - 12 * Math.sin(a - .4)); ctx.lineTo(x2 - 12 * Math.cos(a + .4), y2 - 12 * Math.sin(a + .4)); ctx.fill(); }
+  const ease = p => p < 0 ? 0 : p > 1 ? 1 : p * p * (3 - 2 * p);
+  const lerp = (a, b, p) => a + (b - a) * p;
+  function label(ctx, txt, x, y, size, col) { ctx.fillStyle = col || '#1c2333'; ctx.font = '800 ' + (size || 14) + 'px Nunito, sans-serif'; ctx.fillText(txt, x, y); }
+
+  const ANIM = {
+    mitozis: {
+      scenes: [
+        [0, 6, 'Interfázis', 'Az osztódás előtt, a nyugalmi szakaszban a DNS megkettőződik. A kromoszómák még fellazult állapotban, kromatinállományként töltik ki a sejtmagot.'],
+        [6, 12, 'Előszakasz (profázis)', 'A kromoszómák feltekerednek, rövidülnek, láthatóvá válnak: mindegyik két testvérkromatidából áll. A maghártya eltűnik, kialakul a húzófonal-rendszer.'],
+        [12, 18, 'Középszakasz (metafázis)', 'A kromoszómák a sejt egyenlítői síkjába rendeződnek. A húzófonalak a befűződési helyükhöz kapcsolódnak.'],
+        [18, 24, 'Utószakasz (anafázis)', 'A testvérkromatidák szétválnak, és a húzófonalak a két sejtsark felé húzzák őket.'],
+        [24, 32, 'Végszakasz (telofázis) és sejtplazma-osztódás', 'A sarkoknál új maghártya alakul, a kromoszómák fellazulnak. A sejt kettéfűződik: két, az anyasejttel genetikailag azonos utódsejt keletkezik.']],
+      draw(ctx, w, h, t) {
+        const cx = w / 2, cy = h / 2, R = Math.min(w, h) * .36;
+        const pinch = ease((t - 26) / 6);
+        // sejt
+        ctx.fillStyle = '#fff4e6'; ctx.strokeStyle = '#e8590c'; ctx.lineWidth = 3;
+        if (pinch <= 0) { ctx.beginPath(); ctx.ellipse(cx, cy, R * 1.25, R, 0, 0, 7); ctx.fill(); ctx.stroke(); }
+        else { const off = R * .62 * pinch; [-1, 1].forEach(s => { ctx.beginPath(); ctx.ellipse(cx + s * off, cy, R * (1.25 - .55 * pinch), R * (1 - .1 * pinch), 0, 0, 7); ctx.fill(); ctx.stroke(); }); }
+        const env = t < 6 ? 1 : t < 10 ? 1 - (t - 6) / 4 : 0;
+        if (env > 0) { ctx.globalAlpha = env; ctx.fillStyle = '#e5dbff'; ctx.strokeStyle = '#7048e8'; ctx.beginPath(); ctx.arc(cx, cy, R * .55, 0, 7); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1; }
+        const cols = ['#e03131', '#1c7ed6', '#e03131', '#1c7ed6'], lens = [26, 26, 18, 18];
+        const home = [[-.25, -.18], [.2, -.22], [-.15, .2], [.22, .16]];
+        if (t < 6) { ctx.strokeStyle = 'rgba(112,72,232,.7)'; ctx.lineWidth = 1.5; for (let i = 0; i < 4; i++) { ctx.strokeStyle = cols[i]; ctx.beginPath(); for (let k = 0; k < 30; k++) { const a = k * .7 + i; const x = cx + home[i][0] * R * 1.6 + Math.sin(a * 1.3) * 18, y = cy + home[i][1] * R * 1.6 + Math.cos(a) * 14; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); } }
+        // húzófonalak
+        if (t > 8 && t < 27) { const sp = ease((t - 8) / 3); ctx.strokeStyle = 'rgba(73,80,87,' + (.45 * sp) + ')'; ctx.lineWidth = 1; for (let i = -4; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(cx - R * 1.1, cy); ctx.quadraticCurveTo(cx, cy + i * R * .18, cx + R * 1.1, cy); ctx.stroke(); } ctx.fillStyle = '#495057'; [-1, 1].forEach(s => { ctx.beginPath(); ctx.arc(cx + s * R * 1.1, cy, 6, 0, 7); ctx.fill(); }); }
+        if (t >= 6) {
+          const cond = ease((t - 6) / 3), meta = ease((t - 12) / 4), ana = ease((t - 18) / 5), telo = ease((t - 24) / 4);
+          for (let i = 0; i < 4; i++) {
+            const L = lens[i] * (.5 + .5 * cond);
+            const hx = cx + home[i][0] * R * 1.6, hy = cy + home[i][1] * R * 1.6;
+            const mx = cx, my = cy + (i - 1.5) * R * .3;
+            const x = lerp(hx, mx, meta), y = lerp(hy, my, meta);
+            const sep = ana * R * .95;
+            ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.strokeStyle = cols[i];
+            ctx.globalAlpha = 1 - telo * .5;
+            [-1, 1].forEach(s => { const ox = x + s * (4 + sep), tilt = s * (meta < 1 ? .3 : .15) * (1 - ana); ctx.beginPath(); ctx.moveTo(ox - L / 2 * Math.sin(tilt), y - L / 2); ctx.quadraticCurveTo(ox + s * ana * 10, y, ox + L / 2 * Math.sin(tilt), y + L / 2); ctx.stroke(); });
+            ctx.globalAlpha = 1;
+            if (ana < .1) { ctx.fillStyle = '#212529'; ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); }
+          }
+          if (telo > 0) { ctx.globalAlpha = telo; ctx.strokeStyle = '#7048e8'; ctx.lineWidth = 2.5; [-1, 1].forEach(s => { ctx.beginPath(); ctx.arc(cx + s * R * .95, cy, R * .38, 0, 7); ctx.stroke(); }); ctx.globalAlpha = 1; }
+        }
+        label(ctx, t < 6 ? '2n = 4 (2 pár) – a DNS megkettőződött' : t > 26 ? 'két utódsejt, mindkettő 2n = 4' : '', 14, h - 14, 13, '#495057');
+      }
+    },
+    sziv: {
+      scenes: [
+        [0, 6, 'A szív felépítése', 'A szív négyüregű: két pitvar (fent) és két kamra (lent). A jobb oldalon oxigénszegény (kék), a bal oldalon oxigéndús (piros) vér áramlik. Ábránkon a test jobb oldala a kép bal oldalán van, mint amikor szemben állunk valakivel.'],
+        [6, 12, 'Elernyedés (diasztolé)', 'A szívizom elernyed. A vér a nagy vénákból a pitvarokba, onnan a nyitott vitorlás billentyűkön át a kamrákba áramlik. A zsebes billentyűk zárva vannak.'],
+        [12, 17, 'Pitvari összehúzódás', 'A pitvarok összehúzódnak, és a maradék vért is a kamrákba préselik.'],
+        [17, 24, 'Kamrai összehúzódás (szisztolé)', 'A kamrák összehúzódnak: a vitorlás billentyűk bezáródnak (első szívhang), a zsebes billentyűk kinyílnak. A jobb kamra a tüdőartériába, a bal kamra az aortába pumpálja a vért.'],
+        [24, 30, 'Újra elernyedés', 'A kamrák elernyednek, a zsebes billentyűk bezáródnak (második szívhang) – kezdődik az új ciklus. Nyugalomban percenként kb. 70 ilyen ciklus zajlik.']],
+      draw(ctx, w, h, t) {
+        const cx = w / 2, top = h * .24, s = Math.min(w / 640, h / 420);
+        const cyc = t < 6 ? -1 : t < 12 ? 0 : t < 17 ? 1 : t < 24 ? 2 : 0;
+        const atr = cyc === 1 ? .82 + .18 * Math.cos((t - 12) * 1.2) * 0 : 1, ven = cyc === 2 ? .8 : 1;
+        const aw = 130 * s, ah = 90 * s * (cyc === 1 ? .8 : 1), vw = 140 * s, vh = 150 * s * ven;
+        const gap = 18 * s;
+        const RAx = cx - gap / 2 - aw, LAx = cx + gap / 2, ay = top, vy = top + 90 * s + 16 * s;
+        const blue = '#4c6ef5', red = '#e03131';
+        ctx.lineWidth = 3;
+        // pitvarok
+        [[RAx, blue, 'jobb pitvar'], [LAx, red, 'bal pitvar']].forEach(([x, c, n]) => { ctx.fillStyle = c; ctx.globalAlpha = .85; rr(ctx, x, ay + (90 * s - ah), aw, ah, 22 * s); ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = '#7f1d1d'; ctx.stroke(); label(ctx, n, x + 10 * s, ay + 90 * s - ah / 2 + 5, 13 * s + 2, '#fff'); });
+        [[cx - gap / 2 - vw, blue, 'jobb kamra'], [cx + gap / 2, red, 'bal kamra']].forEach(([x, c, n]) => { ctx.fillStyle = c; ctx.globalAlpha = .85; rr(ctx, x + (cyc === 2 ? 8 * s : 0), vy, vw - (cyc === 2 ? 16 * s : 0), vh, 30 * s); ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = '#7f1d1d'; ctx.stroke(); label(ctx, n, x + 16 * s, vy + vh / 2, 13 * s + 2, '#fff'); });
+        // billentyűk
+        const avOpen = cyc === 0 || cyc === 1 || cyc === -1, slOpen = cyc === 2;
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 5;
+        [[RAx + aw / 2], [LAx + aw / 2]].forEach(([x]) => { ctx.beginPath(); if (avOpen) { ctx.moveTo(x - 26 * s, vy - 6 * s); ctx.lineTo(x - 18 * s, vy + 22 * s); ctx.moveTo(x + 26 * s, vy - 6 * s); ctx.lineTo(x + 18 * s, vy + 22 * s); } else { ctx.moveTo(x - 28 * s, vy - 6 * s); ctx.lineTo(x + 28 * s, vy - 6 * s); } ctx.stroke(); });
+        label(ctx, avOpen ? 'vitorlás billentyűk: NYITVA' : 'vitorlás billentyűk: ZÁRVA', cx - 120 * s, vy + vh + 30 * s, 13 * s + 2, '#495057');
+        label(ctx, slOpen ? 'zsebes billentyűk: NYITVA' : 'zsebes billentyűk: ZÁRVA', cx - 120 * s, vy + vh + 50 * s, 13 * s + 2, '#495057');
+        // erek és nyilak
+        const ph = (t * 1.5) % 1;
+        if (cyc === 0 || cyc === -1) { arrow(ctx, RAx - 60 * s, ay + 30 * s + ph * 10, RAx - 6, ay + 45 * s, blue); label(ctx, 'üres visszerek', RAx - 120 * s, ay + 20 * s, 12 * s + 2, blue); arrow(ctx, LAx + aw + 60 * s, ay + 30 * s + ph * 10, LAx + aw + 6, ay + 45 * s, red); label(ctx, 'tüdővénák', LAx + aw + 20 * s, ay + 20 * s, 12 * s + 2, red); }
+        if (cyc === 0 || cyc === 1) { arrow(ctx, RAx + aw / 2, ay + 70 * s, RAx + aw / 2, vy + 40 * s, '#fff'); arrow(ctx, LAx + aw / 2, ay + 70 * s, LAx + aw / 2, vy + 40 * s, '#fff'); }
+        if (cyc === 2) { arrow(ctx, cx - gap / 2 - 14 * s, vy + 30 * s, cx - 26 * s, h * .07 + ph * 6, blue, 4); label(ctx, 'tüdőartéria (kisvérkör) ←', cx - 250 * s, h * .08, 13 * s + 2, blue); arrow(ctx, cx + gap / 2 + 14 * s, vy + 30 * s, cx + 26 * s, h * .07 + ph * 6, red, 4); label(ctx, '→ aorta (nagyvérkör)', cx + 40 * s, h * .08, 13 * s + 2, red); }
+        if (cyc === 2 && t < 18) label(ctx, '🔊 „LUB” – 1. szívhang', w - 230 * s, h - 20, 14 * s + 2, '#c92a2a');
+        if (t >= 24 && t < 25.5) label(ctx, '🔊 „DUB” – 2. szívhang', w - 230 * s, h - 20, 14 * s + 2, '#c92a2a');
+      }
+    },
+    feherje: {
+      scenes: [
+        [0, 9, 'Átírás (transzkripció)', 'A sejtmagban az RNS-polimeráz szétnyitja a DNS kettős spirálját, és az egyik szál alapján, a bázispárosodás szabályai szerint hírvivő RNS-t (mRNS) készít. Az RNS-ben timin helyett uracil van.'],
+        [9, 13, 'Az mRNS kijut a sejtmagból', 'Az elkészült mRNS a maghártya pórusain át a sejtplazmába jut, a riboszómához.'],
+        [13, 27, 'Fordítás (transzláció)', 'A riboszóma bázishármasonként, kodononként olvassa az mRNS-t. A szállító RNS-ek (tRNS) antikodonjukkal a kodonhoz kapcsolódnak, és a megfelelő aminosavat hozzák. Az aminosavak peptidkötéssel lánccá kapcsolódnak. A start kodon az AUG.'],
+        [27, 32, 'A kész fehérje', 'A stop kodonnál a fordítás véget ér, a polipeptidlánc leválik, és felveszi jellegzetes térszerkezetét – kész a fehérje!']],
+      draw(ctx, w, h, t) {
+        const codons = ['AUG', 'GCU', 'UUC', 'GGA', 'CAU', 'UAA'], aas = ['Met', 'Ala', 'Phe', 'Gly', 'His'], acol = ['#f59f00', '#2f9e44', '#e64980', '#1c7ed6', '#7048e8'];
+        const bcol = { A: '#e03131', U: '#fab005', T: '#1c7ed6', G: '#2f9e44', C: '#f76707' };
+        if (t < 13) {
+          ctx.fillStyle = '#f3f0ff'; ctx.strokeStyle = '#7048e8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(w * .38, h * .5, w * .34, h * .4, 0, 0, 7); ctx.fill(); ctx.stroke(); label(ctx, 'sejtmag', w * .08, h * .16, 14, '#7048e8');
+          ctx.fillStyle = '#fff'; ctx.fillRect(w * .71, h * .46, 12, 26);
+          const dna = 'TACCGAAAGCCTGTAATT', n = dna.length, x0 = w * .1, dx = (w * .56) / n, y = h * .48;
+          const prog = Math.min(1, t / 8.5), open0 = prog * n;
+          for (let i = 0; i < n; i++) {
+            const opened = Math.abs(i - open0) < 3 ? 1 : 0;
+            const x = x0 + i * dx, b = dna[i], comp = { A: 'T', T: 'A', G: 'C', C: 'G' }[b];
+            ctx.fillStyle = bcol[b]; ctx.fillRect(x, y + 8 + opened * 18, dx - 3, 14); ctx.fillStyle = bcol[comp]; ctx.fillRect(x, y - 22 - opened * 18, dx - 3, 14);
+          }
+          ctx.fillStyle = '#495057'; ctx.fillRect(x0, y + 22, n * dx, 4); ctx.fillRect(x0, y - 26, n * dx, 4);
+          const done = Math.floor(Math.min(n, open0));
+          if (t < 9) { for (let i = 0; i < done; i++) { const b = { A: 'U', T: 'A', G: 'C', C: 'G' }[dna[i]]; ctx.fillStyle = bcol[b]; ctx.fillRect(x0 + i * dx, y + 60, dx - 3, 14); ctx.fillStyle = '#fff'; ctx.font = '800 10px Nunito'; ctx.fillText(b, x0 + i * dx + dx / 2 - 4, y + 71); } ctx.fillStyle = '#868e96'; ctx.fillRect(x0, y + 76, done * dx, 3); ctx.fillStyle = 'rgba(12,166,120,.5)'; ctx.beginPath(); ctx.ellipse(x0 + open0 * dx, y + 20, 34, 46, 0, 0, 7); ctx.fill(); label(ctx, 'RNS-polimeráz', x0 + open0 * dx - 40, y + 98, 12, '#087f5b'); label(ctx, 'mRNS', x0 - 4, y + 110, 13, '#868e96'); }
+          else { const p = ease((t - 9) / 4); const mx = lerp(x0, w * .74, p), my = lerp(y + 60, h * .52, p); for (let i = 0; i < 18; i++) { const b = { A: 'U', T: 'A', G: 'C', C: 'G' }[dna[i]]; ctx.fillStyle = bcol[b]; ctx.fillRect(mx + i * dx * .6, my, dx * .6 - 2, 12); } label(ctx, 'mRNS → a sejtplazmába', mx, my - 10, 13, '#495057'); }
+          label(ctx, 'DNS', x0 - 4, y - 36, 13, '#495057');
+        } else {
+          const tt = t - 13, cw = Math.min(70, w / 8), y = h * .62, x0 = w * .12;
+          const step = Math.min(5, Math.floor(tt / 2.6));
+          for (let i = 0; i < codons.length; i++) { for (let k = 0; k < 3; k++) { const b = codons[i][k]; ctx.fillStyle = bcol[b]; ctx.fillRect(x0 + i * cw + k * cw / 3, y, cw / 3 - 2, 16); ctx.fillStyle = '#fff'; ctx.font = '800 11px Nunito'; ctx.fillText(b, x0 + i * cw + k * cw / 3 + cw / 6 - 4, y + 12); } label(ctx, codons[i], x0 + i * cw + cw / 2 - 14, y + 36, 12, '#495057'); }
+          label(ctx, 'mRNS', x0 - 4, y - 8, 13, '#868e96');
+          const rx = x0 + step * cw + cw / 2;
+          ctx.fillStyle = 'rgba(134,142,150,.35)'; ctx.strokeStyle = '#495057'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(rx, y - 22, cw * 1.15, 32, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(rx, y + 34, cw * .95, 18, 0, 0, 7); ctx.fill(); ctx.stroke(); label(ctx, 'riboszóma', rx - 34, y + 70, 13, '#495057');
+          const nAA = Math.min(5, step + (tt % 2.6 > 1.6 && step < 5 ? 1 : 0));
+          for (let i = 0; i < nAA; i++) { const ax = rx - (nAA - 1 - i) * 30 - 10, ay = y - 70 - (i % 2) * 8; ctx.fillStyle = acol[i]; ctx.beginPath(); ctx.arc(ax, ay, 14, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '800 10px Nunito'; ctx.fillText(aas[i], ax - 10, ay + 4); if (i) { ctx.strokeStyle = '#212529'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ax - 16, ay); ctx.lineTo(ax - 14, ay); ctx.stroke(); } }
+          if (step < 5) { const ph = tt % 2.6, drop = ease(ph / 1.4); const tx = rx + cw * .2, ty = lerp(y - 160, y - 40, drop); ctx.strokeStyle = '#0ca678'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx, ty + 30); ctx.moveTo(tx - 16, ty + 30); ctx.lineTo(tx + 16, ty + 30); ctx.stroke(); ctx.fillStyle = acol[step]; ctx.beginPath(); ctx.arc(tx, ty - 10, 12, 0, 7); ctx.fill(); label(ctx, 'tRNS', tx + 18, ty + 20, 12, '#0ca678'); }
+          else label(ctx, 'STOP kodon (UAA) – vége a fordításnak', w * .45, h * .2, 15, '#c92a2a');
+          if (t > 27) { const p = ease((t - 27) / 4); ctx.strokeStyle = '#7048e8'; ctx.lineWidth = 3; ctx.beginPath(); for (let k = 0; k < 60; k++) { const a = k / 60 * Math.PI * 4; const x = w * .72 + Math.cos(a) * 30 * p + k * (1 - p) * 4, yy = h * .25 + Math.sin(a * 1.3) * 26 * p; k ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy); } ctx.stroke(); label(ctx, 'kész fehérje', w * .68, h * .1, 14, '#7048e8'); }
+        }
+      }
+    },
+    ingerulet: {
+      scenes: [
+        [0, 6, 'Nyugalmi potenciál', 'Nyugalomban a sejthártya belső oldala negatív a külsőhöz képest (kb. −70 mV). Ezt az ionok egyenlőtlen eloszlása és a nátrium-kálium pumpa tartja fenn.'],
+        [6, 12, 'Akciós potenciál', 'Inger hatására nátriumcsatornák nyílnak, Na⁺ áramlik be: a membrán belseje egy pillanatra pozitív lesz (kb. +30 mV). Utána K⁺ áramlik ki, és helyreáll a nyugalmi állapot.'],
+        [12, 22, 'Ugráló ingerületvezetés', 'A velőshüvelyes rostokon az akciós potenciál csak a Ranvier-befűződéseknél keletkezik, így „ugrálva”, sokkal gyorsabban terjed – akár 100 m/s sebességgel.'],
+        [22, 30, 'Szinapszis', 'Az axon végén az ingerület hatására az ingerületátvivő anyag a szinaptikus résbe ürül, és a következő sejt receptoraihoz kötődik – így adódik tovább a jel.']],
+      draw(ctx, w, h, t) {
+        const y = h * .42, x0 = w * .06, x1 = w * .78;
+        ctx.fillStyle = '#fff9db'; ctx.fillRect(x0, y - 20, x1 - x0, 40);
+        const segs = 6, sw = (x1 - x0) / segs;
+        for (let i = 0; i < segs; i++) { ctx.fillStyle = '#e9ecef'; ctx.strokeStyle = '#adb5bd'; rr(ctx, x0 + i * sw + 10, y - 34, sw - 20, 68, 20); ctx.fill(); ctx.stroke(); }
+        let pos = -1;
+        if (t >= 6 && t < 12) pos = 0;
+        if (t >= 12 && t < 22) pos = Math.min(segs, Math.floor((t - 12) / 1.5));
+        for (let i = 0; i <= segs; i++) { const x = x0 + i * sw; const active = i === pos; ctx.fillStyle = active ? '#e03131' : '#fcc419'; ctx.beginPath(); ctx.arc(x, y, active ? 12 : 7, 0, 7); ctx.fill(); label(ctx, active ? '+ + +' : '− − −', x - 16, y + 54, 13, active ? '#e03131' : '#1c7ed6'); }
+        label(ctx, 'velőshüvely', x0 + sw * .3, y - 42, 12, '#868e96'); label(ctx, 'Ranvier-befűződés', x0 + sw - 40, y + 80, 12, '#e67700');
+        if (t >= 6 && t < 12) arrow(ctx, x0, y - 70, x0, y - 22, '#7048e8'); if (t >= 6 && t < 12) label(ctx, 'inger', x0 - 14, y - 76, 13, '#7048e8');
+        // grafikon: membránpotenciál
+        const gx = w * .06, gy = h * .7, gw = w * .4, gh = h * .25;
+        ctx.strokeStyle = '#495057'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+        const V = s => { const k = (s - 6); if (k < 0 || k > 3) return -70; if (k < .6) return -70 + k / .6 * 100; if (k < 1.6) return 30 - (k - .6) * 110; if (k < 2.4) return -80 + (k - 1.6) * 12.5; return -70; };
+        ctx.strokeStyle = '#e03131'; ctx.lineWidth = 2.5; ctx.beginPath(); const tm = Math.min(t, 12); for (let k = 0; k <= 100; k++) { const s = k / 100 * 12; if (s > tm) break; const X = gx + k / 100 * gw, Y = gy + gh - (V(s) + 90) / 130 * gh; k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } ctx.stroke();
+        label(ctx, 'membránpotenciál (mV)', gx, gy - 6, 12, '#495057'); label(ctx, '−70', gx - 30, gy + gh - 20 / 130 * gh, 11, '#1c7ed6'); label(ctx, '+30', gx - 30, gy + gh - 120 / 130 * gh, 11, '#e03131');
+        // szinapszis
+        const sx = w * .84, sy = h * .42;
+        ctx.fillStyle = '#ffe3e3'; ctx.strokeStyle = '#e64980'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, sy, 34, -Math.PI / 2, Math.PI / 2); ctx.lineTo(x1, sy + 20); ctx.lineTo(x1, sy - 20); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e7f5ff'; ctx.strokeStyle = '#1c7ed6'; rr(ctx, sx + 46, sy - 46, w * .12, 92, 18); ctx.fill(); ctx.stroke();
+        label(ctx, 'szinaptikus rés', sx + 8, sy + 70, 12, '#495057'); label(ctx, 'következő sejt', sx + 40, sy - 56, 12, '#1c7ed6');
+        const rel = t >= 22 ? ease((t - 22) / 5) : 0;
+        for (let i = 0; i < 8; i++) { const a = -1 + i * .28; const bx = sx + 10 + Math.cos(a) * 14, by = sy + Math.sin(a) * 22; const ox = bx + rel * (30 + (i % 3) * 6), oy = by + Math.sin(i) * rel * 10; ctx.fillStyle = '#7048e8'; ctx.beginPath(); ctx.arc(ox, oy, 4, 0, 7); ctx.fill(); }
+        if (rel > .8) label(ctx, '✓ jel továbbítva', sx + 46, sy + 64, 13, '#2f9e44');
+      }
+    }
+  };
+  function viewVideo(app, id, api) {
+    const V = VIDS.find(v => v[0] === id), A = ANIM[id]; if (!V || !A) { location.hash = '#videok'; return; }
+    const D = A.scenes[A.scenes.length - 1][1];
+    app.innerHTML = head(V[1] + ' ' + V[2], V[3], '#videok') + '<div class="player"><canvas class="cv" id="cv"></canvas><div class="pbar"><button class="btn pri" id="pp">⏸ Szünet</button><input type="range" id="sk" min="0" max="' + D + '" step="0.1" value="0" aria-label="Idővonal"><span id="tm" style="font-weight:800;min-width:90px">0:00</span><button class="btn" id="nar">🔊 Narráció: ki</button><select id="spd" class="btn" aria-label="Sebesség"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select></div>' +
+      '<div class="cap" id="cap"></div><div class="chap">' + A.scenes.map((s, i) => '<button data-i="' + i + '">' + (i + 1) + '. ' + api.esc(s[2]) + '</button>').join('') + '</div></div>';
+    const cv = $('#cv'); let g = fitCanvas(cv, .56); const ro = new ResizeObserver(() => { g = fitCanvas(cv, .56); }); ro.observe(cv); CLEAN.push(() => ro.disconnect());
+    let t = 0, play = true, nar = false, cur = -1, spd = 1, ended = false;
+    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    $('#pp').onclick = () => { if (ended) { t = 0; ended = false; } play = !play; $('#pp').textContent = play ? '⏸ Szünet' : '▶ Lejátszás'; if (!play) api.TTS.stop(); };
+    $('#sk').oninput = e => { t = +e.target.value; cur = -1; ended = false; };
+    $('#nar').onclick = () => { nar = !nar; $('#nar').textContent = '🔊 Narráció: ' + (nar ? 'be' : 'ki'); if (nar) { cur = -1; } else api.TTS.stop(); };
+    $('#spd').onchange = e => { spd = +e.target.value; };
+    $$('.chap button').forEach(b => b.onclick = () => { t = A.scenes[+b.dataset.i][0]; cur = -1; play = true; ended = false; $('#pp').textContent = '⏸ Szünet'; });
+    let narrating = false;
+    loop(dt => {
+      if (play && !narrating) t += dt * spd;
+      if (t >= D) { t = D; if (!ended) { ended = true; play = false; $('#pp').textContent = '↺ Újra'; award(api, 'vid-' + id, 10); } }
+      const si = A.scenes.findIndex(s => t >= s[0] && t < s[1]); const idx = si < 0 ? A.scenes.length - 1 : si;
+      if (idx !== cur) { cur = idx; const s = A.scenes[idx]; $('#cap').innerHTML = '<b>' + api.esc(s[2]) + '.</b> ' + api.esc(s[3]); $$('.chap button').forEach((b, i) => b.classList.toggle('on', i === idx)); if (nar && play) { narrating = true; api.TTS.say(s[2] + '. ' + s[3], () => { narrating = false; }); setTimeout(() => { narrating = false; }, 20000); } }
+      $('#sk').value = t; $('#tm').textContent = fmt(t) + ' / ' + fmt(D);
+      const { ctx, w, h } = g; ctx.clearRect(0, 0, w, h); ctx.save(); try { A.draw(ctx, w, h, t); } catch (e) { } ctx.restore();
+    });
+  }
+
+  // ---------------- útvonalak ----------------
+  C.routes = {
+    labor(app, h, api) {
+      cleanup();
+      if (h === 'labor') return viewLab(app, h, api);
+      const m = /^labor-3d-(\w+)/.exec(h); if (m) return view3D(app, m[1], api);
+      const k = h.replace(/^labor-/, '');
+      const f = { ozmozis: expOsmosis, enzim: expEnzyme, fotoszintezis: expPhoto, punnett: expPunnett, populacio: expPop }[k]; if (f) f(app, api); else viewLab(app, 'labor', api);
+    },
+    videok(app, h, api) { cleanup(); if (h === 'videok') return viewVideos(app, h, api); viewVideo(app, h.replace(/^videok-/, ''), api); }
+  };
+})();

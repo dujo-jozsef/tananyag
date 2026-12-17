@@ -117,7 +117,7 @@
     document.title = C.name;
     document.body.innerHTML =
       '<header class="top"><div class="topin"><a class="brand" href="#home"><span class="bi">' + C.icon + '</span><span>' + C.brandHTML + '</span></a>' +
-      '<nav class="nav" aria-label="Fő menü"><a href="#home" data-n="home">🗺️ Pályák</a><a href="#jatekok" data-n="games">🎮 Játékok</a><a href="#fogalmak" data-n="gloss">📖 ' + esc(C.glossName || 'Fogalomtár') + '</a><a href="#vizsgak" data-n="exams">🎓 Vizsgák</a><a href="#info" data-n="info">ℹ️ Infó</a></nav>' +
+      '<nav class="nav" aria-label="Fő menü"><a href="#home" data-n="home">🗺️ Pályák</a><a href="#jatekok" data-n="games">🎮 Játékok</a><a href="#fogalmak" data-n="gloss">📖 ' + esc(C.glossName || 'Fogalomtár') + '</a><a href="#vizsgak" data-n="exams">🎓 Vizsgák</a>' + (C.extraNav || []).map(x => '<a href="#' + x.hash + '" data-n="' + x.hash + '">' + x.label + '</a>').join('') + '<a href="#info" data-n="info">ℹ️ Infó</a></nav>' +
       '<div class="stats"><span class="pill" id="sStreak" title="Napi széria">🔥 0</span><span class="pill xp" id="sXP" title="Pontok">⭐ 0</span><span class="pill" id="sPct" title="Teljes haladás">0%</span><a class="pill me" href="#profil">🌱 <span>Haladásom</span></a></div></div></header>' +
       '<main id="app"></main>';
   }
@@ -513,7 +513,7 @@
   function viewExams() {
     setNav('exams');
     app().innerHTML = '<h1 style="margin-bottom:6px">🎓 Próbavizsgák</h1><p class="mut" style="margin-top:0">' + esc(C.examIntro || 'Minden vizsga egy tesztrészből és egy írásbeli (fogalmazás) részből áll. A tesztet a gép javítja, a fogalmazást te értékeled a javítási szempontok alapján.') + '</p><div class="exams">' +
-      EXAMS.map(e => { const r = S.ex[e.id] || {}; const L = LVL[e.lvl]; return '<div class="excard" style="background:linear-gradient(135deg,' + L.col + ',' + (e.c2 || '#343a40') + ')"><span class="ei">' + e.ic + '</span><h3>' + esc(e.t) + '</h3><div style="font-weight:700;opacity:.92">' + esc(e.sub) + '</div><ul>' + e.parts.map(p => '<li>' + esc(p.t) + '</li>').join('') + '</ul><div style="font-weight:800">' + (r.best != null ? 'Legjobb eredményed: ' + r.best + '%' : 'Még nem próbáltad') + '</div><a class="btn" href="#vizsga-' + e.id + '">' + (r.best != null ? '🔁 Újra' : '▶ Kezdés') + '</a></div>'; }).join('') + '</div>' +
+      EXAMS.map(e => { const r = S.ex[e.id] || {}; const L = LVL[e.lvl]; return '<div class="excard" style="background:linear-gradient(135deg,' + L.col + ',' + (e.c2 || '#343a40') + ')"><span class="ei">' + e.ic + '</span><h3>' + esc(e.t) + '</h3><div style="font-weight:700;opacity:.92">' + esc(e.sub) + '</div><ul>' + e.parts.map(p => '<li>' + esc(p.t) + '</li>').join('') + '</ul><div style="font-weight:800">' + (r.best != null ? 'Legjobb eredményed: ' + r.best + '%' : 'Még nem próbáltad') + '</div><a class="btn" href="#vizsga-' + e.id + '">' + (r.best != null ? '🔁 Újra' : '▶ Kezdés') + '</a></div>'; }).join('') + '</div>' + (C.examExtraHTML || '') +
       (Object.values(S.ex).some(x => (x.essays || []).length) ? '<h2 class="sec">✍️ Korábbi fogalmazásaid</h2><div class="glist">' + EXAMS.flatMap(e => ((S.ex[e.id] || {}).essays || []).map(s => '<details class="gi2"><summary><b>' + esc(s.title) + '</b> <span class="tag">' + esc(e.t) + ' · ' + esc(s.date) + ' · ' + s.words + ' szó · ' + s.score + '/' + s.max + ' pont</span></summary><p style="white-space:pre-wrap">' + esc(s.text) + '</p></details>')).join('') + '</div>' : '');
   }
   let EXR = null;
@@ -641,9 +641,10 @@
     $('#ryes').onclick = () => { const nm = S.name; S = fresh(); S.name = nm; save(); updateTop(); toast('Haladás törölve.'); location.hash = '#home'; };
   }
 
+  const API = { esc, inl, toast, addXP: n => addXP(n), save: () => save(), state: () => S, renderText, shuf, TTS, setNav };
   // ---------------- útvonalak ----------------
   function route() {
-    clearInterval(gameTimer); TTS.stop();
+    clearInterval(gameTimer); TTS.stop(); if (C.onLeave) try { C.onLeave(); } catch (e) { }
     const h = decodeURIComponent(location.hash.slice(1)) || 'home';
     const strip = s => s.replace(/-\d{10,}$/, '');
     let m;
@@ -662,6 +663,7 @@
     else if (h === 'fogalmak') viewGloss();
     else if (h === 'vizsgak') viewExams();
     else if ((m = /^vizsga-(.+)$/.exec(h)) && EX[strip(m[1])]) startExam(EX[strip(m[1])]);
+    else if (C.routes && Object.keys(C.routes).some(k => h === k || h.startsWith(k + '-'))) { const k = Object.keys(C.routes).find(k => h === k || h.startsWith(k + '-')); setNav(k); C.routes[k](app(), h, API); }
     else if (h === 'info') viewInfo();
     else if (h === 'profil') viewProfile();
     else viewHome();
