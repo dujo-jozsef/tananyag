@@ -27,6 +27,8 @@
   function dateKey(y) {
     const s = String(y); const m = /(\d{1,4})/.exec(s); if (!m) return 0;
     let v = +m[1];
+    const mm = /([\d,.]+)\s*(millió|milliárd)\s*év/.exec(s);
+    if (mm) return -parseFloat(mm[1].replace(',', '.')) * (mm[2] === 'milliárd' ? 1e9 : 1e6);
     if (/század/.test(s) && v < 30) v = /Kr\.\s*e\./i.test(s) ? -(v * 100 - 50) : (v - 1) * 100 + 50;
     else if (/Kr\.\s*e\./i.test(s)) v = -v;
     return v;
@@ -550,6 +552,8 @@
         $('#go').onclick = () => { begin(); };
         window.scrollTo(0, 0);
       } else begin();
+    } else if (C.parts && C.parts[p.kind]) {
+      C.parts[p.kind](app(), p, API, r => { EXR.res.push({ t: p.t, pts: p.pts, got: Math.round(p.pts * r.pct / 100) }); addXP(Math.round(r.pct / 5)); EXR.part++; partDone({ pct: r.pct, wrong: r.wrong || [] }); });
     } else essayPart(p);
   }
   function showPeek(p) {
