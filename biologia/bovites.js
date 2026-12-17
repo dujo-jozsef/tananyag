@@ -686,3 +686,75 @@ Az ujjhegyeknek nagy terület felel meg a testérző kéregben. | I
 Az adaptáció miatt a tartós, egyforma ingert idővel kevésbé érezzük. | I`
   } ] });
 })();
+
+/* ───────────── Kapcsolódó anyagok a pályaoldalakon: labor, videók, BioTéka-feladatsorok ───────────── */
+(function () {
+  var BT_PAGE = 'https://sites.google.com/site/bioteka2014/f%C5%91oldal/%C3%A9retts%C3%A9gi-feladatsorok/t%C3%A9mak%C3%B6r%C3%B6k-egyben-let%C3%B6lthet%C5%91k';
+  var D = function (id) { return 'https://drive.google.com/open?id=' + id; };
+  var G = function (id) { return 'https://docs.google.com/document/d/' + id + '/edit'; };
+  /* BioTéka témakörök: [cím, feladatsor, megoldások] – a feladatok az Oktatási Hivatal korábbi érettségi feladatai */
+  var BT = {
+    virus: ['Vírusok, egysejtűek, gombák', G('1ZZIZMftDCLESAcdSKHhNAslWdq515ACe'), G('12lWu2LYXudQuO6Ts5nbGBH26b_Aerpeu')],
+    noveny: ['Növénytan', D('0BzEwDGpfWQA7MWRCdVJoa3lmN2M'), D('0BzEwDGpfWQA7N0x5WERWTjB2VU0')],
+    allat: ['Állattan', D('0BzEwDGpfWQA7bjZuTkhLYmlxY0k'), D('0BzEwDGpfWQA7TXREcUoxRkRRU1k')],
+    okol: ['Ökológia', D('0BzEwDGpfWQA7dWtlZzJWdjdMVUk'), D('0BzEwDGpfWQA7UWlmRnpQRzlkNW8')],
+    etol: ['Etológia', D('0BzEwDGpfWQA7a1J1dGJtR0lkLTg'), D('0BzEwDGpfWQA7MG0xM0lDdWFSX1k')],
+    biogen: ['Biogén anyagok', D('0BzEwDGpfWQA7Zld1eWw3TExnU3c'), D('0BzEwDGpfWQA7c3Vfd09GXzZXRlE')],
+    sejt: ['Sejtbiológia és anyagcsere', D('0BzEwDGpfWQA7T2Y2MmJ6OTNrYVk'), D('0BzEwDGpfWQA7UlpxU3lQMHcxUEE')],
+    szovet: ['Szövettan', D('0BzEwDGpfWQA7Zm1VMUh1WndrSms'), D('0BzEwDGpfWQA7MldWdl9zUlpDU3M')],
+    kul: ['Kültakaró', D('0BzEwDGpfWQA7dXhDQVdBbzhEcXM'), D('0BzEwDGpfWQA7X25fRnBQSGZBRGc')],
+    mozg: ['Mozgás', D('0BzEwDGpfWQA7TTRaMnBaaUkwSjA'), D('0BzEwDGpfWQA7bmJBR2JfZkFfTU0')],
+    tapl: ['Táplálkozás', G('1Hyuo-8kqERI_viZvh5gvw3Py6MXEcThc'), D('0BzEwDGpfWQA7WVFhZk9qN2ZKVnM')],
+    legz: ['Légzés', D('0BzEwDGpfWQA7U2JsOHhKQm5lVW8'), D('0BzEwDGpfWQA7Y1QteVkyLThVc1U')],
+    ker: ['Keringési és immunrendszer', G('1lgFOu06PeLUmWmnSzvFcVkS_aTr6KZnm'), D('0BzEwDGpfWQA7RGJrV1B3VWhWZkU')],
+    kiv: ['Kiválasztás', D('0BzEwDGpfWQA7R0tiNk1FN2hvTHc'), D('0BzEwDGpfWQA7a1N1RmRYWVlGNEE')],
+    szap: ['Szaporodás', D('0BzEwDGpfWQA7Q3JKNXZwYXRNOFk'), D('0BzEwDGpfWQA7V0JxRnlyQXhXUTA')],
+    horm: ['Hormonok', D('0BzEwDGpfWQA7dGRDbWtCYzhXRUE'), D('0BzEwDGpfWQA7SjBnTDI0c2FBTFU')],
+    ideg: ['Az idegi szabályozás alapjai', D('0BzEwDGpfWQA7Mk5aWjVsem0yM0k'), D('0BzEwDGpfWQA7WS1vN3QwUlJaVmM')],
+    veg: ['Az idegrendszer vegetatív működése', D('0BzEwDGpfWQA7WnpfZmpieUc1clk'), D('0BzEwDGpfWQA7ZEhieVlYZkYyMms')],
+    mozgato: ['Az idegrendszer mozgató működése', D('0BzEwDGpfWQA7bE5qNElTOXNmWUk'), D('0BzEwDGpfWQA7cGk1WGdkVGM1ZGs')],
+    erzo: ['Az idegrendszer érzőműködése', D('0BzEwDGpfWQA7WTc0R2dHd0ZYUTQ'), D('0BzEwDGpfWQA7c2lSOUYzNGtET28')],
+    gen: ['Genetika', G('1BGk94DDLzs08KOkgZ8UA-xf8_0UHXHYc'), D('0BzEwDGpfWQA7YUJxZlgyNmxGQkk')],
+    popgen: ['Populációgenetika', D('0BzEwDGpfWQA7TkVtOTV3MjlpbVU'), D('0BzEwDGpfWQA7bzM3bW5IUU9tbVE')],
+    evo: ['Evolúció', D('0BzEwDGpfWQA7bnVILUtLZDVzV1k'), D('0BzEwDGpfWQA7ZGJFbXhfQTkwSEU')]
+  };
+  /* labor- és videóelemek: [hash, felirat] */
+  var LAB = {
+    dns: ['#labor-3d-dns', '🧬 3D: DNS'], allati: ['#labor-3d-allati', '🔴 3D: állati sejt'], novenyi: ['#labor-3d-novenyi', '🌿 3D: növényi sejt'],
+    neuron: ['#labor-3d-neuron', '⚡ 3D: idegsejt'], virus: ['#labor-3d-virus', '🦠 3D: bakteriofág'], csont: ['#labor-3d-csont', '🦴 3D: csöves csont'],
+    bor: ['#labor-3d-bor', '🖐️ 3D: a bőr'], virag: ['#labor-3d-virag', '🌸 3D: a virág'], level: ['#labor-3d-level', '🍃 3D: levél-keresztmetszet'],
+    ozm: ['#labor-ozmozis', '💧 Kísérlet: ozmózis'], enz: ['#labor-enzim', '🔑 Kísérlet: enzimek'], foto: ['#labor-fotoszintezis', '☀️ Kísérlet: fotoszintézis'],
+    pun: ['#labor-punnett', '🫛 Kísérlet: Punnett-tábla'], pop: ['#labor-populacio', '🦊 Kísérlet: ragadozó–zsákmány'],
+    par: ['#labor-parologtatas', '🌬️ Kísérlet: párologtatás'], ir: ['#labor-idegrost', '⚡ Kísérlet: ingerületvezetés'],
+    vmit: ['#videok-mitozis', '🎬 Videó: mitózis'], vsziv: ['#videok-sziv', '🎬 Videó: szívciklus'], vfeh: ['#videok-feherje', '🎬 Videó: fehérjeszintézis'], ving: ['#videok-ingerulet', '🎬 Videó: ingerület']
+  };
+  var MAP = {
+    'elet-alapjai': [['allati', 'novenyi'], ['sejt']],
+    'sejt': [['allati', 'novenyi', 'ozm'], ['sejt']],
+    'mikrobak': [['virus'], ['virus']],
+    'szovetek': [['neuron', 'bor', 'level'], ['szovet']],
+    'molekulak': [['dns', 'enz'], ['biogen']],
+    'okologia-alap': [['pop'], ['okol']],
+    'anyagcsere': [['enz', 'foto'], ['sejt']],
+    'genetika': [['pun', 'dns', 'vmit', 'vfeh'], ['gen']],
+    'bor-mozgas': [['bor', 'csont'], ['kul', 'mozg']],
+    'ember-1': [['vsziv'], ['tapl', 'legz', 'ker']],
+    'ember-2': [['neuron', 'ving'], ['kiv', 'ideg', 'horm']],
+    'ember-3': [[], ['ker', 'szap', 'erzo']],
+    'elovilag': [['virag', 'level'], ['noveny', 'allat']],
+    'novenytan': [['level', 'virag', 'par', 'foto'], ['noveny']],
+    'biotech': [['dns', 'vfeh'], ['gen']],
+    'evolucio': [['pun'], ['popgen', 'evo']],
+    'okologia-e': [['pop'], ['okol']],
+    'szabalyozas-e': [['par'], ['horm', 'etol']],
+    'idegelettan': [['neuron', 'ir', 'ving'], ['ideg', 'veg', 'mozgato', 'erzo']]
+  };
+  COURSE.tracks.forEach(function (t) {
+    var m = MAP[t.id]; if (!m) return;
+    var h = '<h2 class="sec">📎 Kapcsolódó anyagok</h2><div class="card">';
+    if (m[0].length) h += '<p style="margin-top:0"><b>🧪 Labor és videók</b></p><div class="parts">' + m[0].map(function (k) { return '<a class="btn sm" href="' + LAB[k][0] + '">' + LAB[k][1] + '</a>'; }).join('') + '</div>';
+    if (m[1].length) h += '<p' + (m[0].length ? '' : ' style="margin-top:0"') + '><b>📝 Régi érettségi feladatok témakörönként (BioTéka)</b></p><ul style="margin-top:4px">' + m[1].map(function (k) { var b = BT[k]; return '<li><a href="' + b[1] + '" target="_blank" rel="noopener">' + b[0] + ' – feladatsor</a> · <a href="' + b[2] + '" target="_blank" rel="noopener">megoldások</a></li>'; }).join('') + '</ul>' +
+      '<p class="mut" style="font-size:13px;margin-bottom:0">A gyűjteményt a <a href="' + BT_PAGE + '" target="_blank" rel="noopener">BioTéka</a> állította össze az Oktatási Hivatal korábbi érettségi feladataiból. A fájlok a Google Drive-on vannak, és több MB-osak is lehetnek. Ha egy link nem nyílik meg, a BioTéka oldalán az összes témakört megtalálod.</p>';
+    t.extraHTML = h + '</div>';
+  });
+})();

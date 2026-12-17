@@ -155,7 +155,7 @@
       const st = S.les[l.id], lock = i > 0 && !lessonDone(t.lessons[i - 1].id) && !st;
       return '<a class="lrow' + (st && st.st ? ' done' : '') + (lock ? ' lock' : '') + '" href="#lecke-' + l.id + '"><span class="n">' + (lock ? '🔒' : l.ic) + '</span><span><b>' + (i + 1) + '. ' + esc(l.t) + '</b><small>' + esc(l.sub || '') + '</small></span><span class="st">' + (st ? '★'.repeat(st.st) + '☆'.repeat(3 - st.st) : '☆☆☆') + '</span></a>';
     }).join('') +
-      '<a class="lrow" href="#temazaro-' + t.id + '"><span class="n">🏁</span><span><b>Témazáró</b><small>Vegyes feladatok a pálya összes leckéjéből' + (S.tt[t.id] != null ? ' · legjobb: ' + S.tt[t.id] + '%' : '') + '</small></span><span class="st">' + (S.tt[t.id] >= 80 ? '✅' : '') + '</span></a></div>';
+      '<a class="lrow" href="#temazaro-' + t.id + '"><span class="n">🏁</span><span><b>Témazáró</b><small>Vegyes feladatok a pálya összes leckéjéből' + (S.tt[t.id] != null ? ' · legjobb: ' + S.tt[t.id] + '%' : '') + '</small></span><span class="st">' + (S.tt[t.id] >= 80 ? '✅' : '') + '</span></a></div>' + (t.extraHTML || '');
     app().innerHTML = h;
   }
 

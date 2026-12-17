@@ -78,14 +78,20 @@
     ['allati', '🔴', 'Állati sejt', 'Sejtmag, mitokondrium, ER, Golgi, lizoszóma, centriólum.', '#c2255c', '#f06595'],
     ['novenyi', '🌿', 'Növényi sejt', 'Sejtfal, zöld színtest, sejtüreg – és ami közös az állatival.', '#2b8a3e', '#69db7c'],
     ['neuron', '⚡', 'Idegsejt', 'Dendritek, sejttest, axon, velőshüvely, Ranvier-befűződés.', '#1864ab', '#4dabf7'],
-    ['virus', '🦠', 'Bakteriofág vírus', 'Fehérjeburok, DNS, farok, farokrostok.', '#495057', '#adb5bd']
+    ['virus', '🦠', 'Bakteriofág vírus', 'Fehérjeburok, DNS, farok, farokrostok.', '#495057', '#adb5bd'],
+    ['csont', '🦴', 'Csöves csont', 'Csonthártya, tömör és szivacsos állomány, csontvelő, porcok.', '#a87e3a', '#e9d8a6'],
+    ['bor', '🖐️', 'A bőr metszete', 'Felhám, irha, bőralja – szőrtüsző, mirigyek, erek, idegvégződések.', '#c2410c', '#ffa8a8'],
+    ['virag', '🌸', 'A virág', 'Csésze, szirom, porzó, termő – nézz bele a magházba!', '#c2255c', '#fcc2d7'],
+    ['level', '🍃', 'A levél keresztmetszete', 'Kutikula, oszlopos és szivacsos alapszövet, gázcserenyílás, levélér.', '#2b8a3e', '#8ce99a']
   ];
   const EXPS = [
     ['ozmozis', '💧', 'Ozmózis', 'Vörösvértest és hagymasejt különböző töménységű sóoldatban.', '#0b7285', '#3bc9db'],
     ['enzim', '🔑', 'Enzimaktivitás', 'Hogyan hat a hőmérséklet és a pH az enzimekre?', '#e67700', '#ffc078'],
     ['fotoszintezis', '☀️', 'Fotoszintézis', 'Számold a vízipestis buborékait különböző fényben!', '#5c940d', '#a9e34b'],
     ['punnett', '🫛', 'Öröklődés – Punnett-tábla', 'Keresztezések, vércsoportok, nemhez kötött öröklődés.', '#862e9c', '#da77f2'],
-    ['populacio', '🦊', 'Ragadozó–zsákmány', 'Rókák és nyulak populációjának változása.', '#d9480f', '#ffa94d']
+    ['populacio', '🦊', 'Ragadozó–zsákmány', 'Rókák és nyulak populációjának változása.', '#d9480f', '#ffa94d'],
+    ['parologtatas', '🌬️', 'Párologtatás', 'Potométer: hogyan hat a fény, a pára, a szél és a hő a növény vízfelvételére?', '#1864ab', '#74c0fc'],
+    ['idegrost', '⚡', 'Ingerületvezetés', 'Küszöb, minden vagy semmi, velőshüvelyes és velőtlen rost.', '#5f3dc4', '#b197fc']
   ];
   function viewLab(app, h, api) {
     app.innerHTML = '<h1 style="margin-bottom:6px">🧪 Labor</h1><p class="mut" style="margin-top:0">Forgatható 3D modellek és virtuális kísérletek. Minden befejezett kísérlet és megvizsgált modell pontot ér.</p>' +
@@ -134,7 +140,45 @@
       ['dns', 'Örökítőanyag (DNS)', '#e03131', 'A fertőzéskor a baktériumba jut, és átprogramozza azt új vírusok gyártására.'],
       ['farok', 'Farok (összehúzódó hüvely)', '#adb5bd', 'Összehúzódva „befecskendezi” a DNS-t a baktériumba.'],
       ['alaplemez', 'Alaplemez', '#495057', 'A farok végén; a baktérium felszínéhez kapcsolódik.'],
-      ['rost', 'Farokrostok', '#f59f00', 'Felismerik és megragadják a baktérium sejtfalának receptorait.']]
+      ['rost', 'Farokrostok', '#f59f00', 'Felismerik és megragadják a baktérium sejtfalának receptorait.']],
+    csont: [
+      ['hartya', 'Csonthártya', '#ffa8a8', 'Erekben, idegekben gazdag hártya a csont felszínén. Innen vastagodik a csont, és ez gyógyítja a törést.'],
+      ['tomor', 'Tömör csontállomány', '#f1e3c8', 'A csont középső szakaszának (diafízis) vastag, kemény fala. Oszteonokból (Havers-rendszerekből) épül fel.'],
+      ['sarga', 'Velőüreg – sárga csontvelő', '#ffd43b', 'Felnőttben a velőüreget zsírszövet, sárga csontvelő tölti ki.'],
+      ['szivacsos', 'Szivacsos csontállomány', '#e9d8a6', 'A csontvégekben: vékony csontgerendák hálózata, amelyek a terhelés irányába rendeződnek. Könnyű, mégis erős.'],
+      ['voros', 'Vörös csontvelő', '#e03131', 'A szivacsos állomány hézagaiban: itt képződnek a vérsejtek.'],
+      ['porc', 'Ízületi porc', '#a5d8ff', 'Sima üvegporc az ízületi felszíneken: csökkenti a súrlódást, tompítja az ütéseket.'],
+      ['novporc', 'Növekedési porckorong', '#74c0fc', 'A csontvég és a középső szakasz határán: itt nő a csont hosszában. A növekedés végén elcsontosodik.']],
+    virag: [
+      ['kocsany', 'Virágkocsány, vacok', '#2f9e44', 'A kocsány tartja a virágot; a vacok a kiszélesedő vége, erre ülnek a virágrészek.'],
+      ['csesze', 'Csészelevelek', '#69db7c', 'A legkülső virágtakaró levelek: a bimbót védik.'],
+      ['szirom', 'Sziromlevelek', '#f783ac', 'Feltűnő színük, illatuk a beporzó rovarokat csalogatja.'],
+      ['porzoszal', 'Porzószál', '#fff3bf', 'A porzó szára; a portokot tartja.'],
+      ['portok', 'Portok', '#fab005', 'A porzó feje: itt képződik a virágpor (pollen), benne a hímivarsejtek.'],
+      ['bibe', 'Bibe', '#d6336c', 'A termő ragacsos csúcsa: ide jut megporzáskor a virágpor.'],
+      ['bibeszal', 'Bibeszál', '#e599f7', 'A bibét a magházzal köti össze; ebben nő le a pollentömlő.'],
+      ['maghaz', 'Magház', '#b2f2bb', 'A termő kiszélesedő alsó része. Megtermékenyítés után termés fejlődik belőle.'],
+      ['magkezd', 'Magkezdemények', '#ffffff', 'A magházban ülnek, bennük a petesejt. Megtermékenyítés után magvak lesznek.']],
+    bor: [
+      ['felham', 'Felhám', '#e8b796', 'Többrétegű, elszarusodó laphám, erek nélkül. Alsó rétege osztódik, a felső sejtek elszarusodnak és lehámlanak. Itt termelődik a melanin.'],
+      ['irha', 'Irha', '#ffc9c9', 'Tömött rostos kötőszövet: erős és rugalmas. Benne vannak az erek, az idegvégződések, a mirigyek és a szőrtüszők.'],
+      ['boralja', 'Bőralja (zsírszövet)', '#ffe066', 'Laza kötőszövet sok zsírsejttel: hőszigetelés, energiaraktár, ütéstompítás.'],
+      ['szor', 'Szőr és szőrhagyma', '#5c3d2e', 'A szőr elszarusodott sejtekből áll; a szőrhagymában lévő sejtek osztódásával nő.'],
+      ['tuszo', 'Szőrtüsző', '#d0bfff', 'A felhám betüremkedése az irhába, amely körülveszi a szőrt.'],
+      ['faggyu', 'Faggyúmirigy', '#ffd8a8', 'A szőrtüszőbe ürülő zsíros váladék puhán, vízhatlanul tartja a bőrt és a szőrt.'],
+      ['verejtek', 'Verejtékmirigy', '#4dabf7', 'Gombolyag alakú mirigy, kivezetőcsöve a bőr felszínére nyílik. A verejték párolgása hűti a testet.'],
+      ['er', 'Erek', '#e03131', 'Az irhában futó artériák, vénák és a felhám alá nyúló hajszálérhurkok. Tágulásuk és szűkülésük a hőszabályozást szolgálja.'],
+      ['ideg', 'Idegvégződések', '#fcc419', 'Érintés-, nyomás-, hő- és fájdalomérzékelő receptorok. A réteges tok a mély nyomást érzékelő Pacini-test.']],
+    level: [
+      ['kutikula', 'Kutikula', '#e6fcf5', 'Viaszos réteg a felső bőrszövet felett: csökkenti a párologtatást.'],
+      ['felsobor', 'Felső bőrszövet', '#c3fae8', 'Egyrétegű, színtelen sejtek: átengedik a fényt, védenek. Gázcserenyílás itt alig van.'],
+      ['oszlopos', 'Oszlopos alapszövet', '#51cf66', 'Hosszúkás, szorosan álló sejtek sok zöld színtesttel – a fotoszintézis fő helye.'],
+      ['kloro', 'Zöld színtestek', '#2b8a3e', 'A fotoszintézis sejtalkotói. A bőrszövet sejtjeiben nincsenek, a zárósejtekben viszont vannak.'],
+      ['szivacsos', 'Szivacsos alapszövet', '#8ce99a', 'Lazán álló sejtek, köztük nagy, levegővel telt járatok: ezekben áramlik a CO₂, az O₂ és a vízgőz.'],
+      ['alsobor', 'Alsó bőrszövet', '#96f2d7', 'A levél fonákja: itt van a legtöbb gázcserenyílás.'],
+      ['zaro', 'Zárósejtek (gázcserenyílás)', '#37b24d', 'Bab alakú sejtpár. Ha vizet vesznek fel, meggörbülnek, és a nyílás kinyílik; vízhiányban bezáródik.'],
+      ['faresz', 'Farész (levélér)', '#c92a2a', 'Elhalt sejtekből álló vízszállító csövek: vizet és ásványi sókat hoznak a levélbe.'],
+      ['hancs', 'Háncsrész (levélér)', '#f59f00', 'Élő rostacsövek: a fotoszintézisben készült cukrot szállítják el a levélből.']]
   };
   function view3D(app, id, api) {
     const M = MODELS3D.find(m => m[0] === id); if (!M) { location.hash = '#labor'; return; }
@@ -226,6 +270,69 @@
       const plate = new T.Mesh(new T.CylinderGeometry(.75, .75, .18, 6), mat('alaplemez')); plate.position.set(0, -1.5, 0); add(plate, 'alaplemez');
       for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; const p0 = V(Math.cos(a) * .7, -1.5, Math.sin(a) * .7); const p1 = V(Math.cos(a) * 1.9, -.6, Math.sin(a) * 1.9); const p2 = V(Math.cos(a) * 2.6, -2.9, Math.sin(a) * 2.6); cyl(p0, p1, .05, mat('rost'), 'rost'); cyl(p1, p2, .05, mat('rost'), 'rost'); }
       root.position.y = -.4; cam.position.z = 13;
+    } else if (id === 'csont') {
+      const DS = T.DoubleSide, cut = Math.PI * 1.45;
+      // csonthártya és tömör állomány – egy szelet hiányzik, így belelátunk
+      add(new T.Mesh(new T.CylinderGeometry(.98, .98, 6.6, 40, 1, true, 0, cut), mat('hartya', { transparent: true, opacity: .45, side: DS, depthWrite: false })), 'hartya');
+      add(new T.Mesh(new T.CylinderGeometry(.9, .9, 6.6, 40, 1, true, 0, cut), mat('tomor', { side: DS })), 'tomor');
+      add(new T.Mesh(new T.CylinderGeometry(.55, .55, 6.6, 40, 1, true, 0, cut), mat('tomor', { side: DS })), 'tomor');
+      [3.3, -3.3].forEach(y => { const r = new T.Mesh(new T.RingGeometry(.55, .9, 40, 1, 0, cut), mat('tomor', { side: DS })); r.rotation.x = -Math.PI / 2; r.position.y = y; add(r, 'tomor'); });
+      add(new T.Mesh(new T.CylinderGeometry(.53, .53, 6.5, 30, 1, false, 0, cut), mat('sarga')), 'sarga');
+      [1, -1].forEach(s => {
+        const c = V(0, s * 4.35, 0);
+        sph(c, 1.35, mat('szivacsos', { transparent: true, opacity: .28, depthWrite: false }), 'szivacsos', 1, .85, 1);
+        for (let i = 0; i < 46; i++) { const a = inBall(1.05).add(c), b = a.clone().add(V(R() - .5, R() - .5, R() - .5).multiplyScalar(.8)); cyl(a, b, .05, mat('szivacsos'), 'szivacsos'); }
+        for (let i = 0; i < 22; i++) sph(inBall(.95).add(c), .1, mat('voros'), 'voros');
+        const cap = new T.Mesh(new T.SphereGeometry(1.4, 32, 12, 0, Math.PI * 2, 0, .95), mat('porc', { side: DS })); cap.position.copy(c); cap.scale.set(1, .85, 1); if (s < 0) cap.rotation.x = Math.PI; add(cap, 'porc');
+        const disc = new T.Mesh(new T.CylinderGeometry(1.02, 1.02, .14, 36), mat('novporc')); disc.position.set(0, s * 3.42, 0); add(disc, 'novporc');
+      });
+      cam.position.z = 17;
+    } else if (id === 'virag') {
+      cyl(V(0, -4.2, 0), V(0, -.1, 0), .16, mat('kocsany'), 'kocsany');
+      sph(V(0, 0, 0), .5, mat('kocsany'), 'kocsany', 1.3, .6, 1.3);
+      const ring = (n, k, off, len, wid, tilt, y, r0) => { for (let i = 0; i < n; i++) { const g = new T.Group(); g.position.y = y; g.rotation.y = -(i / n * Math.PI * 2 + off); root.add(g); const inner = new T.Group(); inner.rotation.z = tilt; g.add(inner); const m = new T.Mesh(new T.SphereGeometry(1, 24, 12), mat(k)); m.scale.set(len, .07, wid); m.position.x = r0 + len; add(m, k, inner); } };
+      ring(5, 'csesze', .6, .85, .35, -.25, -.05, .2);
+      ring(5, 'szirom', 0, 1.5, .7, .45, .15, .25);
+      sph(V(0, .75, 0), .6, mat('maghaz', { transparent: true, opacity: .5, depthWrite: false }), 'maghaz', 1, 1.25, 1);
+      for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; sph(V(Math.cos(a) * .28, .75 + (i % 2 ? .2 : -.2), Math.sin(a) * .28), .11, mat('magkezd'), 'magkezd'); }
+      cyl(V(0, 1.4, 0), V(0, 2.75, 0), .08, mat('bibeszal'), 'bibeszal');
+      sph(V(0, 2.85, 0), .24, mat('bibe'), 'bibe', 1.4, .6, 1.4);
+      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + .2, b = V(Math.cos(a) * .75, .3, Math.sin(a) * .75), t2 = V(Math.cos(a) * 1.25, 2.1, Math.sin(a) * 1.25); cyl(b, t2, .04, mat('porzoszal'), 'porzoszal'); const an = new T.Mesh(new T.CapsuleGeometry(.1, .28, 6, 10), mat('portok')); an.position.copy(t2).add(V(0, .18, 0)); add(an, 'portok'); }
+      cam.position.z = 13;
+    } else if (id === 'bor') {
+      const W = 6.4, D = 3.6, slab = (y0, y1, k, o) => { const b = new T.Mesh(new T.BoxGeometry(W, y1 - y0, D), mat(k, o)); b.position.y = (y0 + y1) / 2; return add(b, k); };
+      slab(1.55, 2.05, 'felham', { transparent: true, opacity: .75 });
+      slab(-.6, 1.55, 'irha', { transparent: true, opacity: .22, depthWrite: false });
+      slab(-2.7, -.6, 'boralja', { transparent: true, opacity: .16, depthWrite: false });
+      for (let i = 0; i < 34; i++) sph(V((R() * 2 - 1) * 2.75, -2.3 + R() * 1.35, (R() * 2 - 1) * 1.4), .24 + R() * .1, mat('boralja', { roughness: .3 }), 'boralja');
+      // szőr, szőrtüsző, faggyúmirigy
+      const hb = V(-1.7, -.9, 0), ht = V(-2.5, 3.6, 0);
+      cyl(hb, ht, .09, mat('szor'), 'szor');
+      sph(hb, .22, mat('szor'), 'szor', 1, 1.3, 1);
+      cyl(hb.clone().add(V(0, -.1, 0)), V(-2.05, 1.95, 0), .3, mat('tuszo', { transparent: true, opacity: .45, depthWrite: false }), 'tuszo');
+      for (let i = 0; i < 6; i++) sph(V(-1.4 + (i % 2) * .22, .65 + Math.floor(i / 2) * .2, (i % 3 - 1) * .2), .17, mat('faggyu'), 'faggyu');
+      // verejtékmirigy
+      const knot = new T.Mesh(new T.TorusKnotGeometry(.38, .09, 80, 8, 2, 3), mat('verejtek')); knot.position.set(1.6, -1.05, 0); add(knot, 'verejtek');
+      const duct = []; for (let i = 0; i <= 20; i++) { const t = i / 20; duct.push(V(1.6 + Math.sin(t * 9) * .15, -.75 + t * 2.8, 0)); }
+      add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(duct), 60, .06, 6, false), mat('verejtek')), 'verejtek');
+      // erek: artéria (piros) és véna (kék), hajszálérhurkok a felhám alatt
+      [[.9, '#e03131'], [-.9, '#1c7ed6']].forEach(([z, c]) => { cyl(V(-3.2, -.35, z), V(3.2, -.35, z), .12, mat('er', { color: c }), 'er'); });
+      for (let x = -2.6; x <= 2.7; x += 1.3) { const pts = [V(x, -.35, .9), V(x, 1.35, .3), V(x + .15, 1.45, 0), V(x, 1.35, -.3), V(x, -.35, -.9)]; add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 30, .045, 6, false), mat('er', { color: '#c2255c' })), 'er'); }
+      // idegvégződések: Pacini-test a bőraljában, szabad végződés a felhám alatt
+      cyl(V(-.2, -2.6, .4), V(.2, 1.4, .4), .05, mat('ideg'), 'ideg');
+      for (let i = 0; i < 4; i++) sph(V(.35, -1.9, .4), .18 + i * .07, mat('ideg', { transparent: true, opacity: .35 + i * .1, depthWrite: false }), 'ideg', 1, 1.6, 1);
+      cam.position.z = 14;
+    } else if (id === 'level') {
+      const W = 8, D = 3;
+      const k1 = new T.Mesh(new T.BoxGeometry(W, .12, D), mat('kutikula', { transparent: true, opacity: .7 })); k1.position.y = 2.1; add(k1, 'kutikula');
+      for (let x = -3.5; x <= 3.5; x += 1) { const c = new T.Mesh(new T.BoxGeometry(.94, .5, D * .98), mat('felsobor')); c.position.set(x, 1.78, 0); add(c, 'felsobor'); }
+      for (let x = -3.75; x <= 3.76; x += .5) for (let z = -1; z <= 1; z += 1) { const c = new T.Mesh(new T.CapsuleGeometry(.2, .75, 6, 10), mat('oszlopos')); c.position.set(x, .95, z); add(c, 'oszlopos'); for (let j = 0; j < 3; j++) sph(V(x + (j - 1) * .12, .7 + j * .25, z + .2), .07, mat('kloro'), 'kloro'); }
+      for (let i = 0; i < 70; i++) { const p = V((R() * 2 - 1) * 3.7, -.9 + R() * 1.1, (R() * 2 - 1) * 1.3); if (Math.hypot(p.x, p.y + .35) < .95) continue; sph(p, .24, mat('szivacsos'), 'szivacsos', 1.2, .8, 1); }
+      for (let x = -3.5; x <= 3.5; x += 1) { if (x === 1.5 || x === -2.5) continue; const c = new T.Mesh(new T.BoxGeometry(.94, .4, D * .98), mat('alsobor')); c.position.set(x, -1.3, 0); add(c, 'alsobor'); }
+      [1.5, -2.5].forEach(x => { [-1, 1].forEach(s => { const g = new T.Mesh(new T.CapsuleGeometry(.17, D * .7, 6, 12), mat('zaro')); g.rotation.x = Math.PI / 2; g.position.set(x + s * .3, -1.3, 0); add(g, 'zaro'); for (let j = -1; j <= 1; j++) sph(V(x + s * .3, -1.3, j * .8), .07, mat('kloro'), 'kloro'); }); });
+      const fa = new T.Mesh(new T.CylinderGeometry(.42, .42, D, 24), mat('faresz')); fa.rotation.x = Math.PI / 2; fa.position.set(0, -.15, 0); add(fa, 'faresz');
+      const ha = new T.Mesh(new T.CylinderGeometry(.34, .34, D, 24), mat('hancs')); ha.rotation.x = Math.PI / 2; ha.position.set(0, -.75, 0); add(ha, 'hancs');
+      cam.position.z = 14;
     }
 
     // --- interakció ---
@@ -457,6 +564,113 @@
     $('#extra').innerHTML = q.html; q.bind();
   }
 
+  // --- Párologtatás (potométer) ---
+  function expTransp(app, api) {
+    const G = expShell(app, api, '🌬️ Párologtatás – potométer', 'A levágott hajtás a csőből szívja a vizet. A légbuborék elmozdulásából látszik, mennyi vizet párologtat. Mitől függ?',
+      slider('L', 'Fényerősség', 0, 100, 5, 60, ' %') + slider('RH', 'Levegő páratartalma', 20, 95, 5, 50, ' %') + slider('wd', 'Szél (ventilátor)', 0, 10, 1, 0, '') + slider('Tt', 'Hőmérséklet', 5, 40, 1, 22, ' °C') +
+      '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vaz" style="width:22px;height:22px"> A levelek fonákját vazelinnel bekenjük</label>' +
+      '<button class="btn pri" id="rec">📋 Mérés rögzítése</button><button class="btn sm ghost" id="rst">↺ Buborék vissza</button><table class="mtab" id="tab"><tr><th>Fény</th><th>Pára</th><th>Szél</th><th>°C</th><th>mm/perc</th></tr></table>', .62);
+    let L = 60, RH = 50, wd = 0, Tt = 22, vaz = false, pos = 0, t = 0; const tried = new Set(); let n = 0;
+    const open = () => (.12 + .88 * L / 100) * (vaz ? .15 : 1);
+    const rate = () => open() * (1 - RH / 100) * (1 + .12 * wd) * (.35 + Tt / 28) * 14;
+    const upd = () => { L = +$('#L').value; RH = +$('#RH').value; wd = +$('#wd').value; Tt = +$('#Tt').value; vaz = $('#vaz').checked; $('#Lv').textContent = L + ' %'; $('#RHv').textContent = RH + ' %'; $('#wdv').textContent = wd ? wd : 'nincs'; $('#Ttv').textContent = Tt + ' °C'; };
+    ['L', 'RH', 'wd', 'Tt'].forEach(i => $('#' + i).oninput = upd); $('#vaz').onchange = upd; upd();
+    $('#rst').onclick = () => { pos = 0; };
+    $('#rec').onclick = () => { const r = rate().toFixed(1); n++; tried.add([L, RH, wd, Tt, vaz].join()); $('#tab').insertAdjacentHTML('beforeend', '<tr><td>' + L + '%</td><td>' + RH + '%</td><td>' + wd + '</td><td>' + Tt + (vaz ? ' 🧴' : '') + '</td><td>' + r + '</td></tr>'); if (tried.size >= 5) award(api, 'transp', 10); };
+    loop(dt => {
+      t += dt; const { ctx, w, h } = G(); ctx.clearRect(0, 0, w, h);
+      const r = rate(); pos += r * dt * 2; if (pos > w * .5) pos = w * .5;
+      // potométer: függőleges cső a hajtással, vízszintes kapilláris skálával
+      const tx = w * .2, ty = h * .32, cy = h * .8, cx0 = tx, cx1 = w * .78;
+      ctx.fillStyle = 'rgba(165,216,255,.6)'; ctx.fillRect(tx - 10, ty, 20, cy - ty); ctx.fillRect(cx0, cy - 7, cx1 - cx0, 14);
+      ctx.strokeStyle = '#495057'; ctx.lineWidth = 2; ctx.strokeRect(tx - 10, ty, 20, cy - ty); ctx.strokeRect(cx0, cy - 7, cx1 - cx0, 14);
+      for (let x = cx0 + 20; x < cx1; x += 20) { ctx.beginPath(); ctx.moveTo(x, cy + 7); ctx.lineTo(x, cy + (x % 100 < 20 ? 16 : 11)); ctx.stroke(); }
+      const bx = cx1 - 16 - pos; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1c7ed6'; ctx.beginPath(); ctx.ellipse(Math.max(cx0 + 12, bx), cy, 10, 5, 0, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1c2333'; ctx.font = '700 12px Nunito, sans-serif'; ctx.fillText('légbuborék ← a víz a hajtás felé áramlik', cx0 + 30, cy + 32);
+      // hajtás
+      ctx.strokeStyle = '#2b8a3e'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(tx, ty + 10); ctx.lineTo(tx, h * .08); ctx.stroke();
+      for (let i = 0; i < 4; i++) { const y = h * .12 + i * h * .045, s = i % 2 ? 1 : -1; ctx.fillStyle = '#40c057'; ctx.beginPath(); ctx.ellipse(tx + s * 34, y, 30, 10, s * -.4, 0, 7); ctx.fill(); }
+      // vízgőz-részecskék
+      const nv = Math.round(r * 2.2); ctx.fillStyle = 'rgba(116,192,252,.8)';
+      for (let i = 0; i < nv; i++) { const ph = (t * (.6 + wd * .12) + i * .37) % 1, ang = i * 2.4; ctx.beginPath(); ctx.arc(tx + Math.cos(ang) * 50 + ph * wd * 18, h * .18 - ph * h * .14 + Math.sin(ang) * 10, 2.5, 0, 7); ctx.fill(); }
+      // napocska és ventilátor
+      ctx.fillStyle = 'rgba(255,212,59,' + (.2 + .8 * L / 100) + ')'; ctx.beginPath(); ctx.arc(w * .06, h * .1, 16, 0, 7); ctx.fill();
+      if (wd) { ctx.save(); ctx.translate(w * .42, h * .16); ctx.rotate(t * wd * 2); ctx.fillStyle = '#868e96'; for (let k = 0; k < 3; k++) { ctx.rotate(2.09); ctx.beginPath(); ctx.ellipse(0, -12, 5, 12, 0, 0, 7); ctx.fill(); } ctx.restore(); }
+      // gázcserenyílás nagyítva
+      const sx = w * .7, sy = h * .3, op = open() / (vaz ? .15 : 1), gap = 2 + op * 12;
+      ctx.fillStyle = '#f1f3f5'; rr(ctx, sx - 70, sy - 62, 140, 124, 14); ctx.fill();
+      label(ctx, 'gázcserenyílás', sx - 52, sy - 44, 12, '#495057');
+      [-1, 1].forEach(s => { ctx.fillStyle = '#69db7c'; ctx.strokeStyle = '#2b8a3e'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(sx + s * (gap / 2 + 11), sy + 8, 11 + op * 3, 34, 0, 0, 7); ctx.fill(); ctx.stroke(); });
+      ctx.fillStyle = vaz ? '#fff3bf' : '#343a40'; ctx.fillRect(sx - gap / 2 + 2, sy - 18, Math.max(0, gap - 4), 52);
+      label(ctx, vaz ? 'vazelinnel elzárva' : op > .6 ? 'nyitva' : op > .3 ? 'félig nyitva' : 'majdnem zárva', sx - 56, sy + 56, 12, '#495057');
+      label(ctx, r.toFixed(1) + ' mm/perc', 12, h - 12, 18);
+      let msg = 'Vízfelvétel: **' + r.toFixed(1) + ' mm/perc**. ';
+      if (vaz) msg += 'A gázcserenyílások zöme a **levél fonákján** van – a vazelin elzárja őket, ezért a párologtatás szinte megszűnik.';
+      else if (L < 15) msg += 'Sötétben a **gázcserenyílások bezáródnak**, alig párologtat a hajtás.';
+      else if (RH >= 85) msg += 'Párás levegőben kicsi a különbség a levél belseje és a levegő páratartalma között – **lassú a párolgás**.';
+      else if (wd >= 5) msg += 'A **szél** elfújja a levél körül összegyűlő párás levegőt – gyorsul a párologtatás.';
+      else if (Tt >= 32) msg += 'Melegben gyorsabb a párolgás.';
+      else msg += 'Próbáld ki egyenként: fény, páratartalom, szél, hőmérséklet – és a vazelines levél!';
+      $('#st').innerHTML = api.inl(msg);
+    });
+    const q = quizBox(api, 'transp-q', [['Mi a vízszállítás fő hajtóereje a fában?', 'a levelek párologtatása', 'a gyökérnyomás', 'a háncsrész', 'a gravitáció'], ['Miért csökken a párologtatás, ha a levél fonákját bekenjük?', 'mert ott van a legtöbb gázcserenyílás', 'mert a vazelin hűt', 'mert a fonákon zajlik a fotoszintézis', 'mert a vazelin vizet von el'], ['Hogyan hat a párás levegő a párologtatásra?', 'csökkenti', 'növeli', 'nincs hatása', 'megállítja a fotoszintézist'], ['Mi történik a gázcserenyílásokkal sötétben?', 'bezáródnak', 'kinyílnak', 'eltűnnek', 'a fonákról a színre vándorolnak']]);
+    $('#extra').innerHTML = q.html; q.bind();
+  }
+
+  // --- Ingerületvezetés ---
+  function expNerve(app, api) {
+    const G = expShell(app, api, '⚡ Ingerületvezetés az idegrostban', 'Ingereld az idegrostot! Keletkezik-e akciós potenciál, és milyen gyorsan halad végig a roston?',
+      '<label>Idegrost<select id="ty"><option value="m">velőshüvelyes</option><option value="u">velőshüvely nélküli</option></select></label>' + slider('d', 'Rostátmérő', 1, 20, 1, 10, ' µm') + slider('s', 'Inger erőssége', 0, 100, 5, 60, ' %') +
+      '<button class="btn pri" id="go">⚡ Inger!</button><div class="mut" style="font-size:13px">A küszöb az inger 30%-ánál van.</div><table class="mtab" id="tab"><tr><th>Rost</th><th>µm</th><th>Inger</th><th>AP?</th><th>m/s</th></tr></table>', .6);
+    let ty = 'm', d = 10, s = 60, run = null; const seen = new Set();
+    const speed = () => ty === 'm' ? 6 * d : Math.max(.5, Math.sqrt(d) * .9);
+    const upd = () => { ty = $('#ty').value; d = +$('#d').value; s = +$('#s').value; $('#dv').textContent = d + ' µm'; $('#sv').textContent = s + ' %'; };
+    ['d', 's'].forEach(i => $('#' + i).oninput = upd); $('#ty').onchange = upd; upd();
+    $('#go').onclick = () => {
+      const ap = s >= 30, v = speed(); run = { t: 0, ap, v, ty, s };
+      seen.add(ap ? 'ap-' + ty : 'sub');
+      $('#tab').insertAdjacentHTML('beforeend', '<tr><td>' + (ty === 'm' ? 'velőshüvelyes' : 'velőtlen') + '</td><td>' + d + '</td><td>' + s + '%</td><td>' + (ap ? '✅' : '–') + '</td><td>' + (ap ? (v >= 10 ? Math.round(v) : v.toFixed(1)) : '–') + '</td></tr>');
+      if (seen.has('sub') && seen.has('ap-m') && seen.has('ap-u')) award(api, 'nerve', 10);
+    };
+    loop(dt => {
+      const { ctx, w, h } = G(); ctx.clearRect(0, 0, w, h);
+      const ax0 = w * .08, ax1 = w * .92, ay = h * .3, nodes = []; for (let x = ax0 + 40; x < ax1; x += 70) nodes.push(x);
+      if (run) run.t += dt;
+      // animáció: a hullám helye (képernyőn) – a sebességet logaritmikusan érzékeltetjük
+      const vis = run ? 80 + Math.log10(run.v + 1) * 260 : 0;
+      let front = run && run.ap && run.t * vis < ax1 - ax0 + 20 ? ax0 + run.t * vis : -1;
+      if (run && run.ty === 'm' && front > 0) { const reached = nodes.filter(x => x <= front); front = reached.length ? reached[reached.length - 1] : ax0; }
+      // axon
+      ctx.fillStyle = '#ffe066'; ctx.fillRect(ax0, ay - 6, ax1 - ax0, 12);
+      if ((run ? run.ty : ty) === 'm') nodes.forEach((x, i) => { if (i < nodes.length - 1) { ctx.fillStyle = '#f8f9fa'; ctx.strokeStyle = '#adb5bd'; ctx.lineWidth = 1.5; rr(ctx, x + 6, ay - 16, 58, 32, 12); ctx.fill(); ctx.stroke(); } });
+      label(ctx, 'ingerlés', ax0 - 4, ay - 26, 12, '#495057'); label(ctx, '📍 elvezetés', ax1 - 90, ay - 26, 12, '#495057');
+      // ionok a front körül
+      if (front > ax0) {
+        const g = ctx.createRadialGradient(front, ay, 2, front, ay, 30); g.addColorStop(0, 'rgba(224,49,49,.9)'); g.addColorStop(1, 'rgba(224,49,49,0)'); ctx.fillStyle = g; ctx.fillRect(front - 30, ay - 30, 60, 60);
+        label(ctx, 'Na⁺ be', Math.min(front - 20, ax1 - 50), ay + 34, 12, '#c92a2a');
+      }
+      // oszcilloszkóp az elvezetési pontnál
+      const ox = w * .08, oy = h * .55, ow = w * .84, oh = h * .38;
+      ctx.fillStyle = '#0b1020'; rr(ctx, ox, oy, ow, oh, 12); ctx.fill();
+      const Y = mv => oy + oh - (mv + 90) / 130 * oh;
+      ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.setLineDash([5, 5]); [[-70, 'nyugalmi −70 mV'], [-55, 'küszöb −55 mV'], [0, '0 mV']].forEach(([m, l]) => { ctx.beginPath(); ctx.moveTo(ox + 8, Y(m)); ctx.lineTo(ox + ow - 8, Y(m)); ctx.stroke(); label(ctx, l, ox + ow - 130, Y(m) - 4, 11, '#adb5bd'); }); ctx.setLineDash([]);
+      const arrive = run && run.ap ? (ax1 - ax0) / vis : 0;
+      const V = tt => { if (!run) return -70; if (!run.ap) { const at = run.t; return -70 + (run.s / 30) * 13 * Math.exp(-Math.max(0, tt) * 6) * (tt >= 0 ? 1 : 0); } const k = (tt - arrive) * 8; if (k < 0 || k > 3) return -70; if (k < .5) return -70 + k / .5 * 100; if (k < 1.4) return 30 - (k - .5) / .9 * 110; if (k < 2.4) return -80 + (k - 1.4) * 10; return -70; };
+      ctx.strokeStyle = '#69db7c'; ctx.lineWidth = 2.5; ctx.beginPath();
+      const span = Math.max(1.2, arrive + .6), tmax = run ? Math.min(run.t, span) : span;
+      for (let i = 0; i <= 240; i++) { const tt = i / 240 * span; if (run && tt > tmax) break; const X = ox + 8 + i / 240 * (ow - 16), Yv = Y(run && !run.ap ? V(tt) : V(tt)); i ? ctx.lineTo(X, Yv) : ctx.moveTo(X, Yv); }
+      ctx.stroke();
+      label(ctx, run && !run.ap ? 'helyi válasz az ingerlés helyén (küszöb alatt)' : 'membránpotenciál az elvezetési pontnál', ox + 12, oy + 18, 12, '#c5d0e6');
+      let msg;
+      if (!run) msg = 'Állítsd be a rostot és az inger erősségét, majd nyomd meg az **Inger!** gombot.';
+      else if (!run.ap) msg = 'Az inger **küszöb alatti**: csak kis helyi feszültségváltozás jön létre, ami elhal – **nincs akciós potenciál**, és semmi sem jut el a rost végére.';
+      else msg = 'Akciós potenciál keletkezett, és **' + (run.v >= 10 ? Math.round(run.v) : run.v.toFixed(1)) + ' m/s** sebességgel halad' + (run.ty === 'm' ? ' – **ugrálva**, Ranvier-befűződéstől befűződésig.' : ' – **folyamatosan**, lassan végigkúszva a hártyán.') + ' Bármilyen erős a küszöb feletti inger, a csúcs mindig ugyanakkora: **minden vagy semmi**.';
+      $('#st').innerHTML = api.inl(msg);
+    });
+    const q = quizBox(api, 'nerve-q', [['Mi történik küszöb alatti ingerre?', 'nem keletkezik akciós potenciál', 'kisebb akciós potenciál keletkezik', 'lassabb akciós potenciál keletkezik', 'a rost tartósan ingerületbe jön'], ['Miért gyorsabb a vezetés a velőshüvelyes rostban?', 'az ingerület befűződéstől befűződésig ugrál', 'mert vastagabb a sejtmag', 'mert ott nincs Na⁺', 'mert a velőshüvely ingerületet termel'], ['Mi gyorsítja még a vezetést?', 'a nagyobb rostátmérő', 'a kisebb rostátmérő', 'az erősebb inger', 'a gyengébb inger'], ['Hogyan hat a küszöb feletti inger erősítése egy akciós potenciál nagyságára?', 'nem változtatja meg', 'arányosan növeli', 'csökkenti', 'megduplázza']]);
+    $('#extra').innerHTML = q.html; q.bind();
+  }
+
   // ================= VIDEÓK (animált magyarázók) =================
   const VIDS = [
     ['mitozis', '✂️', 'A mitózis', 'A számtartó sejtosztódás szakaszai, lépésről lépésre.', '#5f3dc4', '#9775fa'],
@@ -661,7 +875,7 @@
       if (h === 'labor') return viewLab(app, h, api);
       const m = /^labor-3d-(\w+)/.exec(h); if (m) return view3D(app, m[1], api);
       const k = h.replace(/^labor-/, '');
-      const f = { ozmozis: expOsmosis, enzim: expEnzyme, fotoszintezis: expPhoto, punnett: expPunnett, populacio: expPop }[k]; if (f) f(app, api); else viewLab(app, 'labor', api);
+      const f = { ozmozis: expOsmosis, enzim: expEnzyme, fotoszintezis: expPhoto, punnett: expPunnett, populacio: expPop, parologtatas: expTransp, idegrost: expNerve }[k]; if (f) f(app, api); else viewLab(app, 'labor', api);
     },
     videok(app, h, api) { cleanup(); if (h === 'videok') return viewVideos(app, h, api); viewVideo(app, h.replace(/^videok-/, ''), api); }
   };
