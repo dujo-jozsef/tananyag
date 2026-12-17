@@ -95,6 +95,7 @@
   ];
   function viewLab(app, h, api) {
     app.innerHTML = '<h1 style="margin-bottom:6px">🧪 Labor</h1><p class="mut" style="margin-top:0">Forgatható 3D modellek és virtuális kísérletek. Minden befejezett kísérlet és megvizsgált modell pontot ér.</p>' +
+      '<a class="labcard" href="#labor-test" style="background:linear-gradient(135deg,#a61e4d,#4263eb);min-height:110px;margin:6px 0 4px"><span class="gi">🧍</span><b>Az emberi test – 3D</b><span>Csontok, izmok, erek és vérkeringés rétegenként: kapcsold, húzd szét, pakold!</span></a>' +
       '<h2 class="sec">🧊 3D modellek</h2><div class="labgrid">' + MODELS3D.map(m => '<a class="labcard" href="#labor-3d-' + m[0] + '" style="background:linear-gradient(135deg,' + m[4] + ',' + m[5] + ')"><span class="gi">' + m[1] + '</span><b>' + m[2] + '</b><span>' + m[3] + '</span></a>').join('') + '</div>' +
       '<h2 class="sec">🔬 Virtuális kísérletek</h2><div class="labgrid">' + EXPS.map(m => '<a class="labcard" href="#labor-' + m[0] + '" style="background:linear-gradient(135deg,' + m[4] + ',' + m[5] + ')"><span class="gi">' + m[1] + '</span><b>' + m[2] + '</b><span>' + m[3] + '</span></a>').join('') + '</div>';
   }
@@ -358,6 +359,198 @@
     const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
     const ro = new ResizeObserver(resize); ro.observe(stage); resize();
     loop(dt => { if (auto) ry += dt * .35; root.rotation.y = ry; root.rotation.x = rx; cam.position.z += (dist - cam.position.z) * .2; renderer.render(scene, cam); });
+    CLEAN.push(() => { ro.disconnect(); renderer.dispose(); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); }); });
+  }
+
+  // ================= AZ EMBERI TEST – rétegezhető 3D modell =================
+  const BODY_LAYERS = [['bor', '🧍 Bőr'], ['izom', '💪 Izmok'], ['csont', '🦴 Csontok'], ['er', '🩸 Erek'], ['szerv', '🫀 Szív, tüdő']];
+  const BODY = [
+    ['bor', 'Bőr', 'bor', '#f4c7a8', 'A test burka. Kapcsold ki vagy húzd szét a testet, hogy belelássunk! A bőr rétegeit a „Bőr metszete” modellen nézheted meg.'],
+    ['koponya', 'Koponya', 'csont', '#f1e9d2', 'Az agyat védő agykoponya és az arckoponya. Csontjait varratok kötik össze; egyedül az állkapocs mozgatható.'],
+    ['gerinc', 'Gerincoszlop', 'csont', '#e9dfc4', '7 nyaki, 12 háti, 5 ágyéki csigolya, a keresztcsont és a farokcsont. Kettős S alakja rugalmasan tompít, csatornájában fut a gerincvelő; a csigolyák között porckorongok vannak.'],
+    ['bordak', 'Bordák és szegycsont', 'csont', '#f1e9d2', '12 pár borda; a felső 7 pár porccal közvetlenül a szegycsonthoz kapcsolódik. A mellkas védi a szívet és a tüdőt, és mozgásával részt vesz a légzésben.'],
+    ['vallov', 'Vállöv (kulcscsont, lapocka)', 'csont', '#f1e9d2', 'A kart a törzshöz kapcsolja. A vállízület gömbízület, ezért a karunkat minden irányba mozgathatjuk.'],
+    ['felkar', 'Felkarcsont', 'csont', '#f1e9d2', 'Csöves csont: fent a lapockával (vállízület), lent az alkar csontjaival (könyökízület) ízesül.'],
+    ['alkar', 'Alkar (orsócsont, singcsont)', 'csont', '#f1e9d2', 'Két párhuzamos csont. Egymáshoz képest elfordulva tudjuk a tenyerünket felfelé vagy lefelé fordítani.'],
+    ['kez', 'Kéz csontjai', 'csont', '#f1e9d2', 'Kéztő-, kézközépcsontok és ujjpercek – kezenként 27 csont, a finom mozgások alapja.'],
+    ['medence', 'Medenceöv', 'csont', '#e9dfc4', 'A két medencecsont a keresztcsonttal gyűrűt alkot: viseli a törzs súlyát, és védi a medence szerveit.'],
+    ['comb', 'Combcsont', 'csont', '#f1e9d2', 'A test leghosszabb, legerősebb csöves csontja. A csípőízület gömbízület.'],
+    ['labszar', 'Lábszár (sípcsont, szárkapocscsont) és térdkalács', 'csont', '#f1e9d2', 'A sípcsont viseli a testsúlyt; a térdízület elejét a térdkalács védi, amely a négyfejű combizom inában ül.'],
+    ['labfej', 'Lábfej csontjai', 'csont', '#f1e9d2', 'Lábtő-, lábközépcsontok és ujjpercek. A lábboltozat rugalmasan tompítja a lépéseket.'],
+    ['mell', 'Nagy mellizom', 'izom', '#c0504d', 'A kart előre és a törzs felé húzza (fekvőtámasz, ölelés). Erőltetett belégzéskor segédizomként is dolgozik.'],
+    ['has', 'Egyenes hasizom', 'izom', '#c75a50', 'Előrehajlítja a törzset, és a hasprés része. Inas átkötései adják a „kockákat”.'],
+    ['hat', 'Széles hátizom', 'izom', '#b5473f', 'A kart hátra- és lefelé húzza – a húzódzkodás és az evezés izma.'],
+    ['delta', 'Deltaizom', 'izom', '#c0504d', 'A vállat borítja; a kart oldalra emeli.'],
+    ['bicepsz', 'Kétfejű karizom (bicepsz)', 'izom', '#cf5f55', 'A könyököt hajlítja. Antagonistája a háromfejű karizom.'],
+    ['tricepsz', 'Háromfejű karizom (tricepsz)', 'izom', '#b5473f', 'A könyököt feszíti (nyújtja) – a bicepsz antagonistája.'],
+    ['alkarizom', 'Alkarizmok', 'izom', '#c0504d', 'A csukló és az ujjak hajlítói és feszítői; hosszú inaik a kézbe futnak.'],
+    ['far', 'Nagy farizom', 'izom', '#b5473f', 'A combot hátrafelé feszíti (felállás, lépcsőzés) – a felegyenesedett testtartás fontos izma.'],
+    ['negyfeju', 'Négyfejű combizom', 'izom', '#cf5f55', 'A térdet feszíti. A térdreflexkor ez az izom húzódik össze.'],
+    ['combhajlito', 'Kétfejű combizom (combhajlító)', 'izom', '#b5473f', 'A térdet hajlítja, a csípőt feszíti – a négyfejű combizom antagonistája.'],
+    ['vadli', 'Háromfejű lábszárizom (vádli)', 'izom', '#c0504d', 'Az Achilles-ínnal a sarokcsonthoz tapad; lábujjhegyre emel, a járás és futás elrugaszkodó izma.'],
+    ['rekesz', 'Rekeszizom', 'izom', '#d9776c', 'Kupola alakú izomlemez a mellüreg és a hasüreg között. Összehúzódva lelapul – ez a nyugodt belégzés fő izma.'],
+    ['sziv', 'Szív', 'szerv', '#a61e4d', 'Kettős pumpa: a bal kamra a nagy vérkörbe (aorta), a jobb kamra a kis vérkörbe (tüdőverőér) löki a vért. Nyugalomban percenként kb. 70-szer húzódik össze.'],
+    ['tudo', 'Tüdő', 'szerv', '#f7a1b5', 'A gázcsere szerve: a léghólyagokban az oxigén a vérbe, a szén-dioxid a vérből a levegőbe diffundál.'],
+    ['aorta', 'Aorta (főverőér)', 'er', '#e03131', 'A bal kamrából induló legnagyobb artéria: ívet képez, majd a gerinc előtt halad lefelé. Oxigéndús vért visz a nagy vérkörbe.'],
+    ['fejvero', 'Fejverőerek', 'er', '#e03131', 'Az aortaívből erednek, az agyat és a fejet látják el. A nyakon tapintható a pulzusuk.'],
+    ['karvero', 'Kulcscsont alatti és karverőér', 'er', '#e03131', 'A kart látják el oxigéndús vérrel. A csuklónál, az orsóverőéren szoktuk a pulzust mérni.'],
+    ['combvero', 'Csípő- és combverőér', 'er', '#e03131', 'Az aorta kettéválásából erednek, és a lábakat látják el.'],
+    ['felso_vena', 'Felső üres véna és ágai', 'er', '#1c7ed6', 'A fejből, a nyakból és a karokból gyűjti az oxigénszegény vért, és a jobb pitvarba vezeti.'],
+    ['also_vena', 'Alsó üres véna és ágai', 'er', '#1971c2', 'Az alsó testfélből és a lábakból hozza a vért a jobb pitvarba. A lábvénák billentyűi megakadályozzák a visszafolyást, az izmok összehúzódása felfelé „pumpálja” a vért.'],
+    ['tudovero', 'Tüdőverőér (kis vérkör)', 'er', '#4263eb', 'A jobb kamrából a tüdőbe viszi a vért. Artéria – mert a szívből visz el –, mégis oxigénszegény vér folyik benne!'],
+    ['tudovena', 'Tüdővénák (kis vérkör)', 'er', '#f03e3e', 'A tüdőből a bal pitvarba hozzák az oxigéndús vért. Vénák, mégis oxigéndús vér van bennük.']
+  ];
+  function viewBody(app, api) {
+    app.innerHTML = head('🧍 Az emberi test', 'Csontok, izmok, erek és vérkeringés – kapcsold a rétegeket, húzd szét a testet, pakold a részeket!') +
+      '<div class="lab3d"><div class="stage" id="stage"><div class="tag" id="tag">Koppints egy részre!</div><div class="hint" id="hint">🖱️ Húzd: forgatás · görgő / két ujj: nagyítás · koppintás: magyarázat</div></div>' +
+      '<aside class="card ctrl"><div id="info"><h3 id="pt" style="margin:0">Válassz egy részt!</h3><div id="pi" class="mut">Koppints a modellre, vagy válassz lent a listából.</div></div>' +
+      '<div><b>Rétegek</b><div class="parts" id="lay">' + BODY_LAYERS.map(l => '<button data-l="' + l[0] + '" class="' + (l[0] === 'bor' ? '' : 'on') + '">' + l[1] + '</button>').join('') + '</div></div>' +
+      '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="flow" checked style="width:22px;height:22px"> 💓 Vérkeringés animációja</label>' +
+      slider('mop', 'Izmok átlátszósága', 0, 90, 5, 45, ' %') + slider('exp', 'Szétszedés', 0, 100, 5, 0, ' %') +
+      '<div class="parts"><button id="mrot" class="on">🔄 Forgatás</button><button id="mdrag">✋ Pakolgatás</button><button id="rst">↺ Alaphelyzet</button></div>' +
+      '<div class="state" style="font-size:14px">🔴 <b>Piros:</b> oxigéndús vér · 🔵 <b>Kék:</b> oxigénszegény vér<br><b>Nagy vérkör:</b> bal kamra → aorta → artériák → hajszálerek → vénák → üres vénák → jobb pitvar.<br><b>Kis vérkör:</b> jobb kamra → tüdőverőér → tüdő → tüdővénák → bal pitvar.</div>' +
+      BODY_LAYERS.map(l => '<details' + (l[0] === 'er' ? ' open' : '') + '><summary style="font-weight:800;cursor:pointer">' + l[1] + '</summary><div class="parts">' + BODY.filter(p => p[2] === l[0]).map(p => '<button data-p="' + p[0] + '"><i style="background:' + p[3] + '"></i>' + api.esc(p[1]) + '</button>').join('') + '</div></details>').join('') +
+      '<p class="mut" style="font-size:13px;margin:0">Egyszerűsített, tankönyvi ábra jellegű modell; nem minden izom és ér szerepel rajta, a méretarányok közelítőek.</p></aside></div>';
+    const stage = $('#stage');
+    loadThree(() => buildBody(stage, api), () => { stage.innerHTML = '<p style="color:#fff;padding:20px">A 3D-könyvtár nem tölthető be.</p>'; });
+  }
+  function buildBody(stage, api) {
+    const T = window.THREE; let renderer;
+    try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { stage.insertAdjacentHTML('beforeend', '<p style="color:#fff;padding:60px 20px">Ez az eszköz nem támogatja a 3D megjelenítést (WebGL).</p>'); return; }
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); stage.insertBefore(renderer.domElement, stage.firstChild);
+    const scene = new T.Scene(), cam = new T.PerspectiveCamera(40, 1, .1, 300);
+    scene.add(new T.AmbientLight(0xffffff, .55)); const dl = new T.DirectionalLight(0xffffff, .9); dl.position.set(6, 10, 12); scene.add(dl); const dl2 = new T.DirectionalLight(0x9db4ff, .35); dl2.position.set(-8, -3, -8); scene.add(dl2);
+    const root = new T.Group(); scene.add(root);
+    const V = (x, y, z) => new T.Vector3(x, y, z), INFO = {}, G = {}, tagged = [];
+    BODY.forEach(p => { INFO[p[0]] = p; const g = new T.Group(); g.userData = { part: p[0], layer: p[2], drag: V(0, 0, 0), exp: V(0, 0, 0) }; root.add(g); G[p[0]] = g; });
+    const mats = {};
+    const mat = (k, o) => { const key = k + JSON.stringify(o || {}); if (!mats[key]) { const P = INFO[k], tr = P[2] === 'bor' ? { transparent: true, opacity: .16, depthWrite: false } : P[2] === 'izom' ? { transparent: true, opacity: .55 } : P[2] === 'szerv' && k === 'tudo' ? { transparent: true, opacity: .6 } : {}; mats[key] = new T.MeshStandardMaterial(Object.assign({ color: P[3], roughness: .55, metalness: .03 }, tr, o || {})); } return mats[key]; };
+    const put = (mesh, k) => { mesh.userData.part = k; G[k].add(mesh); tagged.push(mesh); return mesh; };
+    const seg = (a, b, r, k, cap) => { const d = new T.Vector3().subVectors(b, a); const g = cap ? new T.CapsuleGeometry(r, Math.max(.01, d.length() - 2 * r), 6, 14) : new T.CylinderGeometry(r, r, d.length(), 12); const m = new T.Mesh(g, mat(k)); m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize()); return put(m, k); };
+    const ball = (p, r, k, sx, sy, sz) => { const m = new T.Mesh(new T.SphereGeometry(r, 28, 18), mat(k)); m.position.copy(p); m.scale.set(sx || 1, sy || 1, sz || 1); return put(m, k); };
+    const tube = (pts, r, k) => { const c = new T.CatmullRomCurve3(pts.map(p => V(...p))); put(new T.Mesh(new T.TubeGeometry(c, Math.max(20, pts.length * 14), r, 8, false), mat(k)), k); return c; };
+    const S = [-1, 1];
+
+    // ---- bőr ----
+    const torso = new T.Mesh(new T.LatheGeometry([[.01, -1.0], [1.5, -.75], [1.7, .3], [1.5, 1.6], [1.6, 2.9], [1.85, 4.5], [1.95, 5.6], [1.2, 6.05], [.55, 6.25], [.5, 6.75], [.01, 6.8]].map(p => new T.Vector2(p[0], p[1])), 40), mat('bor')); torso.scale.z = .62; put(torso, 'bor');
+    ball(V(0, 7.6, .05), 1.15, 'bor', .85, 1.05, .95);
+    S.forEach(s => { seg(V(s * 2.15, 5.5, 0), V(s * 2.45, 2.6, .1), .55, 'bor', 1); seg(V(s * 2.45, 2.6, .1), V(s * 2.7, -.3, .15), .45, 'bor', 1); ball(V(s * 2.78, -.95, .15), .42, 'bor', .7, 1.2, .45); seg(V(s * .85, -.4, 0), V(s * .85, -4.4, .05), .78, 'bor', 1); seg(V(s * .85, -4.4, .05), V(s * .8, -8.3, -.05), .58, 'bor', 1); ball(V(s * .8, -8.75, .45), .45, 'bor', .9, .45, 1.6); });
+
+    // ---- csontok ----
+    ball(V(0, 7.7, 0), 1, 'koponya', .88, 1.02, 1.05); ball(V(0, 6.95, .45), .55, 'koponya', 1.1, .55, .8);
+    for (let i = 0; i < 24; i++) { const y = 6.4 - i * .26, z = -.35 + .18 * Math.sin((6.4 - y) / 6.2 * Math.PI * 1.6); const m = new T.Mesh(new T.CylinderGeometry(i < 7 ? .17 : i < 19 ? .21 : .26, i < 7 ? .17 : i < 19 ? .21 : .26, .19, 12), mat('gerinc')); m.position.set(0, y, z - .1); put(m, 'gerinc'); }
+    for (let i = 0; i < 12; i++) { const y = 5.35 - i * .26, rx = 1.05 + Math.sin(Math.min(1, (i + 1) / 7) * Math.PI / 2) * .75 - (i > 8 ? (i - 8) * .15 : 0), fz = i < 10 ? .85 : .5; S.forEach(s => { const pts = []; for (let k = 0; k <= 12; k++) { const a = -Math.PI / 2 + k / 12 * Math.PI * (i < 10 ? 1 : .7); pts.push([s * (Math.cos(a) * rx * (k ? 1 : .2) + .12), y - k * .025, Math.sin(a) * (a < 0 ? .5 : fz)]); } tube(pts, .055, 'bordak'); }); }
+    { const st = new T.Mesh(new T.BoxGeometry(.38, 2.1, .12), mat('bordak')); st.position.set(0, 4.25, .88); put(st, 'bordak'); }
+    S.forEach(s => {
+      seg(V(s * .2, 5.75, .55), V(s * 1.95, 5.9, .05), .09, 'vallov');
+      const sc = new T.Mesh(new T.ConeGeometry(.75, 1.5, 3), mat('vallov')); sc.position.set(s * 1.25, 4.9, -.75); sc.rotation.set(0, 0, Math.PI); sc.scale.set(1, 1, .18); put(sc, 'vallov');
+      seg(V(s * 2.12, 5.55, 0), V(s * 2.4, 2.65, .05), .14, 'felkar'); ball(V(s * 2.12, 5.55, 0), .24, 'felkar'); ball(V(s * 2.4, 2.62, .05), .2, 'felkar');
+      seg(V(s * 2.33, 2.55, .15), V(s * 2.6, -.35, .25), .08, 'alkar'); seg(V(s * 2.52, 2.55, -.08), V(s * 2.78, -.35, .02), .08, 'alkar');
+      ball(V(s * 2.75, -.6, .12), .28, 'kez', .9, .5, .4); for (let f = 0; f < 5; f++) seg(V(s * (2.55 + f * .08), -.8, .1 + (f === 0 ? .25 : 0)), V(s * (2.6 + f * .09), -1.55 + (f === 0 ? .35 : 0), .1 + (f === 0 ? .25 : 0)), .045, 'kez');
+      seg(V(s * .95, -.45, 0), V(s * .85, -4.35, .05), .17, 'comb'); ball(V(s * .78, -.35, .02), .26, 'comb'); ball(V(s * .85, -4.4, .05), .25, 'comb');
+      seg(V(s * .78, -4.6, .08), V(s * .75, -8.35, 0), .13, 'labszar'); seg(V(s * 1.05, -4.7, -.1), V(s * 1.0, -8.3, -.08), .06, 'labszar'); ball(V(s * .86, -4.35, .38), .15, 'labszar', 1, 1.2, .6);
+      const ft = new T.Mesh(new T.BoxGeometry(.5, .2, 1.4), mat('labfej')); ft.position.set(s * .82, -8.65, .35); put(ft, 'labfej');
+    });
+    { const pv = new T.Mesh(new T.TorusGeometry(.85, .2, 12, 32), mat('medence')); pv.position.set(0, -.1, 0); pv.rotation.x = Math.PI / 2 - .55; pv.scale.set(1.25, 1, 1.2); put(pv, 'medence'); }
+
+    // ---- szervek ----
+    S.forEach(s => ball(V(s * 1.05, 4.2, .05), 1, 'tudo', .72, 1.35, .78));
+    const heart = ball(V(.3, 3.85, .45), .55, 'sziv', 1, 1.2, .9); heart.rotation.z = -.45;
+
+    // ---- izmok ----
+    S.forEach(s => {
+      ball(V(s * .85, 4.75, .92), 1, 'mell', .95, .62, .22);
+      ball(V(s * .95, 3.55, -.78), 1, 'hat', .85, 1.45, .22);
+      ball(V(s * 2.15, 5.55, 0), .55, 'delta', 1, 1.15, 1);
+      seg(V(s * 2.2, 4.8, .32), V(s * 2.4, 3.0, .38), .28, 'bicepsz', 1); seg(V(s * 2.2, 4.8, -.3), V(s * 2.42, 3.0, -.3), .26, 'tricepsz', 1);
+      seg(V(s * 2.45, 2.3, .1), V(s * 2.68, .2, .15), .27, 'alkarizom', 1);
+      ball(V(s * .75, -.35, -.62), .78, 'far', 1, 1, .55);
+      seg(V(s * .92, -1.2, .32), V(s * .88, -3.9, .3), .5, 'negyfeju', 1); seg(V(s * .92, -1.2, -.32), V(s * .88, -3.9, -.3), .42, 'combhajlito', 1);
+      seg(V(s * .84, -4.8, -.3), V(s * .8, -6.6, -.32), .4, 'vadli', 1);
+    });
+    { const m = new T.Mesh(new T.CapsuleGeometry(.5, 1.9, 6, 14), mat('has')); m.position.set(0, 1.65, .82); m.scale.set(1.25, 1, .3); put(m, 'has'); }
+    { const m = new T.Mesh(new T.SphereGeometry(1.6, 28, 12, 0, Math.PI * 2, 0, 1.2), mat('rekesz', { side: T.DoubleSide })); m.position.set(0, 2.15, 0); m.scale.set(1, .5, .7); put(m, 'rekesz'); }
+
+    // ---- erek (a görbék a vér folyásának irányában) ----
+    const FLOW = [];
+    const vessel = (pts, r, k, col) => { const c = tube(pts, r, k); FLOW.push([c, k, col]); };
+    const RED = 0xff6b6b, BLUE = 0x74c0fc;
+    vessel([[.15, 4.15, .55], [.05, 4.85, .45], [.1, 5.2, .1], [.2, 5.0, -.25], [.15, 4.2, -.38], [.12, 2.5, -.38], [.1, .6, -.22], [.05, .1, -.12]], .13, 'aorta', RED);
+    S.forEach(s => {
+      vessel([[.08, 5.15, .25], [s * .35, 6.0, .25], [s * .42, 7.0, .15], [s * .35, 7.7, .2]], .06, 'fejvero', RED);
+      vessel([[.1, 5.15, .2], [s * 1.2, 5.5, .25], [s * 2.05, 5.35, .25], [s * 2.3, 3.8, .35], [s * 2.45, 2.6, .45], [s * 2.6, 1.0, .4], [s * 2.72, -.4, .35]], .06, 'karvero', RED);
+      vessel([[.05, .1, -.1], [s * .5, -.2, .2], [s * .85, -.8, .42], [s * .9, -2.5, .38], [s * .85, -4.3, -.12], [s * .8, -6.3, -.15], [s * .8, -8.3, .1]], .08, 'combvero', RED);
+      vessel([[s * .55, 7.2, 0], [s * .55, 6.2, .1], [s * .45, 5.5, .15], [-.35, 5.15, .32], [-.15, 4.35, .45]], .07, 'felso_vena', BLUE);
+      vessel([[s * 2.85, -.4, .05], [s * 2.7, 1.0, .12], [s * 2.55, 2.6, .18], [s * 2.4, 3.8, .08], [s * 2.15, 5.3, .05], [s * 1.3, 5.6, .05], [s * .5, 5.45, .15], [-.35, 5.15, .32], [-.15, 4.35, .45]], .065, 'felso_vena', BLUE);
+      vessel([[s * .72, -8.3, -.05], [s * .75, -6.3, -.28], [s * .8, -4.3, -.22], [s * .78, -2.5, .2], [s * .72, -.8, .25], [s * .4, -.2, .05], [-.2, .2, -.12], [-.25, 1.5, -.22], [-.25, 3.0, -.1], [-.05, 3.6, .3]], .09, 'also_vena', BLUE);
+      vessel([[.25, 4.25, .62], [.2, 4.75, .5], [s * .7, 4.65, .25], [s * 1.2, 4.35, .05]], .09, 'tudovero', BLUE);
+      vessel([[s * 1.15, 3.95, .05], [s * .65, 3.9, .18], [.35, 3.95, .3]], .07, 'tudovena', RED);
+    });
+
+    // ---- vérsejtek: a görbéken mozgó pöttyök, az érrel együtt mozognak ----
+    const dotG = new T.SphereGeometry(.075, 8, 6), dots = [];
+    FLOW.forEach(([c, k, col]) => { const L = c.getLength(), n = Math.max(4, Math.round(L * 1.6)), m = new T.MeshBasicMaterial({ color: col }); for (let i = 0; i < n; i++) { const d = new T.Mesh(dotG, m); G[k].add(d); dots.push({ d, c, L, u: i / n }); } });
+
+    // ---- szétszedés iránya rétegenként ----
+    const LF = { bor: 5, izom: 3, szerv: 2, er: 1.1, csont: 0 };
+    Object.values(G).forEach(g => { const b = new T.Box3().setFromObject(g), c = b.getCenter(new T.Vector3()); g.userData.center = c; const L = g.userData.layer; const dir = L === 'szerv' ? V(c.x * 1.4, 0, 1) : V(c.x * .35, 0, c.z >= 0 ? 1 : -1); g.userData.exp.copy(dir.multiplyScalar(LF[L])); });
+
+    // ---- vezérlők ----
+    let mode = 'rot', E = 0, rx = .05, ry = 0, auto = true, dist = 28, tgtY = 0, camY = 0, sel = null, flow = true;
+    const show = { bor: false, izom: true, csont: true, er: true, szerv: true };
+    const applyVis = () => Object.values(G).forEach(g => { g.visible = show[g.userData.layer]; });
+    applyVis();
+    $$('#lay button').forEach(b => b.onclick = () => { const l = b.dataset.l; show[l] = !show[l]; b.classList.toggle('on', show[l]); applyVis(); });
+    $('#flow').onchange = e => { flow = e.target.checked; dots.forEach(o => { o.d.visible = flow; }); };
+    tagged.forEach(m => { m.material = m.material.clone(); });
+    const setMop = () => { const v = +$('#mop').value; $('#mopv').textContent = v + ' %'; tagged.forEach(m => { if (INFO[m.userData.part][2] !== 'izom') return; const M = m.material; M.opacity = 1 - v / 100; M.transparent = v > 0; M.depthWrite = v < 30; M.needsUpdate = true; }); };
+    $('#mop').oninput = setMop; setMop();
+    $('#exp').oninput = () => { E = +$('#exp').value / 100; $('#expv').textContent = Math.round(E * 100) + ' %'; };
+    const setMode = m => { mode = m; $('#mrot').classList.toggle('on', m === 'rot'); $('#mdrag').classList.toggle('on', m === 'drag'); $('#hint').textContent = m === 'drag' ? '✋ Fogj meg egy részt és húzd arrébb · üres helyen húzva forgatsz' : '🖱️ Húzd: forgatás · görgő / két ujj: nagyítás · koppintás: magyarázat'; stage.style.cursor = m === 'drag' ? 'move' : 'grab'; };
+    $('#mrot').onclick = () => setMode('rot'); $('#mdrag').onclick = () => setMode('drag');
+    $('#rst').onclick = () => { Object.values(G).forEach(g => g.userData.drag.set(0, 0, 0)); E = 0; $('#exp').value = 0; $('#expv').textContent = '0 %'; rx = .05; ry = 0; dist = 28; tgtY = 0; };
+    const seen = new Set();
+    function select(k, focus) {
+      sel = k; const P = INFO[k];
+      tagged.forEach(m => m.material.emissive.setHex(m.userData.part === k ? 0x553322 : 0));
+      $('#tag').textContent = P[1]; $('#pt').textContent = P[1]; $('#pi').textContent = P[4];
+      $$('aside .parts button[data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === k));
+      if (!show[P[2]]) { show[P[2]] = true; $('#lay button[data-l="' + P[2] + '"]').classList.add('on'); applyVis(); }
+      if (focus) { tgtY = Math.max(-6, Math.min(6, G[k].userData.center.y)); if (dist > 16) dist = 16; }
+      seen.add(k); if (seen.size >= 8) award(api, 'body3d', 20);
+    }
+    $$('aside .parts button[data-p]').forEach(b => b.onclick = () => select(b.dataset.p, true));
+    const isVis = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+    const ray = new T.Raycaster(), mv = new T.Vector2();
+    const hitAt = e => { const r = renderer.domElement.getBoundingClientRect(); mv.x = ((e.clientX - r.left) / r.width) * 2 - 1; mv.y = -((e.clientY - r.top) / r.height) * 2 + 1; ray.setFromCamera(mv, cam); const hs = ray.intersectObjects(tagged, false).filter(h => isVis(h.object)); return hs.find(h => h.object.userData.part !== 'bor' && !(h.object.material.opacity < .25)) || hs.find(h => h.object.userData.part !== 'bor') || hs[0]; };
+    const el = renderer.domElement, ptrs = new Map(); let pinch0 = 0, dist0 = dist, moved = 0, drag = null;
+    const plane = new T.Plane(), hitP = new T.Vector3();
+    el.addEventListener('pointerdown', e => {
+      el.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; auto = false; drag = null;
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); dist0 = dist; return; }
+      if (mode === 'drag') { const h = hitAt(e); if (h) { const g = G[h.object.userData.part]; plane.setFromNormalAndCoplanarPoint(cam.getWorldDirection(new T.Vector3()).negate(), h.point); drag = { g, last: h.point.clone() }; select(g.userData.part); } }
+    });
+    el.addEventListener('pointermove', e => {
+      const p = ptrs.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; moved += Math.abs(dx) + Math.abs(dy); p.x = e.clientX; p.y = e.clientY;
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0) dist = Math.max(6, Math.min(40, dist0 * pinch0 / d)); return; }
+      if (drag) { const r = el.getBoundingClientRect(); mv.x = ((e.clientX - r.left) / r.width) * 2 - 1; mv.y = -((e.clientY - r.top) / r.height) * 2 + 1; ray.setFromCamera(mv, cam); if (ray.ray.intersectPlane(plane, hitP)) { const dlt = hitP.clone().sub(drag.last); drag.last.copy(hitP); dlt.applyQuaternion(root.quaternion.clone().invert()); drag.g.userData.drag.add(dlt); } return; }
+      ry += dx * .01; rx = Math.max(-1.2, Math.min(1.2, rx + dy * .01));
+    });
+    const up = e => { if (ptrs.size === 1 && moved < 8 && !drag) { const h = hitAt(e); if (h) select(h.object.userData.part); } ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0; drag = null; };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); drag = null; });
+    el.addEventListener('wheel', e => { e.preventDefault(); dist = Math.max(6, Math.min(40, dist * (e.deltaY > 0 ? 1.08 : .92))); if (dist > 20) tgtY *= .9; }, { passive: false });
+    const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    const ro = new ResizeObserver(resize); ro.observe(stage); resize();
+    let tt = 0;
+    loop(dt => {
+      tt += dt; if (auto) ry += dt * .3;
+      root.rotation.set(rx, ry, 0);
+      Object.values(G).forEach(g => { g.position.copy(g.userData.exp).multiplyScalar(E).add(g.userData.drag); });
+      const beat = 1 + .07 * Math.max(0, Math.sin(tt * 7.3)) ** 6; heart.scale.set(beat, 1.2 * beat, .9 * beat);
+      if (flow) dots.forEach(o => { o.u = (o.u + dt * 1.3 / o.L) % 1; o.d.position.copy(o.c.getPointAt(Math.min(.999, Math.max(0, o.u)))); });
+      camY += (tgtY - camY) * .1; cam.position.z += (dist - cam.position.z) * .2; cam.position.y = camY; cam.position.x = 0; cam.lookAt(0, camY, 0);
+      renderer.render(scene, cam);
+    });
     CLEAN.push(() => { ro.disconnect(); renderer.dispose(); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); }); });
   }
 
@@ -873,6 +1066,7 @@
     labor(app, h, api) {
       cleanup();
       if (h === 'labor') return viewLab(app, h, api);
+      if (h === 'labor-test') return viewBody(app, api);
       const m = /^labor-3d-(\w+)/.exec(h); if (m) return view3D(app, m[1], api);
       const k = h.replace(/^labor-/, '');
       const f = { ozmozis: expOsmosis, enzim: expEnzyme, fotoszintezis: expPhoto, punnett: expPunnett, populacio: expPop, parologtatas: expTransp, idegrost: expNerve }[k]; if (f) f(app, api); else viewLab(app, 'labor', api);

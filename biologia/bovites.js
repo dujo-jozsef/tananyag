@@ -726,6 +726,7 @@ Az adaptáció miatt a tartós, egyforma ingert idővel kevésbé érezzük. | I
     ozm: ['#labor-ozmozis', '💧 Kísérlet: ozmózis'], enz: ['#labor-enzim', '🔑 Kísérlet: enzimek'], foto: ['#labor-fotoszintezis', '☀️ Kísérlet: fotoszintézis'],
     pun: ['#labor-punnett', '🫛 Kísérlet: Punnett-tábla'], pop: ['#labor-populacio', '🦊 Kísérlet: ragadozó–zsákmány'],
     par: ['#labor-parologtatas', '🌬️ Kísérlet: párologtatás'], ir: ['#labor-idegrost', '⚡ Kísérlet: ingerületvezetés'],
+    test: ['#labor-test', '🧍 3D: az emberi test'],
     vmit: ['#videok-mitozis', '🎬 Videó: mitózis'], vsziv: ['#videok-sziv', '🎬 Videó: szívciklus'], vfeh: ['#videok-feherje', '🎬 Videó: fehérjeszintézis'], ving: ['#videok-ingerulet', '🎬 Videó: ingerület']
   };
   var MAP = {
@@ -737,10 +738,10 @@ Az adaptáció miatt a tartós, egyforma ingert idővel kevésbé érezzük. | I
     'okologia-alap': [['pop'], ['okol']],
     'anyagcsere': [['enz', 'foto'], ['sejt']],
     'genetika': [['pun', 'dns', 'vmit', 'vfeh'], ['gen']],
-    'bor-mozgas': [['bor', 'csont'], ['kul', 'mozg']],
-    'ember-1': [['vsziv'], ['tapl', 'legz', 'ker']],
-    'ember-2': [['neuron', 'ving'], ['kiv', 'ideg', 'horm']],
-    'ember-3': [[], ['ker', 'szap', 'erzo']],
+    'bor-mozgas': [['test', 'bor', 'csont'], ['kul', 'mozg']],
+    'ember-1': [['test', 'vsziv'], ['tapl', 'legz', 'ker']],
+    'ember-2': [['test', 'neuron', 'ving'], ['kiv', 'ideg', 'horm']],
+    'ember-3': [['test'], ['ker', 'szap', 'erzo']],
     'elovilag': [['virag', 'level'], ['noveny', 'allat']],
     'novenytan': [['level', 'virag', 'par', 'foto'], ['noveny']],
     'biotech': [['dns', 'vfeh'], ['gen']],
