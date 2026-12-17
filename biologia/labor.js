@@ -79,6 +79,7 @@
     ['novenyi', '🌿', 'Növényi sejt', 'Sejtfal, zöld színtest, sejtüreg – és ami közös az állatival.', '#2b8a3e', '#69db7c'],
     ['neuron', '⚡', 'Idegsejt', 'Dendritek, sejttest, axon, velőshüvely, Ranvier-befűződés.', '#1864ab', '#4dabf7'],
     ['virus', '🦠', 'Bakteriofág vírus', 'Fehérjeburok, DNS, farok, farokrostok.', '#495057', '#adb5bd'],
+    ['sziv', '🫀', 'A szív', 'Pitvarok, kamrák, billentyűk, nagyerek – nézd meg működés közben a szívciklust!', '#a61e4d', '#ff8787'],
     ['csont', '🦴', 'Csöves csont', 'Csonthártya, tömör és szivacsos állomány, csontvelő, porcok.', '#a87e3a', '#e9d8a6'],
     ['bor', '🖐️', 'A bőr metszete', 'Felhám, irha, bőralja – szőrtüsző, mirigyek, erek, idegvégződések.', '#c2410c', '#ffa8a8'],
     ['virag', '🌸', 'A virág', 'Csésze, szirom, porzó, termő – nézz bele a magházba!', '#c2255c', '#fcc2d7'],
@@ -142,6 +143,19 @@
       ['farok', 'Farok (összehúzódó hüvely)', '#adb5bd', 'Összehúzódva „befecskendezi” a DNS-t a baktériumba.'],
       ['alaplemez', 'Alaplemez', '#495057', 'A farok végén; a baktérium felszínéhez kapcsolódik.'],
       ['rost', 'Farokrostok', '#f59f00', 'Felismerik és megragadják a baktérium sejtfalának receptorait.']],
+    sziv: [
+      ['jpitvar', 'Jobb pitvar', '#74c0fc', 'Ide ömlik a felső és az alsó üres véna: a testből érkező oxigénszegény vér gyűlik itt. Falában van a szinuszcsomó, a szív ritmusadója.'],
+      ['jkamra', 'Jobb kamra', '#4dabf7', 'A tüdőverőérbe, vagyis a kis vérkörbe pumpálja az oxigénszegény vért. Fala vékonyabb a balénál, mert csak a tüdőig kell eljuttatnia a vért.'],
+      ['bpitvar', 'Bal pitvar', '#ffa8a8', 'A négy tüdővéna ide hozza a tüdőből az oxigéndús vért.'],
+      ['bkamra', 'Bal kamra', '#ff6b6b', 'Az aortába, vagyis a nagy vérkörbe pumpál. A szív legvastagabb falú része, mert az egész testbe kell eljuttatnia a vért.'],
+      ['sovany', 'Kamrai sövény', '#c2255c', 'Szívizomból álló fal a két kamra között: nem engedi keveredni az oxigéndús és az oxigénszegény vért.'],
+      ['vitorlas', 'Vitorlás billentyűk', '#fff3bf', 'A pitvarok és a kamrák között vannak: jobb oldalon a háromhegyű, bal oldalon a kéthegyű (mitrális) billentyű. Kamrai összehúzódáskor bezárulnak, így a vér nem folyik vissza a pitvarba. Ínhúrok rögzítik őket a kamrafalhoz.'],
+      ['felhold', 'Félholdas billentyűk', '#ffd43b', 'A tüdőverőér és az aorta kezdeténél: kamrai összehúzódáskor kinyílnak, elernyedéskor bezárulnak, hogy a vér ne folyjon vissza a kamrákba.'],
+      ['uresvena', 'Felső és alsó üres véna', '#1971c2', 'A test vénás vérét szállítják a jobb pitvarba.'],
+      ['tudovero', 'Tüdőverőér', '#4263eb', 'A jobb kamrából indul, és két ágra válva a két tüdőbe viszi az oxigénszegény vért.'],
+      ['tudovena', 'Tüdővénák', '#fa5252', 'Négy véna, amely a tüdőből a bal pitvarba hozza az oxigéndús vért.'],
+      ['aorta', 'Aorta', '#c92a2a', 'A bal kamrából indul; az aortaívből erednek a fej és a karok artériái, majd a gerinc előtt halad lefelé.'],
+      ['koszoru', 'Koszorúerek', '#e8590c', 'Az aorta kezdeti szakaszából erednek, és magát a szívizmot látják el vérrel. Elzáródásuk szívinfarktust okoz.']],
     csont: [
       ['hartya', 'Csonthártya', '#ffa8a8', 'Erekben, idegekben gazdag hártya a csont felszínén. Innen vastagodik a csont, és ez gyógyítja a törést.'],
       ['tomor', 'Tömör csontállomány', '#f1e3c8', 'A csont középső szakaszának (diafízis) vastag, kemény fala. Oszteonokból (Havers-rendszerekből) épül fel.'],
@@ -185,7 +199,7 @@
     const M = MODELS3D.find(m => m[0] === id); if (!M) { location.hash = '#labor'; return; }
     const P = PARTINFO[id];
     app.innerHTML = head(M[1] + ' ' + M[2], M[3]) + '<div class="lab3d"><div class="stage" id="stage"><div class="tag" id="tag">Koppints egy részre!</div><div class="hint">🖱️ Húzd: forgatás · görgő / két ujj: nagyítás · koppintás: részlet</div></div>' +
-      '<aside class="card"><h3 id="pt">Részek</h3><div id="pi" class="mut">Koppints a modellen egy részre, vagy válassz a listából.</div><div class="parts">' + P.map(p => '<button data-p="' + p[0] + '"><i style="background:' + p[2] + '"></i>' + api.esc(p[1]) + '</button>').join('') + '</div><p class="mut" style="font-size:13px;margin-bottom:0">A modell leegyszerűsített, a méretarányok nem valósak.</p></aside></div>';
+      '<aside class="card"><h3 id="pt">Részek</h3><div id="pi" class="mut">Koppints a modellen egy részre, vagy válassz a listából.</div><div id="x3"></div><div class="parts">' + P.map(p => '<button data-p="' + p[0] + '"><i style="background:' + p[2] + '"></i>' + api.esc(p[1]) + '</button>').join('') + '</div><p class="mut" style="font-size:13px;margin-bottom:0">A modell leegyszerűsített, a méretarányok nem valósak.</p></aside></div>';
     const stage = $('#stage');
     loadThree(() => build3D(stage, id, P, api), () => { stage.innerHTML = '<p style="color:#fff;padding:20px">A 3D-könyvtár nem tölthető be.</p>'; });
   }
@@ -209,7 +223,7 @@
     const V = (x, y, z) => new T.Vector3(x, y, z);
     function cyl(a, b, r, m, k, parent) { const d = new T.Vector3().subVectors(b, a); const g = new T.CylinderGeometry(r, r, d.length(), 10); const mesh = new T.Mesh(g, m); mesh.position.copy(a).addScaledVector(d, .5); mesh.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize()); return add(mesh, k, parent); }
     function sph(p, r, m, k, sx, sy, sz, parent) { const mesh = new T.Mesh(new T.SphereGeometry(r, 24, 16), m); mesh.position.copy(p); if (sx) mesh.scale.set(sx, sy, sz); return add(mesh, k, parent); }
-    const R = seeded(7);
+    const R = seeded(7); let tick = null;
     const inBall = (rad, avoid, ar) => { for (let i = 0; i < 200; i++) { const p = V(R() * 2 - 1, R() * 2 - 1, R() * 2 - 1).multiplyScalar(rad); if (p.length() < rad && (!avoid || p.distanceTo(avoid) > ar)) return p; } return V(0, 0, 0); };
 
     if (id === 'dns') {
@@ -271,6 +285,76 @@
       const plate = new T.Mesh(new T.CylinderGeometry(.75, .75, .18, 6), mat('alaplemez')); plate.position.set(0, -1.5, 0); add(plate, 'alaplemez');
       for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; const p0 = V(Math.cos(a) * .7, -1.5, Math.sin(a) * .7); const p1 = V(Math.cos(a) * 1.9, -.6, Math.sin(a) * 1.9); const p2 = V(Math.cos(a) * 2.6, -2.9, Math.sin(a) * 2.6); cyl(p0, p1, .05, mat('rost'), 'rost'); cyl(p1, p2, .05, mat('rost'), 'rost'); }
       root.position.y = -.4; cam.position.z = 13;
+    } else if (id === 'sziv') {
+      const DS = T.DoubleSide, wall = k => mat(k, { transparent: true, opacity: .38, side: DS, depthWrite: false });
+      const ch = {};
+      ch.jp = sph(V(-1.15, .9, .2), .85, wall('jpitvar'), 'jpitvar', 1, 1.05, .9);
+      ch.jk = sph(V(-.45, -.55, .45), 1.1, wall('jkamra'), 'jkamra', 1, 1.1, .75);
+      ch.bp = sph(V(.85, 1.05, -.55), .8, wall('bpitvar'), 'bpitvar', 1.1, .9, .85);
+      ch.bk = sph(V(.65, -.75, -.05), 1.2, wall('bkamra'), 'bkamra', .95, 1.25, .9); ch.bk.rotation.z = -.35;
+      Object.values(ch).forEach(m => { m.userData.s0 = m.scale.clone(); });
+      const sep = new T.Mesh(new T.BoxGeometry(.16, 1.9, 1.2), mat('sovany')); sep.position.set(.12, -.6, .22); sep.rotation.z = -.2; add(sep, 'sovany');
+      const tb = (pts, r, k) => add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => V(...p))), 64, r, 12, false), mat(k)), k);
+      tb([[-1.25, 3.2, 0], [-1.22, 2.2, .08], [-1.2, 1.5, .15]], .26, 'uresvena');
+      tb([[-1.0, -2.2, -.3], [-1.05, -.8, -.15], [-1.1, .2, 0]], .28, 'uresvena');
+      tb([[0, .7, .7], [.15, 1.4, .65], [.32, 1.9, .55]], .27, 'tudovero');
+      tb([[.32, 1.9, .55], [.9, 2.1, .35], [1.6, 2.0, .05]], .17, 'tudovero');
+      tb([[.32, 1.9, .55], [-.1, 2.15, -.1], [-.8, 2.1, -.35], [-1.6, 2.0, -.4]], .17, 'tudovero');
+      tb([[-1.7, 1.35, -.85], [-.6, 1.25, -.85], [.35, 1.1, -.75]], .11, 'tudovena'); tb([[-1.7, .8, -.85], [-.6, .82, -.82], [.4, .85, -.7]], .11, 'tudovena');
+      tb([[1.95, 1.4, -.6], [1.5, 1.25, -.6], [1.25, 1.15, -.6]], .11, 'tudovena'); tb([[1.95, .8, -.6], [1.5, .85, -.6], [1.3, .88, -.6]], .11, 'tudovena');
+      tb([[.2, .45, .05], [-.25, 1.6, .25], [-.15, 2.6, .1], [.4, 3.0, -.3], [.9, 2.5, -.75], [.95, 1.0, -.95], [.9, -1.6, -.95]], .3, 'aorta');
+      [[-.05, 2.9, 0], [.25, 3.05, -.15], [.6, 2.95, -.45]].forEach(([x, y, z]) => tb([[x, y - .1, z], [x - .05, y + .5, z], [x - .1, y + .9, z]], .09, 'aorta'));
+      tb([[-.1, .7, .3], [-.6, .4, .78], [-1.3, -.2, .62], [-1.2, -1.0, 0]], .055, 'koszoru');
+      tb([[.25, .75, .3], [.4, .3, .95], [.5, -.8, .98], [.8, -1.9, .5]], .055, 'koszoru');
+      tb([[.35, .6, .1], [1.2, .1, -.2], [1.3, -.4, -.7]], .05, 'koszoru');
+      // billentyűk: csuklópántos vitorlák, amelyek az áramlás irányába nyílnak
+      const valves = [];
+      const valve = (c, dir, n, r, k, av) => {
+        const g = new T.Group(); g.position.copy(c); g.quaternion.setFromUnitVectors(V(0, -1, 0), dir.clone().normalize()); root.add(g);
+        const ring = new T.Mesh(new T.TorusGeometry(r, .035, 8, 32), mat(k)); ring.rotation.x = Math.PI / 2; add(ring, k, g);
+        const w = r * Math.sin(Math.PI / n) * 1.05, piv = [];
+        for (let i = 0; i < n; i++) {
+          const a = (i + .5) / n * Math.PI * 2, p = new T.Group(); p.position.set(r * Math.cos(a), 0, r * Math.sin(a)); p.rotation.set(0, -a, 0); g.add(p);
+          const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute([0, 0, -w, 0, 0, w, -r * .97, 0, 0], 3)); geo.computeVertexNormals();
+          add(new T.Mesh(geo, mat(k, { side: DS })), k, p); piv.push(p);
+        }
+        valves.push({ piv, av });
+      };
+      valve(V(-.85, .2, .35), V(.4, -1, .2), 3, .38, 'vitorlas', true);
+      valve(V(.75, .3, -.35), V(-.1, -1, .35), 2, .36, 'vitorlas', true);
+      valve(V(0, .7, .7), V(.15, 1, -.05), 3, .27, 'felhold', false);
+      valve(V(.2, .45, .05), V(-.35, 1, .15), 3, .29, 'felhold', false);
+      // véráramlás
+      const FL = [
+        [[-1.25, 3.2, 0], [-1.2, 1.4, .15], [-1.0, .7, .25], [-.85, .2, .35], [-.5, -.5, .55], [-.2, -.4, .7], [0, .7, .7], [.3, 1.9, .55], [1.6, 2.0, .05]],
+        [[-1.0, -2.2, -.3], [-1.1, .3, .05], [-.95, .6, .25], [-.85, .2, .35], [-.5, -.6, .5], [-.15, -.3, .7], [0, .7, .7], [.25, 1.9, .55], [-.4, 2.12, -.2], [-1.6, 2.0, -.4]],
+        [[-1.7, 1.35, -.85], [.3, 1.1, -.75], [.8, .9, -.5], [.75, .3, -.35], [.7, -.6, -.1], [.55, -.4, .05], [.2, .45, .05], [-.25, 1.6, .25], [-.15, 2.6, .1], [.4, 3.0, -.3], [.9, 2.5, -.75], [.95, 1.0, -.95], [.9, -1.6, -.95]],
+        [[1.95, 1.4, -.6], [1.2, 1.1, -.6], [.75, .3, -.35], [.7, -.6, -.1], [.55, -.4, .05], [.2, .45, .05], [-.25, 1.6, .25], [-.15, 2.6, .1], [.4, 3.0, -.3], [.9, 2.5, -.75], [.95, 1.0, -.95], [.9, -1.6, -.95]]
+      ].map((pts, i) => ({ c: new T.CatmullRomCurve3(pts.map(p => V(...p))), col: i < 2 ? 0x1c7ed6 : 0xe03131 }));
+      const dg = new T.SphereGeometry(.07, 8, 6), dts = [];
+      FL.forEach(f => { const L = f.c.getLength(), n = Math.round(L * 5), m = new T.MeshBasicMaterial({ color: f.col }); for (let i = 0; i < n; i++) { const d = new T.Mesh(dg, m); root.add(d); dts.push({ d, f, L, u: i / n }); } });
+      const box = document.getElementById('x3');
+      if (box) box.innerHTML = '<div class="state" id="ph" style="margin-top:10px;font-size:14px"></div><div class="parts"><button id="hplay" class="on">⏸ Szívciklus</button><select id="hspd" style="font:inherit;padding:6px;border-radius:10px;border:2px solid var(--line)"><option value=".25">lassú</option><option value=".45" selected>közepes</option><option value="1.1">valós (kb. 70/perc)</option></select></div>';
+      let cyc = 0, playH = true, spdH = .45, lastPh = '';
+      if (box) { $('#hplay').onclick = () => { playH = !playH; $('#hplay').textContent = (playH ? '⏸' : '▶') + ' Szívciklus'; $('#hplay').classList.toggle('on', playH); }; $('#hspd').onchange = e => { spdH = +e.target.value; }; }
+      const PH = [
+        [0, .15, 'Pitvari szisztolé', 'A pitvarok összehúzódnak, és a vért a nyitott vitorlás billentyűkön át a kamrákba préselik. A félholdas billentyűk zárva vannak.'],
+        [.15, .5, 'Kamrai szisztolé', 'A kamrák összehúzódnak. A vitorlás billentyűk bezáródnak (első szívhang), a félholdas billentyűk kinyílnak: a jobb kamra a tüdőverőérbe, a bal kamra az aortába löki a vért.'],
+        [.5, 1, 'Diasztolé (elernyedés)', 'A kamrák elernyednek, a félholdas billentyűk bezáródnak (második szívhang). A vitorlás billentyűk kinyílnak, a vénákból érkező vér a pitvarokon át a kamrákba áramlik.']
+      ];
+      const sm = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+      tick = dt => {
+        if (playH) cyc = (cyc + dt * spdH) % 1;
+        const atr = cyc < .15 ? Math.sin(cyc / .15 * Math.PI) : 0, ven = cyc >= .15 && cyc < .5 ? Math.sin((cyc - .15) / .35 * Math.PI) : 0;
+        [['jp', atr], ['bp', atr], ['jk', ven], ['bk', ven]].forEach(([k, a]) => ch[k].scale.copy(ch[k].userData.s0).multiplyScalar(1 - .14 * a));
+        const avOpen = cyc < .15 ? 1 : cyc < .5 ? 1 - sm((cyc - .15) / .04) : sm((cyc - .5) / .1) * 1, slOpen = cyc >= .17 && cyc < .5 ? sm((cyc - .17) / .05) * (1 - sm((cyc - .46) / .04)) : 0;
+        valves.forEach(v => v.piv.forEach(p => { p.rotation.z = (v.av ? avOpen : slOpen) * 1.15; }));
+        const fs = .25 + 1.6 * Math.max(atr * .5, ven);
+        if (playH) dts.forEach(o => { o.u = (o.u + dt * spdH * fs * 2.2 / o.L) % 1; o.d.position.copy(o.f.c.getPointAt(Math.min(.999, Math.max(0, o.u)))); });
+        const ph = PH.find(p => cyc >= p[0] && cyc < p[1]) || PH[2];
+        if (box && ph[2] !== lastPh) { lastPh = ph[2]; $('#ph').innerHTML = '<b>' + ph[2] + ':</b> ' + ph[3]; }
+      };
+      cam.position.z = 11;
     } else if (id === 'csont') {
       const DS = T.DoubleSide, cut = Math.PI * 1.45;
       // csonthártya és tömör állomány – egy szelet hiányzik, így belelátunk
@@ -358,12 +442,12 @@
     $$('.parts button').forEach(b => b.onclick = () => select(b.dataset.p));
     const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
     const ro = new ResizeObserver(resize); ro.observe(stage); resize();
-    loop(dt => { if (auto) ry += dt * .35; root.rotation.y = ry; root.rotation.x = rx; cam.position.z += (dist - cam.position.z) * .2; renderer.render(scene, cam); });
+    loop(dt => { if (tick) tick(dt); if (auto) ry += dt * .35; root.rotation.y = ry; root.rotation.x = rx; cam.position.z += (dist - cam.position.z) * .2; renderer.render(scene, cam); });
     CLEAN.push(() => { ro.disconnect(); renderer.dispose(); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); }); });
   }
 
   // ================= AZ EMBERI TEST – rétegezhető 3D modell =================
-  const BODY_LAYERS = [['bor', '🧍 Bőr'], ['izom', '💪 Izmok'], ['csont', '🦴 Csontok'], ['er', '🩸 Erek'], ['szerv', '🫀 Szív, tüdő']];
+  const BODY_LAYERS = [['bor', '🧍 Bőr'], ['izom', '💪 Izmok'], ['csont', '🦴 Csontok'], ['er', '🩸 Erek'], ['szerv', '🫁 Mellkas'], ['belso', '🫃 Hasi szervek']];
   const BODY = [
     ['bor', 'Bőr', 'bor', '#f4c7a8', 'A test burka. Kapcsold ki vagy húzd szét a testet, hogy belelássunk! A bőr rétegeit a „Bőr metszete” modellen nézheted meg.'],
     ['koponya', 'Koponya', 'csont', '#f1e9d2', 'Az agyat védő agykoponya és az arckoponya. Csontjait varratok kötik össze; egyedül az állkapocs mozgatható.'],
@@ -391,6 +475,16 @@
     ['rekesz', 'Rekeszizom', 'izom', '#d9776c', 'Kupola alakú izomlemez a mellüreg és a hasüreg között. Összehúzódva lelapul – ez a nyugodt belégzés fő izma.'],
     ['sziv', 'Szív', 'szerv', '#a61e4d', 'Kettős pumpa: a bal kamra a nagy vérkörbe (aorta), a jobb kamra a kis vérkörbe (tüdőverőér) löki a vért. Nyugalomban percenként kb. 70-szer húzódik össze.'],
     ['tudo', 'Tüdő', 'szerv', '#f7a1b5', 'A gázcsere szerve: a léghólyagokban az oxigén a vérbe, a szén-dioxid a vérből a levegőbe diffundál.'],
+    ['legcso', 'Légcső és hörgők', 'szerv', '#dee2e6', 'A gégéből induló, porcgyűrűkkel merevített cső; két főhörgőre ágazik, ezek viszik a levegőt a két tüdőbe. Belső felszínét csillós hám borítja.'],
+    ['nyelocso', 'Nyelőcső', 'szerv', '#e8a0a0', 'Izmos cső a garattól a gyomorig, a légcső mögött. Perisztaltikus mozgással juttatja le a falatot.'],
+    ['maj', 'Máj', 'belso', '#8b3a2b', 'A legnagyobb mirigyünk, a jobb bordaív alatt. Epét termel, glikogént raktároz, méregtelenít, és a vér fehérjéinek nagy részét is ez készíti.'],
+    ['gyomor', 'Gyomor', 'belso', '#e599a0', 'J alakú, tágulékony szerv. Sósavas gyomornedve elöli a kórokozókat, pepszinje bontani kezdi a fehérjéket.'],
+    ['hasnyal', 'Hasnyálmirigy', 'belso', '#f6c177', 'A gyomor mögött fekszik. Emésztőnedve a vékonybélbe ömlik (amiláz, tripszin, lipáz), Langerhans-szigetei inzulint és glukagont termelnek.'],
+    ['lep', 'Lép', 'belso', '#7b2d5a', 'A bal bordaív alatt: az elöregedett vörösvértestek lebontása és az immunválasz egyik helye.'],
+    ['vekony', 'Vékonybél', 'belso', '#f3b9a5', 'Kb. 5–6 m hosszú. Itt fejeződik be az emésztés, és itt szívódik fel a tápanyagok nagy része a bolyhok hatalmas felületén.'],
+    ['vastag', 'Vastagbél', 'belso', '#d99a7e', 'Keretként veszi körül a vékonybelet. Vizet és sókat szív vissza, bélbaktériumai K-vitamint termelnek; a végbélben gyűlik a széklet.'],
+    ['vese', 'Vesék', 'belso', '#9c3b3b', 'Bab alakú, páros szerv a hátsó hasfal mellett. Nefronjaik szűrik a vért és vizeletet képeznek; szabályozzák a víz- és sóháztartást.'],
+    ['hugyut', 'Húgyvezetékek és húgyhólyag', 'belso', '#f2d16b', 'A húgyvezetékek a vesékből a húgyhólyagba vezetik a vizeletet, amely ott gyűlik, majd a húgycsövön át ürül.'],
     ['aorta', 'Aorta (főverőér)', 'er', '#e03131', 'A bal kamrából induló legnagyobb artéria: ívet képez, majd a gerinc előtt halad lefelé. Oxigéndús vért visz a nagy vérkörbe.'],
     ['fejvero', 'Fejverőerek', 'er', '#e03131', 'Az aortaívből erednek, az agyat és a fejet látják el. A nyakon tapintható a pulzusuk.'],
     ['karvero', 'Kulcscsont alatti és karverőér', 'er', '#e03131', 'A kart látják el oxigéndús vérrel. A csuklónál, az orsóverőéren szoktuk a pulzust mérni.'],
@@ -408,7 +502,7 @@
       '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="flow" checked style="width:22px;height:22px"> 💓 Vérkeringés animációja</label>' +
       slider('mop', 'Izmok átlátszósága', 0, 90, 5, 45, ' %') + slider('exp', 'Szétszedés', 0, 100, 5, 0, ' %') +
       '<div class="parts"><button id="mrot" class="on">🔄 Forgatás</button><button id="mdrag">✋ Pakolgatás</button><button id="rst">↺ Alaphelyzet</button></div>' +
-      '<div class="state" style="font-size:14px">🔴 <b>Piros:</b> oxigéndús vér · 🔵 <b>Kék:</b> oxigénszegény vér<br><b>Nagy vérkör:</b> bal kamra → aorta → artériák → hajszálerek → vénák → üres vénák → jobb pitvar.<br><b>Kis vérkör:</b> jobb kamra → tüdőverőér → tüdő → tüdővénák → bal pitvar.</div>' +
+      '<div class="state" style="font-size:14px">🔴 <b>Piros:</b> oxigéndús vér · 🔵 <b>Kék:</b> oxigénszegény vér<br><b>Nagy vérkör:</b> bal kamra → aorta → artériák → hajszálerek → vénák → üres vénák → jobb pitvar.<br><b>Kis vérkör:</b> jobb kamra → tüdőverőér → tüdő → tüdővénák → bal pitvar.<br>🔎 A szívet részletesen a „A szív” 3D modellen nézheted meg.</div>' +
       BODY_LAYERS.map(l => '<details' + (l[0] === 'er' ? ' open' : '') + '><summary style="font-weight:800;cursor:pointer">' + l[1] + '</summary><div class="parts">' + BODY.filter(p => p[2] === l[0]).map(p => '<button data-p="' + p[0] + '"><i style="background:' + p[3] + '"></i>' + api.esc(p[1]) + '</button>').join('') + '</div></details>').join('') +
       '<p class="mut" style="font-size:13px;margin:0">Egyszerűsített, tankönyvi ábra jellegű modell; nem minden izom és ér szerepel rajta, a méretarányok közelítőek.</p></aside></div>';
     const stage = $('#stage');
@@ -457,6 +551,19 @@
     S.forEach(s => ball(V(s * 1.05, 4.2, .05), 1, 'tudo', .72, 1.35, .78));
     const heart = ball(V(.3, 3.85, .45), .55, 'sziv', 1, 1.2, .9); heart.rotation.z = -.45;
 
+    // ---- légcső, nyelőcső, hasi szervek ----
+    tube([[0, 6.6, .2], [0, 5.9, .18], [0, 5.2, .12]], .1, 'legcso'); S.forEach(s => tube([[0, 5.2, .12], [s * .35, 4.95, .1], [s * .7, 4.7, .05]], .07, 'legcso'));
+    tube([[0, 6.4, -.08], [0, 5.0, -.15], [.05, 3.4, -.12], [.15, 2.4, 0], [.3, 1.95, .15]], .075, 'nyelocso');
+    { const m = ball(V(-.65, 1.72, .2), 1, 'maj', 1.2, .55, .72); m.rotation.z = .3; }
+    tube([[.3, 1.95, .15], [.75, 1.85, .3], [1.0, 1.45, .35], [.82, 1.0, .4], [.35, .92, .38], [-.05, 1.08, .32]], .3, 'gyomor');
+    ball(V(.75, 1.82, .3), .34, 'gyomor');
+    seg(V(-.15, 1.0, -.15), V(.95, 1.25, -.2), .14, 'hasnyal', 1);
+    ball(V(1.25, 1.55, -.25), .36, 'lep', .7, 1.15, .6);
+    { const pts = [[-.05, 1.08, .32]]; for (let i = 1; i <= 64; i++) pts.push([.62 * Math.sin(i * .83), .72 - i * .0165, .32 + .22 * Math.cos(i * 1.31)]); pts.push([-.72, -.4, .3]); tube(pts, .12, 'vekony'); }
+    tube([[-.72, -.45, .3], [-.92, .2, .3], [-.92, .82, .35], [-.5, .88, .55], [.5, .86, .55], [.95, .82, .35], [.97, .2, .3], [.92, -.45, .3], [.5, -.72, .35], [.1, -.85, .05], [0, -1.0, -.25]], .19, 'vastag');
+    S.forEach(s => { const y = s < 0 ? .78 : .98; const k = ball(V(s * .78, y, -.48), .38, 'vese', .72, 1.2, .6); k.rotation.z = s * .2; tube([[s * .62, y - .3, -.4], [s * .5, -.3, -.22], [s * .22, -.72, .3]], .04, 'hugyut'); });
+    ball(V(0, -.78, .42), .34, 'hugyut', 1, .8, .9);
+
     // ---- izmok ----
     S.forEach(s => {
       ball(V(s * .85, 4.75, .92), 1, 'mell', .95, .62, .22);
@@ -492,12 +599,12 @@
     FLOW.forEach(([c, k, col]) => { const L = c.getLength(), n = Math.max(4, Math.round(L * 1.6)), m = new T.MeshBasicMaterial({ color: col }); for (let i = 0; i < n; i++) { const d = new T.Mesh(dotG, m); G[k].add(d); dots.push({ d, c, L, u: i / n }); } });
 
     // ---- szétszedés iránya rétegenként ----
-    const LF = { bor: 5, izom: 3, szerv: 2, er: 1.1, csont: 0 };
-    Object.values(G).forEach(g => { const b = new T.Box3().setFromObject(g), c = b.getCenter(new T.Vector3()); g.userData.center = c; const L = g.userData.layer; const dir = L === 'szerv' ? V(c.x * 1.4, 0, 1) : V(c.x * .35, 0, c.z >= 0 ? 1 : -1); g.userData.exp.copy(dir.multiplyScalar(LF[L])); });
+    const LF = { bor: 5, izom: 3, szerv: 2, belso: 2.6, er: 1.1, csont: 0 };
+    Object.values(G).forEach(g => { const b = new T.Box3().setFromObject(g), c = b.getCenter(new T.Vector3()); g.userData.center = c; const L = g.userData.layer; const dir = L === 'szerv' || L === 'belso' ? V(c.x * 1.4, 0, 1) : V(c.x * .35, 0, c.z >= 0 ? 1 : -1); g.userData.exp.copy(dir.multiplyScalar(LF[L])); });
 
     // ---- vezérlők ----
     let mode = 'rot', E = 0, rx = .05, ry = 0, auto = true, dist = 28, tgtY = 0, camY = 0, sel = null, flow = true;
-    const show = { bor: false, izom: true, csont: true, er: true, szerv: true };
+    const show = { bor: false, izom: true, csont: true, er: true, szerv: true, belso: true };
     const applyVis = () => Object.values(G).forEach(g => { g.visible = show[g.userData.layer]; });
     applyVis();
     $$('#lay button').forEach(b => b.onclick = () => { const l = b.dataset.l; show[l] = !show[l]; b.classList.toggle('on', show[l]); applyVis(); });
