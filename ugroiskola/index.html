@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<script src="../assets/sync.js" data-course="ugroiskola"></script>
+<script src="../assets/vedelem.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ugróiskola gyakorló</title>
+<meta name="description" content="Magyar nyelvű gyakorlóoldal 1–12. osztályosoknak, tizenegy tantárggyal. Az osztályt egy krétával rajzolt ugróiskolán lehet kiválasztani, utána rövid feladatkörök jönnek azonnali magyarázattal. Van benne térkép, négy kisjáték, eredménylap és feladatlap-készítő. Practice quiz app for grades 1 to 12, hopscotch theme with a frog.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10282b);--ink:light-dark(#12353a,#eef7f2);--soft:light-dark(#e6f1ee,#1a3b3f);--line:light-dark(#b9d3cd,#35595d);--mute:light-dark(#48676b,#a9c6c3);
+--road:light-dark(#1b666b,#0c4347);--chalk:#f8fbf3;--sun:#ffd23f;--coral:#ff7a66;--sky:#9adcf0;--mint:#b9e8b4;--dark:#12353a;--bad:light-dark(#b3261e,#ffb0a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.d{font-family:"Baloo 2",Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px);font-weight:800}h2{font-size:clamp(28px,4.4vw,40px);font-weight:800}h3{font-size:23px;font-weight:700}
+p{margin:0;max-width:62ch}
+.band{padding:clamp(24px,4vw,52px) max(16px,calc((100vw - 1160px)/2))}
+.road{background:var(--road);color:var(--chalk)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.go{background:var(--sun);color:var(--dark);font:700 21px/1.1 "Baloo 2",Figtree,sans-serif;padding:14px 26px;border-radius:14px;box-shadow:0 5px 0 #c99a12}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #c99a12}.go:disabled{opacity:.45;cursor:default}
+.ghost{flex:none;max-width:100%;border:2px solid currentColor;border-radius:12px;padding:8px 18px;font-weight:700}
+.seg{display:inline-flex;border:2px solid currentColor;border-radius:12px;overflow:hidden}.seg button{padding:6px 16px;font-weight:700}.seg [aria-pressed=true]{background:var(--chalk);color:var(--dark)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--road);color:var(--chalk);padding:10px max(16px,calc((100vw - 1160px)/2)) 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
+header .d{font-size:25px;font-weight:800;color:inherit;text-decoration:none;margin-right:auto;padding:6px 0}
+nav{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-8px}nav a{flex:none;color:inherit;text-decoration:none;font-weight:700;font-size:16px;padding:10px 8px;border-bottom:4px solid transparent}nav a[aria-current]{border-color:var(--sun)}
+#who{font-weight:700;border:2px solid #ffffff66;border-radius:12px;padding:4px 14px;text-decoration:none;color:inherit;min-height:40px;display:flex;align-items:center;max-width:46vw;overflow:hidden;white-space:nowrap}
+@media(min-width:860px){header{flex-wrap:nowrap}nav{order:0}#who{order:2}}
+@media(max-width:859px){nav{order:3;width:calc(100% + 16px)}}
+</style>
+<header><a class="d" href="#gyakorlas">Ugróiskola</a>
+<nav aria-label="Fő menü"><a href="#gyakorlas">Gyakorlás</a><a href="#terkep">Térkép</a><a href="#jatekok">Játékok</a><a href="#eredmenyek">Eredmények</a><a href="#feladatlap">Feladatlap</a></nav>
+<a id="who" href="#eredmenyek"></a></header>
+
+<style>
+#hop{display:block;width:100%;max-width:1060px;height:auto;margin:10px auto 14px;overflow:visible}
+#hop g[role=button]{cursor:pointer}#hop g[role=button]:focus{outline:none}#hop g[role=button]:focus-visible rect{stroke:var(--coral)}
+#hop .frog{transition:transform .35s cubic-bezier(.3,1.6,.6,1)}
+.start{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:20px;margin-top:22px}
+.sub{border-radius:18px;background:var(--soft);overflow:hidden;display:flex;flex-direction:column}
+.sub>button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:14px 18px;color:var(--dark)}.sub>button small{display:block;font:500 15px/1.3 Figtree,sans-serif}.sub>button b{flex:none;font-size:16px;border-bottom:2px solid}
+.sub ul{list-style:none;margin:0;padding:6px 8px 10px}.sub li button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:10px;font-weight:500}.sub li button:hover{background:var(--bg)}
+.pip{flex:none;display:flex;gap:3px}.pip i{width:11px;height:11px;border:2px solid var(--mute);border-radius:3px}.pip i.on{background:var(--sun);border-color:light-dark(#a97c00,var(--sun))}
+.how{background:var(--sun);color:var(--dark)}.how div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 36px;margin-top:20px}.how p{margin-top:6px}
+footer{padding:26px max(16px,calc((100vw - 1160px)/2)) 72px;color:var(--mute);font-size:15px}
+/* kör */
+.quiz{min-height:calc(100vh - 110px);display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 16px 72px}
+.quiz>*{width:100%;max-width:720px}
+.trail{display:flex;align-items:center;gap:12px}.trail ol{flex:1;display:flex;gap:4px;list-style:none;padding:0;margin:0}.trail li{flex:1;height:18px;border:2px solid var(--chalk);border-radius:4px;max-width:44px}.trail .ok{background:var(--sun)}.trail .no{background:var(--coral)}.trail .now{background:var(--chalk)}
+.card{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(18px,4vw,32px)}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--mute);font-size:15px;font-weight:500}
+.q{font:700 clamp(23px,5vw,32px)/1.25 "Baloo 2",Figtree,sans-serif;margin:8px 0 18px;overflow-wrap:break-word}.q b{text-decoration:underline;text-decoration-thickness:4px;text-decoration-color:var(--coral);text-underline-offset:5px}
+.fig{display:block;height:clamp(110px,24vh,190px);max-width:100%;margin:0 auto 18px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.86em;margin:0 .12em}.fr i{font-style:normal;padding:0 .25em}.fr i+i{border-top:2.5px solid}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.two{grid-template-columns:1fr 1fr}
+.opt{border:3px solid var(--line);border-radius:14px;padding:11px 16px;font-size:19px;font-weight:700;min-height:60px;overflow-wrap:break-word;line-height:1.25}
+button.opt:hover:enabled{border-color:var(--ink)}.opt:disabled{cursor:default}.opt.ok{background:var(--sun);border-color:var(--sun);color:var(--dark)}.opt.no{border-color:var(--bad);color:var(--bad);text-decoration:line-through}.opt.sel{border-color:var(--coral);background:var(--soft)}.opt.off{opacity:.35}
+.num{display:grid;gap:14px;max-width:340px;margin:auto}.scr{border:3px solid var(--line);border-radius:14px;font:800 34px/60px "Baloo 2",sans-serif;height:64px;text-align:center}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.keys button{background:var(--soft);border-radius:12px;font:700 24px/1 "Baloo 2",sans-serif;height:54px}
+.keys~.go{width:100%}
+.fb{border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--chalk);color:var(--dark)}.fb div{flex:1 1 260px}.fb strong{font:800 23px/1.2 "Baloo 2",sans-serif;display:block}
+.slot{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;margin-bottom:14px;padding:8px;border:3px dashed var(--line);border-radius:14px}.slot span{background:var(--sun);color:var(--dark);font-weight:700;padding:6px 12px;border-radius:9px}
+.done{text-align:center;display:grid;gap:14px;justify-items:center}.done .big{font:800 clamp(60px,16vw,104px)/1 "Baloo 2",sans-serif}.done .frog{width:150px}
+.miss{text-align:left;width:100%;border-top:2px solid var(--line);padding:12px 0 0;margin:0;list-style:none}.miss li{padding:6px 0}
+/* térkép */
+.map{display:grid;gap:28px}.path{display:grid;gap:8px;max-width:520px;width:100%;margin:auto}.path>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.path>div.one{grid-template-columns:minmax(0,58%);justify-content:center}
+.kk{border:4px solid var(--chalk);border-radius:6px;padding:10px;min-height:92px;font-weight:700;line-height:1.2;color:var(--chalk);display:grid;gap:4px;align-content:center;justify-items:center;position:relative}.kk small{font-weight:500;font-size:14px}.kk:disabled{border-style:dashed;opacity:.55;cursor:default}.kk.dn{background:var(--sun);color:var(--dark)}.kk.cur{background:var(--chalk);color:var(--dark)}.kk .frog{width:44px;position:absolute;right:-6px;top:-24px}
+@media(min-width:860px){.map{grid-template-columns:1fr 1.3fr}.map>div:first-child{position:sticky;top:24px;align-self:start}}
+/* játékok, eredmények, feladatlap */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:22px}.game{border-radius:18px;padding:20px;color:var(--dark);text-align:left;display:grid;gap:8px;align-content:start}.game svg{height:96px;width:100%}.game span{font-weight:500}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(min-width:560px){.mem{grid-template-columns:repeat(4,1fr)}}.mem button{height:84px;border-radius:12px;background:var(--road);color:var(--chalk);font-weight:700;font-size:16px;line-height:1.15;padding:4px;overflow-wrap:break-word}.mem .up{background:var(--sky);color:var(--dark)}.mem .ok{background:var(--sun);color:var(--dark)}
+.kpi{display:flex;flex-wrap:wrap;gap:14px 44px;margin:20px 0}.kpi b{display:block;font:800 46px/1 "Baloo 2",sans-serif}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:170px;margin:14px 0 30px;max-width:640px}.week div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:14px}.week i{background:var(--coral);border-radius:6px 6px 0 0;min-height:3px}
+.bars div.b{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line)}.bars .b span:nth-child(2){text-align:right;color:var(--mute);font-size:15px}.bars .b u{grid-column:1/-1;height:9px;border-radius:5px;background:var(--soft);text-decoration:none}.bars u i{display:block;height:100%;border-radius:5px;background:var(--coral)}
+.field{border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;min-height:46px;font-size:16px;max-width:100%}label{font-weight:700;display:grid;gap:4px}
+.sheet{background:#fff;color:#111;border:1px solid var(--line);padding:clamp(18px,4vw,44px);margin-top:20px;color-scheme:light;--ink:#111}.sheet ol{columns:2 300px;column-gap:44px;padding-left:26px;margin:18px 0 0}.sheet li{break-inside:avoid;padding:0 0 18px 4px}.sheet .fig{height:90px;margin:6px 0}.sheet em{color:#a3261b;font-weight:700}.sheet .hd{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:12px}
+#ta-badge button{min-height:28px}
+@media print{#ta-badge,header,footer,.nop{display:none!important}.band{padding:0}.sheet{border:0;padding:0;margin:0}}
+</style>
+<main id="app"><div class="band road"><h1>Melyik osztályba jársz?</h1></div></main>
+<footer class="nop">A haladás a fiókodhoz mentődik, így bármelyik eszközön folytathatod. A témák évfolyam szerint vannak rendezve; az iskolai tanmenettől a sorrend eltérhet.</footer>
+
+<script src="adat.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const fmt = s => esc(s).replace(/(\d+)\/(\d+)/g, '<span class="fr"><i>$1</i><i>$2</i></span>').replace(/\^(−?\w+|\([^)]*\))/g, (m, e) => `<sup>${e.replace(/[()]/g, '')}</sup>`).replace(/\*([^*]+)\*/g, '<b>$1</b>').replace(/___/g, '<span aria-label="hiányzó rész">____</span>');
+const TINT = { mat: 'sun', mag: 'coral', ang: 'sky', tor: 'mint', kor: 'mint', ter: 'mint', bio: 'mint', fiz: 'sun', kem: 'coral', fol: 'sky', dig: 'sun' };
+const KEY = 'ugroiskola-v1';
+const fresh = (name, g) => ({ id: 'p' + Date.now(), name, g, xp: 0, days: {}, t: {}, miss: [], best: {}, len: 10 });
+let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!S || !S.ps || !S.ps.length) S = { ps: [fresh('Játékos', 3)], cur: 0 };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const P = () => S.ps[S.cur] || S.ps[S.cur = 0];
+const topic = id => T.find(t => t.id === id);
+const rec = id => P().t[id] || (P().t[id] = { n: 0, ok: 0, st: 0, star: 0 });
+const day = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const forG = g => T.filter(t => t.g === g);
+const subsG = g => [...new Set(forG(g).map(t => t.s))];
+let R = null, G = null, timer = 0, W = null, armed = 0;
+
+const frogIn = `<ellipse cx="50" cy="88" rx="34" ry="7" fill="#0003"/><path d="M22 84q-16-4-12-20 4-14 18-12zM78 84q16-4 12-20-4-14-18-12z" fill="#4f9e3f"/><ellipse cx="50" cy="60" rx="32" ry="28" fill="#74c655"/><ellipse cx="50" cy="70" rx="20" ry="16" fill="#d8f2b5"/><circle cx="32" cy="30" r="14" fill="#74c655"/><circle cx="68" cy="30" r="14" fill="#74c655"/><circle cx="32" cy="29" r="9" fill="#fff"/><circle cx="68" cy="29" r="9" fill="#fff"/><circle cx="34" cy="30" r="4.5" fill="#12353a"/><circle cx="66" cy="30" r="4.5" fill="#12353a"/><path d="M34 50q16 13 32 0" fill="none" stroke="#12353a" stroke-width="4" stroke-linecap="round"/><path d="M24 88h18M58 88h18" stroke="#4f9e3f" stroke-width="8" stroke-linecap="round"/>`;
+const frog = `<svg class="frog" viewBox="0 0 100 100" aria-hidden="true">${frogIn}</svg>`;
+
+/* ---- kezdőlap ---- */
+const CELL = { 1: [0, .5], 2: [1, 0], 3: [1, 1], 4: [2, .5], 5: [3, 0], 6: [3, 1], 7: [4, .5], 8: [5, 0], 9: [5, 1], 10: [6, .5], 11: [7, 0], 12: [7, 1] };
+const GR = Object.keys(CELL).map(Number);
+const cx = g => 6 + CELL[g][0] * 104, cy = g => 34 + CELL[g][1] * 104;
+const fp = g => `translate(${cx(g) + 48}px,${cy(g) - 32}px) scale(.62)`;
+function hop() {
+  const g = P().g;
+  return `<svg id="hop" viewBox="0 0 950 250" role="group" aria-label="Osztályválasztó ugróiskola">${GR.map(n => `<g role="button" tabindex="0" data-a="grade" data-v="${n}" aria-pressed="${n === g}" aria-label="${n}. osztály"><rect x="${cx(n)}" y="${cy(n)}" width="104" height="104" fill="${n === g ? '#ffd23f' : '#ffffff14'}" stroke="#f8fbf3" stroke-width="6" stroke-linejoin="round"/><text x="${cx(n) + (n > 9 ? 45 : 38)}" y="${cy(n) + 82}" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="${n > 9 ? 60 : 68}" fill="${n === g ? '#12353a' : '#f8fbf3'}">${n}</text></g>`).join('')}<path d="M838 34a104 104 0 0 1 0 208z" fill="#ff7a66" stroke="#f8fbf3" stroke-width="6" stroke-linejoin="round"/><text x="884" y="148" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="30" fill="#12353a">CÉL</text><g class="frog" style="transform:${fp(g)}" pointer-events="none">${frogIn}</g></svg>`;
+}
+const pips = id => { const st = P().t[id] ? P().t[id].star : 0; return `<span class="pip" aria-label="${st} / 3 csillag">${[1, 2, 3].map(i => `<i class="${i <= st ? 'on' : ''}"></i>`).join('')}</span>`; };
+function home() {
+  const p = P();
+  app.innerHTML = `<section class="band road"><h1>Melyik osztályba jársz?</h1>${hop()}
+  <div class="start"><button class="go" data-a="mixed">Vegyes kör indítása</button><div class="row"><span>Hány feladat?</span><span class="seg">${[5, 10, 20].map(n => `<button data-a="len" data-v="${n}" aria-pressed="${n === p.len}">${n}</button>`).join('')}</span></div>${p.miss.length ? `<button class="ghost" data-a="misses">Hibáim javítása (${p.miss.length})</button>` : ''}</div></section>
+  <section class="band"><h2>${p.g}. osztályos témák</h2><div class="subs">${subsG(p.g).map(s => `<div class="sub"><button data-a="subject" data-v="${s}" style="background:var(--${TINT[s]})"><span><h3>${SUBJ[s][0]}</h3><small>${SUBJ[s][1]}</small></span><b>Mind</b></button><ul>${forG(p.g).filter(t => t.s === s).map(t => `<li><button data-a="topic" data-v="${t.id}"><span>${t.n}</span>${pips(t.id)}</button></li>`).join('')}</ul></div>`).join('')}</div></section>
+  <section class="band how"><h2>Így haladsz</h2><div><section><h3>Nincs visszaszámlálás</h3><p>A körök 5, 10 vagy 20 feladatosak, és bármikor abbahagyhatók. Óra csak két kisjátékban ketyeg.</p></section><section><h3>Minden válaszra jön visszajelzés</h3><p>Hibánál azonnal látszik a jó megoldás, és ahol segít, egy rövid magyarázat is.</p></section><section><h3>A hiba visszatér</h3><p>Az elrontott feladat bekerül egy későbbi körbe, amíg egyszer jól nem sikerül.</p></section></div></section>`;
+}
+
+/* ---- feladatkör ---- */
+function begin(ids, label, n, from) {
+  n = n || P().len; const ts = mix(ids.map(topic)), qs = [];
+  const old = mix(P().miss.filter(q => ids.includes(q.t))).slice(0, Math.floor(n / 4));
+  const per = {}; for (let i = 0; i < n - old.length; i++) { const t = ts[i % ts.length]; per[t.id] = (per[t.id] || 0) + 1; }
+  for (const id in per) qs.push(...draw(topic(id), per[id]));
+  run(mix(qs.concat(old.map(q => ({ ...q, old: 1 })))), label, ids, from);
+}
+function run(qs, label, ids, from) { R = { qs: JSON.parse(JSON.stringify(qs)), i: 0, res: [], label, ids, from: from || location.hash, inp: '', seq: [], sel: null, pr: {}, err: 0, ans: null }; quiz(); scrollTo(0, 0); }
+const cur = () => R.qs[R.i];
+function quiz() {
+  if (R.i >= R.qs.length) return finish();
+  const q = cur(), t = topic(q.t), A = R.ans; let body = '';
+  if (q.k === 'mc') body = `<div class="opts ${q.o.every(o => o.length < 10) ? 'two' : ''}">${q.o.map((o, i) => `<button class="opt ${A ? (o === q.a ? 'ok' : o === A.v ? 'no' : 'off') : ''}" data-a="opt" data-v="${i}" ${A ? 'disabled' : ''}>${fmt(o)}</button>`).join('')}</div>`;
+  if (q.k === 'num') body = `<div class="num"><div class="scr" aria-live="polite">${esc(R.inp.replace('-', '−')) || '&nbsp;'}</div>${A ? '' : `<div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9, ...(t.g > 4 ? ['−', 0, ','] : ['', 0, ''])].map(k => k === '' ? '<span></span>' : `<button data-a="key" data-v="${k}">${k}</button>`).join('')}<button data-a="key" data-v="⌫" aria-label="Törlés" style="grid-column:1/-1;height:44px;font-size:18px">Törlés</button></div><button class="go" data-a="enter" ${R.inp ? '' : 'disabled'}>Kész</button>`}</div>`;
+  if (q.k === 'ord') body = `<div class="slot" aria-label="A te sorrended">${R.seq.map(i => `<span>${esc(q.o[i])}</span>`).join('')}</div><div class="opts two">${q.o.map((o, i) => `<button class="opt ${R.seq.includes(i) ? 'off' : ''}" data-a="ord" data-v="${i}" ${A || R.seq.includes(i) ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>${!A && R.seq.length ? '<button class="ghost" data-a="undo" style="margin-top:12px">Utolsó vissza</button>' : ''}`;
+  if (q.k === 'pair') { const used = Object.values(R.pr); body = `<div class="opts two">${q.l.map((l, i) => `<button class="opt ${l in R.pr ? 'ok' : R.sel === i ? 'sel' : ''}" data-a="pl" data-v="${i}" ${l in R.pr ? 'disabled' : ''}>${fmt(l)}</button><button class="opt ${used.includes(q.o[i]) ? 'ok' : R.bad === i ? 'no' : ''}" data-a="pr" data-v="${i}" ${used.includes(q.o[i]) ? 'disabled' : ''}>${fmt(q.o[i])}</button>`).join('')}</div><p style="margin-top:12px;color:var(--mute)">Előbb a bal oldalról válassz, aztán a párját jobbról.</p>`; }
+  app.innerHTML = `<section class="road quiz"><div class="trail"><ol aria-label="${R.i + 1}. feladat, összesen ${R.qs.length}">${R.qs.map((_, i) => `<li class="${i < R.res.length ? (R.res[i] ? 'ok' : 'no') : i === R.i ? 'now' : ''}"></li>`).join('')}</ol><button class="ghost" data-a="quit">Befejezem</button></div>
+  <div class="card"><div class="top"><span>${SUBJ[t.s][0]} · ${t.n}${q.old ? ' · egyszer már próbáltad' : ''}</span>${'speechSynthesis' in window && t.s !== 'ang' ? '<button class="ghost" data-a="say">Felolvasás</button>' : ''}</div><div class="q" id="q" tabindex="-1">${fmt(q.q)}</div>${q.v || ''}${body}</div>
+  ${A ? `<div class="fb" role="status"><div><strong>${A.ok ? pick(['Jó ugrás!', 'Így van!', 'Szép megoldás!', 'Pontosan!']) : 'Ez most nem talált.'}</strong>${A.ok ? '' : q.k === 'pair' ? 'Közben többször is mellényúltál, ezért később újra megkapod. ' : `A jó válasz: <b>${q.k === 'ord' ? q.a.map(esc).join(' → ') : fmt(q.a.replace('-', '−'))}</b>. `}${fmt(q.e || '')}</div><button class="go" data-a="next" id="next">${R.i + 1 < R.qs.length ? 'Tovább' : 'Eredmény'}</button></div>` : ''}</section>`;
+  if (A) { const n = $('#next'); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); }
+}
+function judge(ok, v) {
+  const q = cur(), p = P(), t = rec(q.t), d = day(new Date());
+  R.ans = { ok, v }; R.res.push(ok); t.n++; if (ok) { t.ok++; t.st++; p.xp += 10; } else t.st = 0;
+  p.days[d] = (p.days[d] || 0) + 1;
+  const key = x => x.q + JSON.stringify(x.a) + (x.v || '') + (x.l || '');
+  p.miss = p.miss.filter(m => key(m) !== key(q)); if (!ok) { const { old, ...m } = q; p.miss.push(m); p.miss = p.miss.slice(-40); }
+  save(); quiz();
+}
+function finish() {
+  const n = R.res.length, ok = R.res.filter(Boolean).length, pc = n ? ok / n : 0, star = pc === 1 ? 3 : pc >= .8 ? 2 : pc >= .6 ? 1 : 0;
+  if (!R.saved && n) { R.saved = 1; if (R.ids.length === 1 && n >= 5) { const t = rec(R.ids[0]); t.star = Math.max(t.star, star); } save(); who(); }
+  const bad = R.qs.slice(0, n).filter((_, i) => !R.res[i]);
+  app.innerHTML = `<section class="road quiz"><div class="card done">${frog}<h1>${n ? (star === 3 ? 'Hibátlan kör!' : star === 2 ? 'Nagyon ügyes!' : star ? 'Jó úton jársz!' : 'Gyakoroljuk még egy kicsit!') : 'Most nem oldottál meg feladatot.'}</h1>${n ? `<div class="big">${ok}/${n}</div><p>${R.label} · ${ok * 10} pont</p>` : ''}
+  ${bad.length ? `<ul class="miss"><li><h3>Ezeket nézd át</h3></li>${bad.map(q => `<li>${fmt(q.q)} <b>${q.k === 'ord' ? q.a.map(esc).join(' → ') : q.k === 'pair' ? q.p.map(x => fmt(x[0]) + ' – ' + fmt(x[1])).join(', ') : fmt(q.a.replace('-', '−'))}</b></li>`).join('')}</ul>` : ''}
+  <div class="row" style="justify-content:center"><button class="go" data-a="again">Még egy kör</button>${bad.length ? '<button class="ghost" data-a="fix">Csak a hibáim</button>' : ''}<button class="ghost" data-a="back">Vissza</button></div></div></section>`;
+  scrollTo(0, 0);
+}
+
+/* ---- térkép ---- */
+function order(g) { const by = subsG(g).map(s => forG(g).filter(t => t.s === s)), o = []; for (let i = 0; i < 5; i++) by.forEach(l => l[i] && o.push(l[i])); return o; }
+function map() {
+  const p = P(), o = order(p.g), star = t => p.t[t.id] ? p.t[t.id].star : 0; let c = o.findIndex(t => !star(t)); if (c < 0) c = o.length;
+  const cell = (t, i) => `<button class="kk ${i < c || star(t) ? 'dn' : i === c ? 'cur' : ''}" data-a="station" data-v="${t.id}" ${i > c && !star(t) ? 'disabled' : ''}>${i === c ? frog : ''}<small>${SUBJ[t.s][0]}</small>${t.n}${star(t) ? pips(t.id) : ''}</button>`;
+  let h = '', i = 0, one = true; while (i < o.length) { const k = one || i === o.length - 1 ? 1 : 2; h += `<div class="${k === 1 ? 'one' : ''}">${o.slice(i, i + k).map((t, j) => cell(t, i + j)).join('')}</div>`; i += k; one = !one; }
+  app.innerHTML = `<section class="band road map"><div><h1>${p.g}. osztályos kaland</h1><p style="margin:14px 0">Minden kocka egy téma, öt feladattal. Három jó válasszal továbbugorhatsz. Hibátlan körért mindhárom csillag jár.</p><div class="kpi"><div><b>${o.filter(star).length}/${o.length}</b>kocka kész</div></div>${c < o.length ? `<button class="go" data-a="station" data-v="${o[c].id}">Ugrás: ${o[c].n}</button>` : '<h3>Végigértél a pályán!</h3>'}</div><div class="path">${h}</div></section>`;
+}
+
+/* ---- játékok ---- */
+const GM = [
+  ['szorzo', 'Villámszorzó', 'Hány szorzást találsz el egy perc alatt?', 'sun', '<text x="100" y="70" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="62" fill="#12353a">7 · 8</text>', 'találat'],
+  ['jly', 'J vagy ly?', '45 másodperc, két gomb, rengeteg szó.', 'coral', '<text x="100" y="66" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="46" fill="#12353a">gó_a</text><path d="M96 78h24" stroke="#fff" stroke-width="7" stroke-linecap="round"/>', 'találat'],
+  ['mem', 'Angol memória', 'Fordítsd fel a magyar szót és az angol párját!', 'sky', '<rect x="32" y="14" width="58" height="72" rx="9" fill="#1b666b"/><rect x="108" y="14" width="58" height="72" rx="9" fill="#fff"/><text x="137" y="58" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="24" fill="#12353a">dog</text>', 'lépés'],
+  ['vonal', 'Hol a szám?', 'Találd el a szám helyét a számegyenesen!', 'mint', '<path d="M14 56H186M14 42v28M186 42v28M100 48v16" stroke="#12353a" stroke-width="6" stroke-linecap="round"/><circle cx="142" cy="56" r="12" fill="#ff7a66"/>', 'pont']];
+function games() {
+  app.innerHTML = `<section class="band"><h1>Kisjátékok</h1><div class="games">${GM.map(g => `<button class="game" style="background:var(--${g[3]})" data-a="game" data-v="${g[0]}"><svg viewBox="0 0 200 100" aria-hidden="true">${g[4]}</svg><h3>${g[1]}</h3><span>${g[2]}</span><b>${P().best[g[0]] != null ? `Legjobb: ${P().best[g[0]]} ${g[5]}` : 'Még nem játszottad'}</b></button>`).join('')}</div></section>`;
+}
+function game(k) {
+  clearInterval(timer); G = { k, s: 0, n: 0, left: k === 'szorzo' ? 60 : 45 };
+  if (k === 'mem') { const d = t => Math.abs(t.g - P().g), v = T.filter(t => t.s === 'ang' && t.src && /Hogy mondod/.test(t.src)).sort((a, b) => d(a) - d(b))[0]; const p = mix(lines(v)[0].p).slice(0, 6); G.c = mix(p.flatMap((x, i) => [{ i, w: x[0] }, { i, w: x[1] }])); G.up = []; G.ok = []; }
+  if (k === 'szorzo' || k === 'jly') timer = setInterval(() => { G.left--; const e = $('#left'); if (e) e.textContent = G.left + ' mp'; if (G.left <= 0) over(G.s); }, 1000);
+  deal();
+}
+function deal() {
+  G.fb = ''; if (G.k === 'szorzo') { const a = r(2, P().g < 3 ? 5 : 9), b = r(2, 9); G.q = mc(`${a} · ${b}`, a * b, [a * (b + 1), a * b + 1, (a + 1) * b, a * b - 2, a * b + 10]); }
+  if (G.k === 'jly') { let q; do q = jly(); while (G.q && q.q === G.q.q); G.q = q; G.q.o = ['j', 'ly']; }
+  if (G.k === 'vonal') { const [a, b] = P().g < 2 ? [0, 20] : P().g < 5 ? [0, 100] : [-50, 50]; G.lo = a; G.hi = b; G.x = r(a + 1, b - 1); G.hit = null; }
+  play();
+}
+function play() {
+  const M = GM.find(g => g[0] === G.k); let b = '';
+  if (G.q) b = `<div class="q" style="text-align:center;font-size:clamp(40px,11vw,68px)">${esc(G.q.q.replace('j vagy ly? ', ''))}</div><div class="opts two">${G.q.o.map((o, i) => `<button class="opt" style="font-size:28px" data-a="gopt" data-v="${i}">${o}</button>`).join('')}</div><p style="min-height:28px;margin-top:12px;font-weight:700" role="status">${esc(G.last || '')}</p>`;
+  if (G.c) b = `<div class="mem">${G.c.map((c, i) => { const u = G.up.includes(i), k = G.ok.includes(c.i); return `<button class="${k ? 'ok' : u ? 'up' : ''}" data-a="mem" data-v="${i}" ${k ? 'disabled' : ''} aria-label="${u || k ? esc(c.w) : 'Lefordított kártya'}">${u || k ? esc(c.w) : ''}</button>`; }).join('')}</div>`;
+  if (G.k === 'vonal') { const X = v => 20 + (v - G.lo) / (G.hi - G.lo) * 560; b = `<div class="q" style="text-align:center">Hol van ez a szám? <span style="font-size:1.6em">${hu(G.x)}</span></div><svg id="line" viewBox="0 0 600 130" style="width:100%;cursor:pointer;touch-action:manipulation" role="img" aria-label="Számegyenes ${G.lo} és ${G.hi} között"><rect width="600" height="130" fill="transparent"/><path d="M20 60H580M20 42v36M580 42v36M300 48v24" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><g font-size="26" font-weight="700" fill="currentColor" text-anchor="middle"><text x="26" y="112">${hu(G.lo)}</text><text x="300" y="112">${(G.lo + G.hi) / 2}</text><text x="574" y="112">${G.hi}</text></g>${G.hit != null ? `<circle cx="${X(G.hit)}" cy="60" r="13" fill="var(--coral)"/><path d="M${X(G.x)} 50l-12-26h24z" fill="currentColor"/>` : ''}</svg>${G.hit != null ? `<div class="row" style="justify-content:space-between" role="status"><b>${G.fb}</b><button class="go" data-a="gnext">Tovább</button></div>` : '<p>Koppints a vonalra ott, ahol szerinted a szám van.</p>'}`; }
+  app.innerHTML = `<section class="road quiz"><div class="row" style="justify-content:space-between"><h2>${M[1]}</h2><button class="ghost" data-a="gquit">Kilépés</button></div><div class="row" style="justify-content:space-between"><b>${G.c ? G.n + ' lépés' : G.k === 'vonal' ? `${G.n + (G.hit == null ? 1 : 0)}/8 · ${G.s} pont` : G.s + ' találat'}</b>${G.q ? `<b id="left">${G.left} mp</b>` : ''}</div><div class="card">${b}</div></section>`;
+}
+function over(sc) {
+  clearInterval(timer); const k = G.k, p = P(), low = k === 'mem', b = p.best[k], nw = b == null || (low ? sc < b : sc > b); if (nw) p.best[k] = sc; p.xp += low ? 30 : k === 'vonal' ? Math.round(sc / 10) : sc * 2; save(); who(); G = null;
+  const M = GM.find(g => g[0] === k);
+  app.innerHTML = `<section class="road quiz"><div class="card done">${frog}<h1>${nw ? 'Új egyéni csúcs!' : 'Szép játék!'}</h1><div class="big">${sc}</div><p>${M[5]} · legjobb: ${p.best[k]}</p><div class="row"><button class="go" data-a="game" data-v="${k}">Újra</button><button class="ghost" data-a="gquit">Többi játék</button></div></div></section>`;
+}
+
+/* ---- eredmények ---- */
+function results() {
+  const p = P(), ts = T.filter(t => p.t[t.id] && p.t[t.id].n), n = ts.reduce((a, t) => a + p.t[t.id].n, 0), ok = ts.reduce((a, t) => a + p.t[t.id].ok, 0);
+  const wk = [6, 5, 4, 3, 2, 1, 0].map(i => { const d = new Date(); d.setDate(d.getDate() - i); return [['V', 'H', 'K', 'Sze', 'Cs', 'P', 'Szo'][d.getDay()], p.days[day(d)] || 0]; }), mx = Math.max(1, ...wk.map(w => w[1]));
+  app.innerHTML = `<section class="band"><h1>${esc(p.name)} eredményei</h1><div class="row" style="margin-top:16px">${S.ps.length > 1 ? S.ps.map((x, i) => `<button class="ghost" data-a="prof" data-v="${i}" aria-pressed="${i === S.cur}" ${i === S.cur ? 'style="background:var(--sun);color:var(--dark)"' : ''}>${esc(x.name)}</button>`).join('') : ''}</div>
+  <div class="kpi"><div><b>${p.xp}</b>pont</div><div><b>${n}</b>megoldott feladat</div><div><b>${n ? Math.round(ok / n * 100) + '%' : '–'}</b>helyes válasz</div><div><b>${ts.filter(t => p.t[t.id].st >= 5).length}</b>magabiztos téma</div></div>
+  <h2>Az elmúlt hét nap</h2><div class="week">${wk.map(w => `<div>${w[1] || ''}<i style="height:${w[1] / mx * 110}px"></i>${w[0]}</div>`).join('')}</div>
+  <h2>Témák</h2>${ts.length ? `<p style="margin:8px 0">Egy téma akkor magabiztos, ha az utolsó öt válasz jó volt. Legfelül az áll, amit a legjobban érdemes gyakorolni.</p><div class="bars">${ts.sort((a, b) => p.t[a.id].ok / p.t[a.id].n - p.t[b.id].ok / p.t[b.id].n).map(t => { const x = p.t[t.id]; return `<div class="b"><span><b>${t.n}</b> · ${SUBJ[t.s][0]} ${t.g}.${x.st >= 5 ? ' · magabiztos' : ''}</span><span>${x.ok}/${x.n} jó</span><u><i style="width:${x.ok / x.n * 100}%"></i></u></div>`; }).join('')}</div><button class="ghost" style="margin-top:18px" data-a="report">Összefoglaló másolása</button>` : '<p style="margin:10px 0 18px">Még nincs megoldott feladat. Az első kör után itt jelenik meg, melyik téma megy jól.</p><a class="go" style="display:inline-block;text-decoration:none" href="#gyakorlas">Az első kör</a>'}</section>
+  <section class="band" style="background:var(--soft)"><h2>Tanulók ebben a fiókban</h2><form id="pf" class="row" style="margin-top:16px;align-items:end"><label for="pn">Név vagy becenév<input class="field" id="pn" maxlength="20" autocomplete="off" required></label><label for="pg">Osztály<select class="field" id="pg">${GR.map(g => `<option>${g}</option>`).join('')}</select></label><button class="go">Hozzáadom</button></form><div class="row" style="margin-top:16px"><button class="ghost" data-a="rename">${esc(p.name)} átnevezése a beírt névre</button>${S.ps.length > 1 ? `<button class="ghost" data-a="del">${armed ? 'Biztosan törlöd? Nem vonható vissza' : esc(p.name) + ' törlése'}</button>` : ''}</div></section>`;
+}
+
+/* ---- feladatlap ---- */
+const plain = s => s.replace(/\*([^*]+)\*/g, '$1');
+function sheet(again) {
+  const p = P(); if (!W || W.g !== p.g) W = { g: p.g, id: forG(p.g)[0].id, n: 10, key: false, qs: null };
+  if (!W.qs || again) { const t = topic(W.id); let q = [], i = 0; while (q.length < W.n && i++ < 20) for (const x of draw(t, W.n)) if (x.k !== 'pair' && q.length < W.n && !q.some(y => y.q === x.q && JSON.stringify(y.a) === JSON.stringify(x.a) && y.v === x.v)) q.push(x); W.qs = q; }
+  const t = topic(W.id);
+  app.innerHTML = `<section class="band"><div class="nop"><h1>Feladatlap készítése</h1><div class="row" style="margin-top:18px;align-items:end"><label for="wg">Osztály<select class="field" id="wg">${GR.map(g => `<option ${g === W.g ? 'selected' : ''}>${g}</option>`).join('')}</select></label><label for="wt">Téma<select class="field" id="wt">${subsG(W.g).map(s => `<optgroup label="${SUBJ[s][0]}">${forG(W.g).filter(x => x.s === s).map(x => `<option value="${x.id}" ${x.id === W.id ? 'selected' : ''}>${x.n}</option>`).join('')}</optgroup>`).join('')}</select></label><label for="wn">Feladat<select class="field" id="wn">${[6, 10, 16, 20].map(n => `<option ${n === W.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label><button class="go" data-a="wnew">Új feladatok</button></div>
+  <div class="row" style="margin-top:14px"><button class="ghost" data-a="wkey" aria-pressed="${W.key}">${W.key ? 'Megoldások elrejtése' : 'Megoldások mutatása'}</button><button class="ghost" data-a="wcopy">Szöveg másolása</button>${self === top ? '<button class="ghost" data-a="print">Nyomtatás</button>' : ''}</div></div>
+  <div class="sheet"><h2>${t.n}</h2><div class="hd"><span>${SUBJ[t.s][0]}, ${t.g}. osztály</span><span>Név: ______________________</span><span>Pont: ____ / ${W.qs.length}</span></div><ol>${W.qs.map(q => `<li>${fmt(q.q)}${q.v || ''}${q.k === 'num' ? (W.key ? '' : '<br>Válasz: __________') : `<br>${q.o.map((o, i) => (q.k === 'ord' ? '__ ' : 'ABCD'[i] + ') ') + fmt(o)).join(' &nbsp; ')}`}${W.key ? `<br><em>${q.k === 'ord' ? q.a.map(esc).join(' → ') : fmt(q.a.replace('-', '−'))}</em>` : ''}</li>`).join('')}</ol></div></section>`;
+}
+const copy = (txt, b) => { const ok = () => { b.textContent = 'Kimásolva'; }, no = () => { b.textContent = 'A másolás nem sikerült'; }; try { navigator.clipboard.writeText(txt).then(ok, no); } catch (e) { no(); } };
+
+/* ---- vezérlés ---- */
+const VIEW = { gyakorlas: home, terkep: map, jatekok: games, eredmenyek: results, feladatlap: sheet };
+const who = () => { $('#who').textContent = `${P().name} · ${P().xp} pont`; };
+function show() {
+  clearInterval(timer); G = null; R = null; const v = location.hash.slice(1), k = VIEW[v] ? v : 'gyakorlas';
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); who(); VIEW[k]();
+}
+const goto = h => { if (location.hash === h || (!h && !location.hash)) show(); else location.hash = h; scrollTo(0, 0); };
+const ACT = {
+  grade(v) { const p = P(); if (p.g === +v) return; p.g = +v; save(); const f = $('#hop .frog'), old = f.style.transform; home(); const n = $('#hop .frog'), to = n.style.transform; n.style.transition = 'none'; n.style.transform = old; n.getBoundingClientRect(); n.style.transition = ''; n.style.transform = to; $(`#hop [data-v="${v}"]`).focus({ preventScroll: true }); },
+  len(v) { P().len = +v; save(); document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); },
+  mixed() { begin(forG(P().g).map(t => t.id), `Vegyes kör, ${P().g}. osztály`); },
+  subject(v) { begin(forG(P().g).filter(t => t.s === v).map(t => t.id), SUBJ[v][0]); },
+  topic(v) { begin([v], topic(v).n); }, station(v) { begin([v], topic(v).n, 5, '#terkep'); },
+  misses() { const q = mix(P().miss).slice(0, P().len); run(q.map(x => ({ ...x, old: 1 })), 'Hibáim', [...new Set(q.map(x => x.t))]); R.ids = R.ids.concat(R.ids[0]); },
+  opt(v) { const q = cur(); judge(q.o[v] === q.a, q.o[v]); },
+  key(v) { if (R.ans) return; let s = R.inp; if (v === '⌫') s = s.slice(0, -1); else if (v === '−' || v === '-') s = s[0] === '-' ? s.slice(1) : '-' + s; else if (v === ',') s = s.includes(',') ? s : (s || '0') + ','; else if (s.length < 9) s += v; R.inp = s; $('.scr').textContent = s.replace('-', '−') || '\u00a0'; $('.num .go').disabled = !/\d/.test(s); },
+  enter() { if (!/\d/.test(R.inp)) return; const f = s => parseFloat(s.replace(',', '.')); judge(Math.abs(f(R.inp) - f(cur().a)) < 1e-6, R.inp); },
+  ord(v) { R.seq.push(+v); const q = cur(); if (R.seq.length === q.o.length) judge(R.seq.every((x, i) => q.o[x] === q.a[i])); else quiz(); }, undo() { R.seq.pop(); quiz(); },
+  pl(v) { R.sel = +v; R.bad = null; quiz(); },
+  pr(v) { if (R.sel == null) return; const q = cur(), l = q.l[R.sel], o = q.o[v]; if (q.p.some(x => x[0] === l && x[1] === o)) { R.pr[l] = o; R.sel = R.bad = null; if (Object.keys(R.pr).length === q.p.length) return judge(R.err < 2); } else { R.err++; R.bad = +v; } quiz(); },
+  next() { Object.assign(R, { i: R.i + 1, inp: '', seq: [], sel: null, bad: null, pr: {}, err: 0, ans: null }); try { speechSynthesis.cancel(); } catch (e) {} quiz(); if (R.i < R.qs.length) $('#q').focus({ preventScroll: true }); scrollTo(0, 0); },
+  say() { try { speechSynthesis.cancel(); const q = cur(), u = new SpeechSynthesisUtterance(plain(q.q).replace(/ · /g, ' szorozva ').replace(/ : (?=\d)/g, ' osztva ').replace(/ − /g, ' mínusz ').replace(/___?/g, ' ... ') + (q.k === 'mc' && P().g < 3 ? '. ' + q.o.join(', ') : '')); u.lang = 'hu-HU'; u.rate = .9; speechSynthesis.speak(u); } catch (e) {} },
+  quit() { R.i = R.qs.length; finish(); }, back() { goto(R.from); },
+  again() { const { ids, label, from } = R; begin([...new Set(ids)], label, from === '#terkep' ? 5 : 0, from); },
+  fix() { const b = R.qs.filter((_, i) => R.res[i] === false), { ids, from } = R; run(b.map(x => ({ ...x, old: 1 })), 'Hibáim', ids.concat(ids[0]), from); },
+  game, gquit() { games(); clearInterval(timer); G = null; scrollTo(0, 0); },
+  gopt(v) { const q = G.q, ok = q.o[v] === q.a; if (ok) G.s++; G.last = ok ? 'Jó!' : G.k === 'jly' ? q.e : `${q.q} = ${q.a}`; deal(); },
+  mem(v) { v = +v; if (G.up.length === 2) G.up = []; if (G.up.includes(v)) return; G.up.push(v); if (G.up.length === 2) { G.n++; const [a, b] = G.up.map(i => G.c[i]); if (a.i === b.i) { G.ok.push(a.i); G.up = []; if (G.ok.length === 6) return over(G.n); } } play(); },
+  gnext() { if (G.n >= 8) over(G.s); else deal(); },
+  prof(v) { S.cur = +v; armed = 0; save(); who(); results(); },
+  rename() { const v = $('#pn').value.trim(); if (!v) return $('#pn').focus(); P().name = v; save(); who(); results(); },
+  del() { if (!armed) { armed = 1; return results(); } armed = 0; S.ps.splice(S.cur, 1); S.cur = 0; save(); who(); results(); },
+  report(v, b) { const p = P(), l = T.filter(t => p.t[t.id] && p.t[t.id].n).map(t => `${SUBJ[t.s][0]} ${t.g}. – ${t.n}: ${p.t[t.id].ok}/${p.t[t.id].n} jó`); copy(`${p.name}, ${p.g}. osztály, ${day(new Date())}\n${p.xp} pont\n\n${l.join('\n')}`, b); },
+  wnew() { sheet(1); }, wkey() { W.key = !W.key; sheet(); }, print() { print(); },
+  wcopy(v, b) { const t = topic(W.id), a = q => q.k === 'ord' ? q.a.join(' → ') : q.a; copy(`${t.n} (${SUBJ[t.s][0]}, ${t.g}. osztály)\nNév: ____________\n\n${W.qs.map((q, i) => `${i + 1}. ${plain(q.q)}${q.v ? ' [ábra az oldalon]' : ''}${q.k === 'num' ? ' ______' : '\n   ' + q.o.map((o, j) => (q.k === 'ord' ? '__ ' : 'ABCD'[j] + ') ') + o).join('   ')}`).join('\n')}${W.key ? '\n\nMegoldások: ' + W.qs.map((q, i) => `${i + 1}. ${a(q)}`).join('; ') : ''}`, b); }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (b && !b.disabled) return ACT[b.dataset.a](b.dataset.v, b);
+  const l = e.target.closest('#line'); if (l && G && G.hit == null) { const c = l.getBoundingClientRect(), x = (e.clientX - c.left) / c.width * 600; G.hit = Math.max(G.lo, Math.min(G.hi, G.lo + (x - 20) / 560 * (G.hi - G.lo))); const d = Math.abs(G.hit - G.x) / (G.hi - G.lo), pt = Math.max(0, Math.round(100 - d * 400)); G.s += pt; G.n++; G.fb = `${pt >= 90 ? 'Telitalálat közelében!' : pt >= 60 ? 'Egész közel!' : 'Messzebb volt.'} ${pt} pont`; play(); }
+  const a = e.target.closest('nav a,header .d'); if (a && a.hash === (location.hash || '#gyakorlas')) { e.preventDefault(); show(); }
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('#hop g')) { e.preventDefault(); return ACT.grade(e.target.dataset.v); }
+  if (!R || R.i >= R.qs.length || R.ans || e.ctrlKey || e.metaKey || e.altKey) return; const q = cur();
+  if (q.k === 'num') { if (/^[\d,.-]$/.test(e.key)) ACT.key(e.key.replace('.', ',')); else if (e.key === 'Backspace') { e.preventDefault(); ACT.key('⌫'); } else if (e.key === 'Enter' && !e.target.closest('button')) { e.preventDefault(); ACT.enter(); } }
+  else if (q.k === 'mc' && q.o[e.key - 1] != null) ACT.opt(e.key - 1);
+});
+document.addEventListener('change', e => { const v = e.target.value; if (e.target.id === 'wg') { P().g = +v; save(); sheet(); } if (e.target.id === 'wt') { W.id = v; sheet(1); } if (e.target.id === 'wn') { W.n = +v; sheet(1); } });
+document.addEventListener('submit', e => { e.preventDefault(); const n = $('#pn').value.trim(); if (!n) return; S.ps.push(fresh(n, +$('#pg').value)); S.cur = S.ps.length - 1; armed = 0; save(); results(); who(); scrollTo(0, 0); });
+addEventListener('hashchange', show);
+const boot = d => { show(); if (d && d.R && d.R.qs) { R = d.R; quiz(); } };
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ R }));
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+}
+</script>
+<footer id="szerzo" style="clear:both;box-sizing:border-box;width:100%;margin:0;padding:18px 16px 22px;text-align:center;font-size:14px;line-height:1.4;opacity:.85">Készítette: Dudás József, 2026</footer>
+</body>
+</html>

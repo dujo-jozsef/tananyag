@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<script src="../assets/sync.js" data-course="kodcsengo-csharp"></script>
+<script src="../assets/vedelem.js"></script>
+<meta charset="utf-8">
+<title>Kódcsengő C#</title>
+<meta name="claude:search" content="Magyar nyelvű ugrálós pályajáték (platformer) C#-tanuláshoz, egy iskolában. A játékos Lucát vagy Bencét választja, végigfut nyolc szaktantermen (matek, kémia, magyar, történelem, biológia, földrajz, fizika, informatika), és C#-feladatokkal nyit ajtókat. Rajzolt, színes, esti iskolai hangulat, termenként saját zenével. School platform game, learn to code.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light;--est:#123f52;--mely:#0b2b39;--lampa:#ffcb52;--piros:#ff6a4d;--papir:#fffdf4;--tinta:#17313a;--halk:#526a72;--vonal:#d9dfd6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--mely);color:var(--tinta);font:500 17px/1.45 "Baloo 2",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance}
+button{font:700 17px/1.1 "Baloo 2",system-ui,sans-serif;min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:#e6ebe2;color:var(--tinta);cursor:pointer;touch-action:manipulation}
+button.fo{background:var(--piros);color:#2a0d05;box-shadow:0 4px 0 #b83d24}button.fo:active{transform:translateY(3px);box-shadow:0 1px 0 #b83d24}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid #1a7fd6;outline-offset:2px}
+code,pre,textarea,.kod{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500}
+code{background:#e7ecdf;border-radius:5px;padding:1px 5px;font-size:.86em;overflow-wrap:anywhere}
+pre{margin:0;background:#12303b;color:#e9f5ee;border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.5;overflow-x:auto}
+.csillag{width:18px;height:18px;fill:#cfd6cc;vertical-align:-3px}.csillag.van{fill:#f0a400}
+/* belépési jelvény: felül, pálya közben rejtve, hogy ne takarja a gombokat */
+body #ta-badge{top:10px;bottom:auto}body #ta-badge button{min-height:28px;padding:2px 10px}body:has(#palya:not([hidden])) #ta-badge{display:none}body:has(#ta-badge) #folyoso{padding-top:58px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#cim{position:fixed;inset:0;overflow:auto;background:var(--est);display:flex;flex-direction:column}
+#cimkep{display:block;width:100%;flex:1 1 300px;min-height:250px}
+#cimdoboz{background:var(--mely);color:#fff;padding:18px max(16px,5vw) 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 36px;align-items:center}
+#cimdoboz h1{font-size:clamp(38px,7vw,58px);color:var(--lampa)}
+#cimdoboz p{max-width:56ch;color:#d7e6e8}
+.hosok{display:flex;gap:12px}
+.hos{background:#1b5166;color:#fff;padding:6px 14px 10px;width:128px;border:3px solid transparent}
+.hos canvas{display:block;width:100%;height:104px}
+.hos[aria-pressed=true]{background:#256a83;border-color:var(--lampa)}
+#cimgomb{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:640px){#cimdoboz{grid-template-columns:minmax(0,1fr)}.hos{flex:1;width:auto}.hos canvas{height:92px}#cimgomb button{flex:1}}
+</style>
+<section id="cim">
+  <canvas id="cimkep" role="img" aria-label="Az iskola este, kivilágított ablakokkal, előtte Luca és Bence"></canvas>
+  <div id="cimdoboz">
+    <div><h1>Kódcsengő C#</h1>
+    <p>Elnémult a Tölgyfa Iskola csengője: nyolc fogaskereke szétgurult a szaktantermekben. Fuss, ugorj, oldd meg a C#-feladatokat, és szólaltasd meg újra!</p></div>
+    <div class="hosok" role="group" aria-label="Válassz hőst">
+      <button class="hos" id="hos-luca" data-h="luca"><canvas width="220" height="208"></canvas>Luca</button>
+      <button class="hos" id="hos-bence" data-h="bence"><canvas width="220" height="208"></canvas>Bence</button>
+    </div>
+    <div id="cimgomb"><button class="fo" id="indul">Indulás a folyosóra</button><button id="torol" hidden>Új játék</button></div>
+    <footer id="szerzo" style="grid-column:1/-1;text-align:center;font-size:14px;opacity:.85">Készítette: Dudás József, 2026</footer>
+  </div>
+</section>
+
+<style>
+#folyoso{position:fixed;inset:0;overflow:auto;background:#f4e3bd;padding:18px max(16px,4vw) 40px}
+#folyoso header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;max-width:1160px;margin:0 auto 18px}
+#folyoso h2{font-size:clamp(30px,5vw,40px)}
+#ajtok{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 20px;max-width:1160px;margin:auto}
+.ajto{--c:#888;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;border-radius:12px 12px 4px 4px;background:var(--c);color:#fff;border:8px solid #7a5232;border-bottom-width:0;overflow:hidden;min-height:226px}
+.ajto canvas{display:block;width:100%;height:92px}
+.ajto span{padding:8px 12px 0;display:block}
+.ajto b{font-size:23px;line-height:1.1;display:block}
+.ajto small{font-size:15px;line-height:1.25;display:block}
+.ajto .also{margin-top:auto;padding-bottom:10px;background:none;display:flex;justify-content:space-between;font-size:16px}
+.ajto:disabled{opacity:1;background:#8d8576}.ajto:disabled canvas{filter:grayscale(1);opacity:.55}
+.ajto:not(:disabled):hover{filter:brightness(1.08)}
+#folyoso label{display:flex;gap:10px;align-items:center;max-width:1160px;margin:24px auto 0;min-height:44px}
+#folyoso input{width:22px;height:22px;accent-color:var(--piros)}
+@media(max-width:900px){#ajtok{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
+</style>
+<section id="folyoso" hidden>
+  <header><div><h2>Az iskola folyosója</h2><p id="osszes"></p></div><button id="vissza">Főoldal</button></header>
+  <div id="ajtok"></div>
+</section>
+
+<style>
+#palya{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none}
+#v{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:absolute;inset:8px 8px auto;display:flex;gap:8px;align-items:center;pointer-events:none}
+#hud>div{background:#0b2b39;color:#fff;border-radius:12px;padding:4px 12px;min-height:44px;display:flex;align-items:center;gap:12px;font-weight:700}
+#hud button{pointer-events:auto;min-height:44px;padding:6px 13px}
+#hud .kozep{flex:1;background:none;padding:0;min-height:0}
+#sziv{display:flex;gap:4px}#sziv svg{width:22px;height:22px;fill:#48636d}#sziv svg.van{fill:#ff6a4d}
+#uzenet{position:absolute;top:62px;left:50%;transform:translateX(-50%);background:var(--papir);padding:8px 16px;border-radius:12px;width:max-content;max-width:calc(100% - 24px);text-align:center;box-shadow:0 4px 0 #0b2b3955}
+#erint{position:absolute;inset:auto 0 0;padding:0 14px max(14px,env(safe-area-inset-bottom));display:none;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.touch #erint{display:flex}
+#erint div{display:flex;gap:10px;align-items:flex-end}
+#erint button{pointer-events:auto;width:68px;height:68px;padding:0;border-radius:20px;background:#fffdf4dd;touch-action:none;display:grid;place-items:center}
+#erint button svg{width:32px;height:32px;fill:var(--tinta)}
+#erint #t-ugr{width:82px;height:82px;background:#ff6a4dee}
+#erint #t-e{background:var(--lampa);font-size:15px}
+@media(max-width:560px){#hud{gap:6px;flex-wrap:wrap}#hud>div:nth-child(2){order:9;min-height:34px}#uzenet{top:106px}#hud>div{padding:4px 8px;gap:8px;font-size:15px}#sziv svg{width:17px;height:17px}#hud button{padding:6px 9px;font-size:15px}#hud .kozep{display:none}#hud #szunet-g{margin-left:0}#hud #hang-g{margin-left:auto}#hud button{flex:none}#hud #teremnev{display:none}#hud .billentyu{display:none}}
+</style>
+<section id="palya" hidden>
+  <canvas id="v" role="img" aria-label="Játéktér"></canvas>
+  <div id="hud"><div id="sziv" aria-label="Életek"></div><div><span id="teremnev"></span><span id="otosok"></span><span id="ajtoszam"></span></div><div class="kozep"></div><button id="hang-g"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display:block"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path id="hang-be" d="M16 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path id="hang-ki" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="lecke-g">Füzet</button><button id="szunet-g">Szünet</button></div>
+  <p id="uzenet" hidden role="status"></p>
+  <div id="erint"><div><button id="t-b" aria-label="Balra"><svg viewBox="0 0 24 24"><path d="M16 3 5 12l11 9z"/></svg></button><button id="t-j" aria-label="Jobbra"><svg viewBox="0 0 24 24"><path d="m8 3 11 9-11 9z"/></svg></button></div><div><button id="t-e" hidden>Feladat</button><button id="t-ugr" aria-label="Ugrás"><svg viewBox="0 0 24 24"><path d="M12 3 2 14h6v7h8v-7h6z"/></svg></button></div></div>
+</section>
+
+<style>
+#fedo{position:fixed;inset:0;background:#0b2b39cc;display:grid;place-items:center;padding:12px;overflow:auto}
+.lap{background:var(--papir);border-radius:18px;padding:20px clamp(16px,3vw,28px);width:min(620px,100%);display:grid;gap:14px;max-height:100%;overflow:auto}
+.lap h2{font-size:clamp(25px,4vw,32px)}
+.lap h3{font-size:20px}
+.lap .fejlec{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sor{display:flex;flex-wrap:wrap;gap:10px}
+.lap.nagy{width:min(1080px,100%)}
+#ketto{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px 24px;align-items:start}
+#ketto>div{display:grid;gap:10px}
+#kod{width:100%;height:210px;resize:vertical;border:0;border-radius:10px;padding:12px 14px;background:#12303b;color:#f3fbf5;caret-color:var(--lampa);font-size:16px;line-height:1.5;white-space:pre;overflow:auto;tab-size:4}
+#kod,pre,code{font-variant-ligatures:none}
+#vezer,#blokkok{display:flex;flex-wrap:wrap;gap:6px}
+#vezer button{flex:1 0 auto;min-width:44px;min-height:44px;padding:4px 9px;font-size:16px}
+#blokkok button{min-width:46px;min-height:46px;padding:4px 12px;font:500 16px "JetBrains Mono",monospace;font-variant-ligatures:none;color:#12262e;box-shadow:0 3px 0 #0003;overflow-wrap:anywhere;touch-action:manipulation}
+#blokkok button:active{transform:translateY(2px);box-shadow:none}
+.b-szerk{background:#ffb59e}.b-fv{background:#a9d5f5}.b-nev{background:#ffdf85}.b-ertek{background:#bfe6b0}.b-muv{background:#dcc8f2}.b-jel{background:#d5dcd9}
+#b-sugo{font-size:15px;color:var(--halk)}
+#ki{min-height:52px;white-space:pre-wrap;overflow-wrap:anywhere}
+#ertek{border-radius:10px;padding:10px 14px}
+#ertek.jo{background:#d8f0cf}#ertek.rossz{background:#ffe0d6}#ertek p+pre,#ertek pre+p{margin-top:8px}
+.tipp{background:#fff0c4;border-radius:10px;padding:10px 14px}
+.valasz{text-align:left;min-height:50px;width:100%}
+.valasz.jo{background:#a9dd97}.valasz.rossz{background:#ffb8a3}.valasz:disabled{opacity:1}
+.csuszka{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;max-width:420px}.csuszka input{width:100%;height:44px;accent-color:var(--piros)}
+#valaszok{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:720px){#ketto{grid-template-columns:minmax(0,1fr)}#kod{height:138px}#fedo{padding:6px}}
+@media(max-width:420px){#valaszok{grid-template-columns:1fr}}
+</style>
+<div id="fedo" hidden><div class="lap" id="lap" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+
+<script src="../kodcsengo/feladatok.js"></script>
+<script src="../kodcsengo/hang.js"></script>
+<script src="nyelv.js"></script>
+<script src="../kodcsengo/kapcsos.js"></script>
+<script src="../kodcsengo/rajz.js"></script>
+<script src="../kodcsengo/jatek.js"></script>
+</body>
+</html>
