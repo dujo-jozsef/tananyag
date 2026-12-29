@@ -1,0 +1,15 @@
+﻿Kékes Dénes, 70 1234567, kekes.d@iskolam.hu
+Hidas Bérci, 20 7654321, hidas.b@iskolam.hu
+Galya Benő, 30 3245671, galya.b@iskolam.hu
+Szilvási Szilárd, 30 3456543, szilvasi.sz@iskolam.hu
+Havasi Gyopár, 20 3434341, havasi.gy@iskolam.hu
+Hegyes Péter, 30 7676442, hegyes.p@iskolam.hu
+Erdős Endre, 70 4326549, erdod.e@iskolam.hu
+Seres Ivó, 70 4512342, seres.i@iskolam.hu
+Istállós Ákos, 30 9876789, istallos.a@iskolam.hu
+Harang Virág, 20 3432543, harang.v@iskolam.hu
+Németh Márk, 70 5566442, nemeth.m@iskolam.hu
+Tóth Ottó, 20 6789543, toth.o@iskolam.hu
+Bő Ödön, 30 6514765, bo.o@iskolam.hu
+
+

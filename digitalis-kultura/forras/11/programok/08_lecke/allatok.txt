@@ -1,0 +1,15 @@
+Totyak kacsa 1
+Lakli kutya 12
+Hektor kutya 4
+Puha birka 3
+Nyeldekel kecske 5
+Csinibaba szarvasmarha 3
+Nyakas liba 2
+Dinka malac 1
+Coca malac 1
+Smafu malac 3
+Tarajos kakas 1
+Csillag macska 2
+Zokni macska 3
+Pamacs birka 4
+Latyak kacsa 2

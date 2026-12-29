@@ -187,6 +187,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "Ezeket keresd sorban: dupla szóköz, szóköz az írásjel előtt, hiányzó szóköz az írásjel után, sor végén nyomott Enter, üres Enterek térköz helyett. A dupla szóközt cserével javítsd (Ctrl + H): keresd a két szóközt, cseréld egyre, és ismételd, amíg 0 találat marad."
         }
+       ],
+       "fo": [
+        {
+         "u": "9/szovegszerkesztes/Szabálytalan.docx",
+         "n": "Szabálytalan.docx",
+         "m": 22740
+        }
        ]
       },
       {
@@ -213,6 +220,22 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Szöveget írni, menteni, cserélni tud vele az ember, de a betűk, bekezdések, oldalak kinézetét nem tárolja a fájlban. Ezért inkább **szövegbeviteli program (editor)**. Éppen ez az előnye is: programkódhoz, HTML-hez ez kell, mert semmi fölöslegeset nem ment."
+        }
+       ]
+      },
+      {
+       "f": "Fülig Jimmy rettenetes helyesíró. Javítsd ki a Fülig Jimmy naplója.doc szövegét! Hogyan haladsz, és mit nem talál meg a gép?",
+       "m": [
+        {
+         "t": "p",
+         "s": "1) Lefuttatod a helyesírás-ellenőrzőt: az aláhúzott szavakon (például „eccerű”, „szölejim”, „mijelőtt”) jobb gombbal választasz javítást. 2) Végigolvasod te is, mert a gép nem jelzi az értelmes, de rossz helyen álló szót (a „mer” például létező ige, itt viszont „mert” kell), és a szórendet sem. 3) A neveket (Irving, Gombperec) megtartod: ezek hibásnak látszanak, pedig szándékosak. 4) Mentsd más néven, hogy az eredeti is megmaradjon!"
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/szovegszerkesztes/Fülig Jimmy naplója.doc",
+         "n": "Fülig Jimmy naplója.doc",
+         "m": 48128
         }
        ]
       }
@@ -304,6 +327,24 @@ window.TANANYAG = {
       {
        "f": "vakszöveg (lorem ipsum)",
        "m": "értelmetlen kitöltőszöveg a formázás kipróbálásához"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "9/szovegszerkesztes/Szabálytalan.docx",
+         "n": "Szabálytalan.docx",
+         "m": 22740
+        },
+        {
+         "u": "9/szovegszerkesztes/Fülig Jimmy naplója.doc",
+         "n": "Fülig Jimmy naplója.doc",
+         "m": 48128
+        }
+       ]
       }
      ]
     },
@@ -464,6 +505,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "Cím: díszes betű, 36–48 pont, középre zárva. Leírás: Times New Roman 14 pont. Telefonszám: Arial, félkövér, 18 pont. A „110 m²” kifejezésben a 2 felső index, a szám és a mértékegység között pedig nem törhető szóköz van."
         }
+       ],
+       "fo": [
+        {
+         "u": "9/szovegszerkesztes/Eladó ház_nyers.docx",
+         "n": "Eladó ház_nyers.docx",
+         "m": 18166
+        }
        ]
       },
       {
@@ -573,6 +621,19 @@ window.TANANYAG = {
       {
        "f": "betűstílus",
        "m": "egy betűtípus változata: normál, félkövér, dőlt"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "9/szovegszerkesztes/Eladó ház_nyers.docx",
+         "n": "Eladó ház_nyers.docx",
+         "m": 18166
+        }
+       ]
       }
      ]
     },
@@ -719,6 +780,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "Jelöld ki a hozzávalókat, kapcsold be a felsorolást. Jelöld ki a lépéseket, kapcsold be a számozást. A listák előtt és után legyen 6 pont térköz, üres sor ne maradjon."
         }
+       ],
+       "fo": [
+        {
+         "u": "9/szovegszerkesztes/Sportszelet_nyers.docx",
+         "n": "Sportszelet_nyers.docx",
+         "m": 21721
+        }
        ]
       },
       {
@@ -727,6 +795,13 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Az aláírás bekezdéseinek nagy bal behúzást (például 9 cm) adsz, és azon belül középre igazítod őket. Így mindkét sor pontosan egymás alatt középen lesz."
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/szovegszerkesztes/Kilépési engedély_nyers.docx",
+         "n": "Kilépési engedély_nyers.docx",
+         "m": 18454
         }
        ]
       },
@@ -835,6 +910,24 @@ window.TANANYAG = {
       {
        "f": "többszintű lista",
        "m": "olyan lista, amelynek elemei alárendelt elemeket tartalmaznak"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "9/szovegszerkesztes/Sportszelet_nyers.docx",
+         "n": "Sportszelet_nyers.docx",
+         "m": 21721
+        },
+        {
+         "u": "9/szovegszerkesztes/Kilépési engedély_nyers.docx",
+         "n": "Kilépési engedély_nyers.docx",
+         "m": 18454
+        }
+       ]
       }
      ]
     },
@@ -1168,6 +1261,18 @@ window.TANANYAG = {
          "t": "p",
          "s": "Beszúrás > Kép, majd Körbefuttatás: Négyzetes. Húzd a jobb szélre, és állíts be a kép körül 0,3 cm távolságot. A képaláírást csoportosítsd a képpel."
         }
+       ],
+       "fo": [
+        {
+         "u": "9/szovegszerkesztes/Az idő pénz_nyers.docx",
+         "n": "Az idő pénz_nyers.docx",
+         "m": 18909
+        },
+        {
+         "u": "9/szovegszerkesztes/Benjamin Franklin.jpg",
+         "n": "Benjamin Franklin.jpg",
+         "m": 449602
+        }
        ]
       },
       {
@@ -1194,6 +1299,43 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Harmonikus: 2/(1/4 + 1/9) = 72/13 ≈ **5,54**. Mértani: √36 = **6**. Számtani: **6,5**. Négyzetes: √((16+81)/2) = √48,5 ≈ **6,96**. A sorrend valóban növekvő."
+        }
+       ]
+      },
+      {
+       "f": "Készíts feliratozott ábrát A rákok osztálya_nyers.docx szövegéhez a Rák.jpg képből! Legyen rajta: 2 pár csáp, fejtor, potroh, olló, járólábak.",
+       "m": [
+        {
+         "t": "p",
+         "s": "Beszúrod a képet, négyzetes körbefuttatással. Beszúrás > Alakzatok: nyíl, 2–3 pontos vastagsággal, és egy téglalap kitöltés és szegély nélkül, benne a felirattal. A párost lemásolod a többi testrészhez. Végül Shift-tel kijelölsz mindent, és **csoportba foglalod**, így az ábra egyben mozog."
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/szovegszerkesztes/A rákok osztálya_nyers.docx",
+         "n": "A rákok osztálya_nyers.docx",
+         "m": 18807
+        },
+        {
+         "u": "9/szovegszerkesztes/Rák.jpg",
+         "n": "Rák.jpg",
+         "m": 215355
+        }
+       ]
+      },
+      {
+       "f": "A Légy.jpg képen mutasd be a rovarok testfelépítését! Milyen feliratok kellenek?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Fej, tor, potroh, szárny és 3 pár ízelt láb (járóláb). A torhoz tartozik a láb és a szárny is. Kapcsos zárójel alakzattal egy nagyobb testtájat is meg tudsz jelölni. A végén itt is csoportosíts!"
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/szovegszerkesztes/Légy.jpg",
+         "n": "Légy.jpg",
+         "m": 127697
         }
        ]
       }
@@ -1267,6 +1409,39 @@ window.TANANYAG = {
       {
        "f": "képaláírás",
        "m": "a képhez tartozó, általában számozott magyarázó szöveg"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "9/szovegszerkesztes/Az idő pénz_nyers.docx",
+         "n": "Az idő pénz_nyers.docx",
+         "m": 18909
+        },
+        {
+         "u": "9/szovegszerkesztes/Benjamin Franklin.jpg",
+         "n": "Benjamin Franklin.jpg",
+         "m": 449602
+        },
+        {
+         "u": "9/szovegszerkesztes/A rákok osztálya_nyers.docx",
+         "n": "A rákok osztálya_nyers.docx",
+         "m": 18807
+        },
+        {
+         "u": "9/szovegszerkesztes/Rák.jpg",
+         "n": "Rák.jpg",
+         "m": 215355
+        },
+        {
+         "u": "9/szovegszerkesztes/Légy.jpg",
+         "n": "Légy.jpg",
+         "m": 127697
+        }
+       ]
       }
      ]
     },
@@ -1433,6 +1608,22 @@ window.TANANYAG = {
          "s": "Fekvő A4, 2 cm margó, díszes oldalszegély, halvány háttérkép vízjelként. Cím 48 pont, név 36 pont kiskapitális, dátum: Kr. e. 49. január. Alul két aláíráshely rejtett szegélyű táblázattal."
         }
        ]
+      },
+      {
+       "f": "Tisztítsd meg a Szabálytalan.docx szövegét a Csere funkcióval! Mit mire cserélsz, és hányszor?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Előbb mentsd más néven! Ctrl + H, majd: 1) két szóköz → egy szóköz; 2) bekezdésjel + szóköz (`^p` és szóköz) → `^p`; 3) szóköz + bekezdésjel → `^p`; 4) `^p^p` → `^p`. Mindegyiket addig ismétled, amíg 0 csere nem lesz. Utána a sorközt és a térközt **bekezdésformázással** állítod be, nem Enterekkel."
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/szovegszerkesztes/Szabálytalan.docx",
+         "n": "Szabálytalan.docx",
+         "m": 22740
+        }
+       ]
       }
      ],
      "k": [
@@ -1517,6 +1708,19 @@ window.TANANYAG = {
       {
        "f": "vízjel",
        "m": "a szöveg mögé kerülő halvány felirat vagy kép"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "9/szovegszerkesztes/Szabálytalan.docx",
+         "n": "Szabálytalan.docx",
+         "m": 22740
+        }
+       ]
       }
      ]
     },
@@ -1824,6 +2028,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "1) A fő címek Címsor 1, az alcímek Címsor 2 stílust kapnak. 2) A Normál stílust módosítsd: Times New Roman 12, sorkizárt, utána 6 pt térköz. 3) Elrendezés > Margók > Egyéni. 4) Hivatkozások > Tartalomjegyzék az első oldalra, utána oldaltörés."
         }
+       ],
+       "fo": [
+        {
+         "u": "9/szovegszerkesztes/Budapest_nyers.docx",
+         "n": "Budapest_nyers.docx",
+         "m": 21534
+        }
        ]
       },
       {
@@ -1936,6 +2147,19 @@ window.TANANYAG = {
       {
        "f": "árvasor",
        "m": "a bekezdés első sora, ha egyedül marad a lap alján"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "9/szovegszerkesztes/Budapest_nyers.docx",
+         "n": "Budapest_nyers.docx",
+         "m": 21534
+        }
+       ]
       }
      ]
     },
@@ -2075,6 +2299,29 @@ window.TANANYAG = {
       {
        "f": "szövegdoboz",
        "m": "a szövegtől független, szabadon elhelyezhető szövegtároló"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "9/szovegszerkesztes/Budapest_nyers.docx",
+         "n": "Budapest_nyers.docx",
+         "m": 21534
+        },
+        {
+         "u": "9/szovegszerkesztes/Budapest_nyers.txt",
+         "n": "Budapest_nyers.txt",
+         "m": 6931
+        },
+        {
+         "u": "9/szovegszerkesztes/Övezetek.png",
+         "n": "Övezetek.png",
+         "m": 687080
+        }
+       ]
       }
      ]
     },
@@ -2690,6 +2937,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "Nyisd meg a képet, kettőzd meg a réteget, a felsőt told el 20–30 képponttal oldalra, és állítsd az átlátszatlanságát 50%-ra."
         }
+       ],
+       "fo": [
+        {
+         "u": "9/retegek/1_pelda/par.jpg",
+         "n": "par.jpg",
+         "m": 155459
+        }
        ]
       },
       {
@@ -2699,6 +2953,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "Kettőzd meg a réteget. A felsőt alakítsd szürkeárnyalatossá (telítettség csökkentése), adj hozzá fehér maszkot, és az autó helyén feketével fess: ott átlátszik az alsó, színes réteg."
         }
+       ],
+       "fo": [
+        {
+         "u": "9/retegek/2_pelda/auto.jpg",
+         "n": "auto.jpg",
+         "m": 256609
+        }
        ]
       },
       {
@@ -2707,6 +2968,18 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "A pár külön rétegre kerül, a hátterét lágy peremű kijelöléssel törlöd, kicsinyíted, a pupilla fölé viszed, és az átlátszatlanságát kb. 55%-ra állítod."
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/retegek/3_pelda/szem.jpg",
+         "n": "szem.jpg",
+         "m": 141254
+        },
+        {
+         "u": "9/retegek/3_pelda/par.jpg",
+         "n": "par.jpg",
+         "m": 155459
         }
        ]
       },
@@ -2734,6 +3007,48 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Új réteg, mód: **Szorzás** vagy Szín. A zászló sávjait lasszóval kijelölve kitöltöd pirossal, zölddel; a fehér sáv marad. A szorzás miatt a fotó árnyékai átütnek a színen, ezért látszik a gyűrődés."
+        }
+       ]
+      },
+      {
+       "f": "Emeld az előtérbe a kivágott párt! Az erdo.jpg legyen a háttér, a par.jpg fölötte.",
+       "m": [
+        {
+         "t": "p",
+         "s": "Mindkét képet külön rétegként nyitod meg, a réteg neve „háttér” és „pár”. A pár rétegen alfa-csatornát adsz hozzá, kijelölöd a hátterüket, és törlöd: átlátszik az erdő. A kijelölés szélét 1–2 képponttal lágyítod, hogy ne legyen „ollóval vágott” hatása."
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/retegek/kivagas_pelda/erdo.jpg",
+         "n": "erdo.jpg",
+         "m": 547007
+        },
+        {
+         "u": "9/retegek/kivagas_pelda/par.jpg",
+         "n": "par.jpg",
+         "m": 221785
+        }
+       ]
+      },
+      {
+       "f": "Két képet készíts 800 × 800 képpontban az erdo.jpg és a szemet.jpg fotóból: egyet szeméttel, egyet nélküle! Mire használnád?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Mindkettőt négyzetre vágod, majd 800 × 800-ra méretezed. A szemetet külön rétegre teszed, így a láthatóság (szem ikon) ki- és bekapcsolásával két kép menthető ugyanabból a munkából. Jó plakátnak: „Ilyen volt – ilyen lehetne.”"
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/retegek/hattercsere_feladat/erdo.jpg",
+         "n": "erdo.jpg",
+         "m": 374798
+        },
+        {
+         "u": "9/retegek/hattercsere_feladat/szemet.jpg",
+         "n": "szemet.jpg",
+         "m": 381426
         }
        ]
       }
@@ -2824,6 +3139,78 @@ window.TANANYAG = {
       {
        "f": "lebegő réteg",
        "m": "beillesztett, még véglegesen el nem helyezett réteg"
+      }
+     ],
+     "fo": [
+      {
+       "c": "Kettős látás",
+       "z": null,
+       "l": [
+        {
+         "u": "9/retegek/1_pelda/par.jpg",
+         "n": "par.jpg",
+         "m": 155459
+        }
+       ]
+      },
+      {
+       "c": "Kivágás és háttér",
+       "z": null,
+       "l": [
+        {
+         "u": "9/retegek/kivagas_pelda/erdo.jpg",
+         "n": "erdo.jpg",
+         "m": 547007
+        },
+        {
+         "u": "9/retegek/kivagas_pelda/par.jpg",
+         "n": "par.jpg",
+         "m": 221785
+        }
+       ]
+      },
+      {
+       "c": "Színes autó",
+       "z": null,
+       "l": [
+        {
+         "u": "9/retegek/2_pelda/auto.jpg",
+         "n": "auto.jpg",
+         "m": 256609
+        }
+       ]
+      },
+      {
+       "c": "Tükröződés a szemben",
+       "z": null,
+       "l": [
+        {
+         "u": "9/retegek/3_pelda/szem.jpg",
+         "n": "szem.jpg",
+         "m": 141254
+        },
+        {
+         "u": "9/retegek/3_pelda/par.jpg",
+         "n": "par.jpg",
+         "m": 155459
+        }
+       ]
+      },
+      {
+       "c": "Szemét az erdőben",
+       "z": null,
+       "l": [
+        {
+         "u": "9/retegek/hattercsere_feladat/erdo.jpg",
+         "n": "erdo.jpg",
+         "m": 374798
+        },
+        {
+         "u": "9/retegek/hattercsere_feladat/szemet.jpg",
+         "n": "szemet.jpg",
+         "m": 381426
+        }
+       ]
       }
      ]
     },
@@ -3314,6 +3701,53 @@ window.TANANYAG = {
          "t": "p",
          "s": "8 kép · 3,5 s = 28 s, plusz 2 s címfelirat. Képarány 16 : 9. A képek nyílási sorrendben, egyféle finom áttűnéssel, halk zenével, amely a végén elhalkul."
         }
+       ],
+       "fo": [
+        {
+         "u": "9/video/g1.jpg",
+         "n": "g1.jpg",
+         "m": 2564431
+        },
+        {
+         "u": "9/video/g2.jpg",
+         "n": "g2.jpg",
+         "m": 2587257
+        },
+        {
+         "u": "9/video/g3.jpg",
+         "n": "g3.jpg",
+         "m": 2541954
+        },
+        {
+         "u": "9/video/g4.jpg",
+         "n": "g4.jpg",
+         "m": 2851852
+        },
+        {
+         "u": "9/video/g5.jpg",
+         "n": "g5.jpg",
+         "m": 2661983
+        },
+        {
+         "u": "9/video/g6.jpg",
+         "n": "g6.jpg",
+         "m": 2597031
+        },
+        {
+         "u": "9/video/g7.jpg",
+         "n": "g7.jpg",
+         "m": 2431325
+        },
+        {
+         "u": "9/video/g8.jpg",
+         "n": "g8.jpg",
+         "m": 2274958
+        },
+        {
+         "u": "9/video/hatter.jpg",
+         "n": "hatter.jpg",
+         "m": 7545419
+        }
        ]
       },
       {
@@ -3410,6 +3844,59 @@ window.TANANYAG = {
       {
        "f": "kollázs",
        "m": "több képből összeállított egyetlen kép"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "9/video/g1.jpg",
+         "n": "g1.jpg",
+         "m": 2564431
+        },
+        {
+         "u": "9/video/g2.jpg",
+         "n": "g2.jpg",
+         "m": 2587257
+        },
+        {
+         "u": "9/video/g3.jpg",
+         "n": "g3.jpg",
+         "m": 2541954
+        },
+        {
+         "u": "9/video/g4.jpg",
+         "n": "g4.jpg",
+         "m": 2851852
+        },
+        {
+         "u": "9/video/g5.jpg",
+         "n": "g5.jpg",
+         "m": 2661983
+        },
+        {
+         "u": "9/video/g6.jpg",
+         "n": "g6.jpg",
+         "m": 2597031
+        },
+        {
+         "u": "9/video/g7.jpg",
+         "n": "g7.jpg",
+         "m": 2431325
+        },
+        {
+         "u": "9/video/g8.jpg",
+         "n": "g8.jpg",
+         "m": 2274958
+        },
+        {
+         "u": "9/video/hatter.jpg",
+         "n": "hatter.jpg",
+         "m": 7545419
+        }
+       ]
       }
      ]
     },
@@ -4091,6 +4578,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "Nyisd meg, dolgozz új rétegen, 2–3 színnel. A mintát a végén foglald csoportba, és igazítsd a póló közepéhez."
         }
+       ],
+       "fo": [
+        {
+         "u": "9/vektorgrafika/üres_póló.svg",
+         "n": "üres_póló.svg",
+         "m": 9576
+        }
        ]
       },
       {
@@ -4198,6 +4692,19 @@ window.TANANYAG = {
       {
        "f": "alávágás",
        "m": "két szomszédos betű távolságának finom igazítása"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "9/vektorgrafika/üres_póló.svg",
+         "n": "üres_póló.svg",
+         "m": 9576
+        }
+       ]
       }
      ]
     },
@@ -4780,6 +5287,38 @@ window.TANANYAG = {
        "f": "szintaktikai hiba",
        "m": "a nyelv szabályait sértő írásmód, a program el sem indul"
       }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "9/programok/elso_programok.zip",
+        "n": "elso_programok.zip",
+        "m": 1175
+       },
+       "l": [
+        {
+         "u": "9/programok/elso_programok/01_elso_peldaprogram.cpp",
+         "n": "01_elso_peldaprogram.cpp",
+         "m": 344
+        },
+        {
+         "u": "9/programok/elso_programok/01_elso_peldaprogram.py",
+         "n": "01_elso_peldaprogram.py",
+         "m": 249
+        },
+        {
+         "u": "9/programok/elso_programok/02_matyas_keresztneve.py",
+         "n": "02_matyas_keresztneve.py",
+         "m": 144
+        },
+        {
+         "u": "9/programok/elso_programok/06_fejezet2_input.py",
+         "n": "06_fejezet2_input.py",
+         "m": 44
+        }
+       ]
+      }
      ]
     },
     {
@@ -5245,6 +5784,68 @@ window.TANANYAG = {
       {
        "f": "típuskonverzió",
        "m": "adat átalakítása más típussá: int(), float(), str()"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "9/programok/szamok_szovegek.zip",
+        "n": "szamok_szovegek.zip",
+        "m": 2231
+       },
+       "l": [
+        {
+         "u": "9/programok/szamok_szovegek/03_fejezet2_szoveg_es_szam.py",
+         "n": "03_fejezet2_szoveg_es_szam.py",
+         "m": 53
+        },
+        {
+         "u": "9/programok/szamok_szovegek/04_fejezet2_valtozok.py",
+         "n": "04_fejezet2_valtozok.py",
+         "m": 48
+        },
+        {
+         "u": "9/programok/szamok_szovegek/05_fejezet2_valtozok2.py",
+         "n": "05_fejezet2_valtozok2.py",
+         "m": 100
+        },
+        {
+         "u": "9/programok/szamok_szovegek/07_fejezet3_1a.py",
+         "n": "07_fejezet3_1a.py",
+         "m": 66
+        },
+        {
+         "u": "9/programok/szamok_szovegek/08_fejezet3_1b.py",
+         "n": "08_fejezet3_1b.py",
+         "m": 111
+        },
+        {
+         "u": "9/programok/szamok_szovegek/09_fejezet3_1c.py",
+         "n": "09_fejezet3_1c.py",
+         "m": 44
+        },
+        {
+         "u": "9/programok/szamok_szovegek/10_fejezet3_1d.py",
+         "n": "10_fejezet3_1d.py",
+         "m": 67
+        },
+        {
+         "u": "9/programok/szamok_szovegek/11_fejezet3_2.py",
+         "n": "11_fejezet3_2.py",
+         "m": 221
+        },
+        {
+         "u": "9/programok/szamok_szovegek/12_fejezet4_1.py",
+         "n": "12_fejezet4_1.py",
+         "m": 394
+        },
+        {
+         "u": "9/programok/szamok_szovegek/13_fejezet4_operatorok.py",
+         "n": "13_fejezet4_operatorok.py",
+         "m": 107
+        }
+       ]
       }
      ]
     },
@@ -5887,6 +6488,48 @@ window.TANANYAG = {
        "f": "mondatszerű leírás",
        "m": "az algoritmus megadása kötött szavakkal, programnyelvtől függetlenül"
       }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "9/programok/elagazasok.zip",
+        "n": "elagazasok.zip",
+        "m": 2043
+       },
+       "l": [
+        {
+         "u": "9/programok/elagazasok/14_fejezet6_gontoltam1a.py",
+         "n": "14_fejezet6_gontoltam1a.py",
+         "m": 158
+        },
+        {
+         "u": "9/programok/elagazasok/15_fejezet6_gontoltam1b.py",
+         "n": "15_fejezet6_gontoltam1b.py",
+         "m": 268
+        },
+        {
+         "u": "9/programok/elagazasok/16_fejezet6_gontoltam1c.py",
+         "n": "16_fejezet6_gontoltam1c.py",
+         "m": 372
+        },
+        {
+         "u": "9/programok/elagazasok/16_fejezet6_gontoltam1d.py",
+         "n": "16_fejezet6_gontoltam1d.py",
+         "m": 440
+        },
+        {
+         "u": "9/programok/elagazasok/17_fejezet7_csapatok.py",
+         "n": "17_fejezet7_csapatok.py",
+         "m": 463
+        },
+        {
+         "u": "9/programok/elagazasok/17_fejezet7_osszeadas.py",
+         "n": "17_fejezet7_osszeadas.py",
+         "m": 344
+        }
+       ]
+      }
      ]
     },
     {
@@ -6393,6 +7036,78 @@ window.TANANYAG = {
        "f": "egymásba ágyazott ciklus",
        "m": "ciklus egy másik ciklus magjában"
       }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "9/programok/ciklusok.zip",
+        "n": "ciklusok.zip",
+        "m": 2886
+       },
+       "l": [
+        {
+         "u": "9/programok/ciklusok/18_fejezet8_szazig-szamolunk.py",
+         "n": "18_fejezet8_szazig-szamolunk.py",
+         "m": 79
+        },
+        {
+         "u": "9/programok/ciklusok/19_fejezet8_sapka.py",
+         "n": "19_fejezet8_sapka.py",
+         "m": 100
+        },
+        {
+         "u": "9/programok/ciklusok/20_fejezet8_gauss.py",
+         "n": "20_fejezet8_gauss.py",
+         "m": 151
+        },
+        {
+         "u": "9/programok/ciklusok/21_fejezet8_gondoljunk1.py",
+         "n": "21_fejezet8_gondoljunk1.py",
+         "m": 195
+        },
+        {
+         "u": "9/programok/ciklusok/22_fejezet8_gondoljunk2.py",
+         "n": "22_fejezet8_gondoljunk2.py",
+         "m": 254
+        },
+        {
+         "u": "9/programok/ciklusok/23_fejezet9_egyenlet.py",
+         "n": "23_fejezet9_egyenlet.py",
+         "m": 68
+        },
+        {
+         "u": "9/programok/ciklusok/24_fejezet9_pénzfeldobás1.py",
+         "n": "24_fejezet9_pénzfeldobás1.py",
+         "m": 110
+        },
+        {
+         "u": "9/programok/ciklusok/25_fejezet9_pénzfeldobás2.py",
+         "n": "25_fejezet9_pénzfeldobás2.py",
+         "m": 75
+        },
+        {
+         "u": "9/programok/ciklusok/26_fejezet10_szamhegy.py",
+         "n": "26_fejezet10_szamhegy.py",
+         "m": 142
+        },
+        {
+         "u": "9/programok/ciklusok/27_fejezet10_csillagok.py",
+         "n": "27_fejezet10_csillagok.py",
+         "m": 214
+        },
+        {
+         "u": "9/programok/ciklusok/28_fejezet10_csillagháromszög.py",
+         "n": "28_fejezet10_csillagháromszög.py",
+         "m": 226
+        },
+        {
+         "u": "9/programok/ciklusok/29_fejezet10_szorzótábla.py",
+         "n": "29_fejezet10_szorzótábla.py",
+         "m": 208
+        }
+       ]
+      }
      ]
     },
     {
@@ -6808,6 +7523,68 @@ window.TANANYAG = {
        "f": "None",
        "m": "az „itt még nincs érték” jele Pythonban"
       }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "9/programok/listak.zip",
+        "n": "listak.zip",
+        "m": 2906
+       },
+       "l": [
+        {
+         "u": "9/programok/listak/30_fejezet11_kacatlista.py",
+         "n": "30_fejezet11_kacatlista.py",
+         "m": 239
+        },
+        {
+         "u": "9/programok/listak/31_fejezet11_kacatlista-kérdésekkel.py",
+         "n": "31_fejezet11_kacatlista-kérdésekkel.py",
+         "m": 269
+        },
+        {
+         "u": "9/programok/listak/32_fejezet11_kacatlista-kérdésekkel2.py",
+         "n": "32_fejezet11_kacatlista-kérdésekkel2.py",
+         "m": 247
+        },
+        {
+         "u": "9/programok/listak/33_fejezet11_folyok.py",
+         "n": "33_fejezet11_folyok.py",
+         "m": 149
+        },
+        {
+         "u": "9/programok/listak/34_fejezet11_kacatlista-for-ciklussal.py",
+         "n": "34_fejezet11_kacatlista-for-ciklussal.py",
+         "m": 188
+        },
+        {
+         "u": "9/programok/listak/35_fejezet12_versenyzok.py",
+         "n": "35_fejezet12_versenyzok.py",
+         "m": 435
+        },
+        {
+         "u": "9/programok/listak/36_fejezet12_negyzetek.py",
+         "n": "36_fejezet12_negyzetek.py",
+         "m": 53
+        },
+        {
+         "u": "9/programok/listak/37_fejezet12_teglalapok-o-betubol.py",
+         "n": "37_fejezet12_teglalapok-o-betubol.py",
+         "m": 153
+        },
+        {
+         "u": "9/programok/listak/38_fejezet12_haromszogek-o-betubol.py",
+         "n": "38_fejezet12_haromszogek-o-betubol.py",
+         "m": 157
+        },
+        {
+         "u": "9/programok/listak/39_fejezet12_autokolcsonzo.py",
+         "n": "39_fejezet12_autokolcsonzo.py",
+         "m": 293
+        }
+       ]
+      }
      ]
     },
     {
@@ -7054,6 +7831,38 @@ window.TANANYAG = {
       {
        "f": "párhuzamos listák",
        "m": "azonos indexszel összetartozó adatokat tároló listák"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "9/programok/listak_haladoknak.zip",
+        "n": "listak_haladoknak.zip",
+        "m": 1402
+       },
+       "l": [
+        {
+         "u": "9/programok/listak_haladoknak/40_fejezet13_indexes-bejaras-range-len-komboval.py",
+         "n": "40_fejezet13_indexes-bejaras-range-len-komboval.py",
+         "m": 138
+        },
+        {
+         "u": "9/programok/listak_haladoknak/40_fejezet13_tizmillio-kockadobas.py",
+         "n": "40_fejezet13_tizmillio-kockadobas.py",
+         "m": 279
+        },
+        {
+         "u": "9/programok/listak_haladoknak/41_fejezet13_indexes-bejaras-enumerate.py",
+         "n": "41_fejezet13_indexes-bejaras-enumerate.py",
+         "m": 139
+        },
+        {
+         "u": "9/programok/listak_haladoknak/41_fejezet13_ket-fej-egymasutan.py",
+         "n": "41_fejezet13_ket-fej-egymasutan.py",
+         "m": 432
+        }
+       ]
       }
      ]
     }
@@ -8074,7 +8883,29 @@ window.TANANYAG = {
           "link a tipusok.html oldalra"
          ]
         ]
-       }
+       },
+       "fo": [
+        {
+         "u": "9/goldi.zip",
+         "n": "goldi.zip",
+         "m": 3584329
+        },
+        {
+         "u": "9/goldi/kezdolap.txt",
+         "n": "kezdolap.txt",
+         "m": 849
+        },
+        {
+         "u": "9/goldi/tipusok.txt",
+         "n": "tipusok.txt",
+         "m": 842
+        },
+        {
+         "u": "9/goldi/kepek/goldi.jpg",
+         "n": "goldi.jpg",
+         "m": 202920
+        }
+       ]
       },
       {
        "f": "Írj számozott listát három lépéssel arról, hogyan készül a pirítós!",
@@ -8283,6 +9114,58 @@ window.TANANYAG = {
       {
        "f": "statikus oldal",
        "m": "mindig ugyanazzal a tartalommal elküldött, előre megírt weblap"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A goldi mappa",
+       "z": {
+        "u": "9/goldi.zip",
+        "n": "goldi.zip",
+        "m": 3584329
+       },
+       "l": [
+        {
+         "u": "9/goldi/css/goldi.css",
+         "n": "goldi.css",
+         "m": 7216
+        },
+        {
+         "u": "9/goldi/index.html",
+         "n": "index.html",
+         "m": 140
+        },
+        {
+         "u": "9/goldi/kepek/goldi.jpg",
+         "n": "goldi.jpg",
+         "m": 202920
+        },
+        {
+         "u": "9/goldi/kepek/kolyok.jpg",
+         "n": "kolyok.jpg",
+         "m": 96422
+        },
+        {
+         "u": "9/goldi/kepek/mancs.png",
+         "n": "mancs.png",
+         "m": 7639
+        },
+        {
+         "u": "9/goldi/kezdolap.txt",
+         "n": "kezdolap.txt",
+         "m": 849
+        },
+        {
+         "u": "9/goldi/tipusok.txt",
+         "n": "tipusok.txt",
+         "m": 842
+        },
+        {
+         "u": "9/goldi/videok/goldiseta.mp4",
+         "n": "goldiseta.mp4",
+         "m": 3277082
+        }
+       ]
       }
      ]
     },
@@ -8672,6 +9555,28 @@ window.TANANYAG = {
       {
        "f": "float",
        "m": "az elem balra vagy jobbra lebegtetése, a szöveg körbefolyja"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A goldi honlaphoz",
+       "z": {
+        "u": "9/goldi.zip",
+        "n": "goldi.zip",
+        "m": 3584329
+       },
+       "l": [
+        {
+         "u": "9/goldi/css/goldi.css",
+         "n": "goldi.css",
+         "m": 7216
+        },
+        {
+         "u": "9/goldi/kepek/mancs.png",
+         "n": "mancs.png",
+         "m": 7639
+        }
+       ]
       }
      ]
     },
@@ -9346,6 +10251,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "C3: `=B3-A3` → 6 éj. E3: `=C3*D3` → **48 000 Ft**."
         }
+       ],
+       "fo": [
+        {
+         "u": "9/tablazatkezeles/nyaralo.xlsx",
+         "n": "nyaralo.xlsx",
+         "m": 15880
+        }
        ]
       },
       {
@@ -9363,6 +10275,13 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Az Összesen sorba `=SZUM(B2:B4)`, jobbra másolva. A maximum 29 pont: **9.b** (10 + 10 + 9)."
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/tablazatkezeles/terem.xlsx",
+         "n": "terem.xlsx",
+         "m": 16012
         }
        ]
       },
@@ -9390,6 +10309,22 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "1000 · 1,2 = 1200, 1200 · 0,8 = **960 Ft**. A csökkenés már a nagyobb összegből számolódik!"
+        }
+       ]
+      },
+      {
+       "f": "A kereset.xlsx 2005-ig tartó lapján mennyivel, hány százalékkal nőtt az átlagbér az előző évhez, és hány százalékkal 2000-hez képest?",
+       "m": [
+        {
+         "t": "p",
+         "s": "C3: `=C2-B2`, C4: `=C2/B2-1`, C5: `=C2/$B$2-1`, mindet jobbra másolva. A 4. és 5. sor százalék formátumú. 2001-ben 15 908 Ft, azaz 18,2%. 2005-ben 12 823 Ft, 8,8%, 2000-hez képest pedig már **80,7%**. A `$B$2` rögzítése nélkül az 5. sor is az előző évhez hasonlítana."
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/tablazatkezeles/kereset.xlsx",
+         "n": "kereset.xlsx",
+         "m": 16268
         }
        ]
       }
@@ -9487,6 +10422,29 @@ window.TANANYAG = {
       {
        "f": "egyéni számformátum",
        "m": "saját megjelenítési kód, például 0\" km\""
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "9/tablazatkezeles/terem.xlsx",
+         "n": "terem.xlsx",
+         "m": 16012
+        },
+        {
+         "u": "9/tablazatkezeles/kereset.xlsx",
+         "n": "kereset.xlsx",
+         "m": 16268
+        },
+        {
+         "u": "9/tablazatkezeles/nyaralo.xlsx",
+         "n": "nyaralo.xlsx",
+         "m": 15880
+        }
+       ]
       }
      ]
     },
@@ -9611,6 +10569,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "Jelöld ki az első sort, majd Ctrl-lal Európa és Afrika sorát; vonal- vagy oszlopdiagram. 1990-ben még Európa volt nagyobb (721 és 630 millió), 1995-ben nagyon közel voltak (727 és 717), **2000-ben** már Afrika vezetett (811 és 726)."
         }
+       ],
+       "fo": [
+        {
+         "u": "9/tablazatkezeles/kontinensek.xlsx",
+         "n": "kontinensek.xlsx",
+         "m": 16555
+        }
        ]
       },
       {
@@ -9628,6 +10593,13 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Pontdiagram, tengelycím: év, illetve Ft. Lineáris trendvonal, előrejelzés 1 periódus. Az utolsó években a tényleges növekedés gyorsabb a lineárisnál, ezért a becslés a valóságnál **alacsonyabb** lesz."
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/tablazatkezeles/kereset.xlsx",
+         "n": "kereset.xlsx",
+         "m": 16268
         }
        ]
       },
@@ -9714,6 +10686,29 @@ window.TANANYAG = {
       {
        "f": "halmozott oszlopdiagram",
        "m": "az adatsorok egymásra rakva, az összeg is leolvasható"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "9/tablazatkezeles/kontinensek.xlsx",
+         "n": "kontinensek.xlsx",
+         "m": 16555
+        },
+        {
+         "u": "9/tablazatkezeles/kereset.xlsx",
+         "n": "kereset.xlsx",
+         "m": 16268
+        },
+        {
+         "u": "9/tablazatkezeles/terem.xlsx",
+         "n": "terem.xlsx",
+         "m": 16012
+        }
+       ]
       }
      ]
     },
@@ -9926,6 +10921,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "Lányok: `=DARABTELI(B2:B26;\"lány\")` → **13**, fiúk → **12**. Átlag: `=ÁTLAG(D2:D26)` → **4,08**. Hiányzás nélkül: `=DARABÜRES(E2:E26)` → **6**, mert náluk üres a cella."
         }
+       ],
+       "fo": [
+        {
+         "u": "9/tablazatkezeles/osztstat.xlsx",
+         "n": "osztstat.xlsx",
+         "m": 16613
+        }
        ]
       },
       {
@@ -9934,6 +10936,13 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "`=ÁTLAGHA(B2:B26;\"lány\";D2:D26)` → kb. **3,85**."
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/tablazatkezeles/osztstat.xlsx",
+         "n": "osztstat.xlsx",
+         "m": 16613
         }
        ]
       },
@@ -9953,6 +10962,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "H1: `=ÁTLAGHA(C2:C26;\"angol\";D2:D26)`, H2: ugyanez \"német\" feltétellel. H3: `=HA(H1>H2;\"Az angolosok\";\"A németesek\")&\" értek el jobb eredményt.\"`"
         }
+       ],
+       "fo": [
+        {
+         "u": "9/tablazatkezeles/osztstat.xlsx",
+         "n": "osztstat.xlsx",
+         "m": 16613
+        }
        ]
       },
       {
@@ -9961,6 +10977,61 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Segédoszlop: F2: `=HA(B2=\"fiú\";E2;\"\")`, lemásolva. Ezután `=ÁTLAG(F2:F26)`, mert az ÁTLAG a szöveget (az üreset is) kihagyja. Csapda: akinél a hiányzás cellája **üres**, annál a képlet 0-t ad, és ezt már beleszámolja!"
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/tablazatkezeles/osztstat.xlsx",
+         "n": "osztstat.xlsx",
+         "m": 16613
+        }
+       ]
+      },
+      {
+       "f": "Az account.xlsx dolgozóinak készíts felhasználónevet: a vezetéknév és az utónév első két betűje, meg a születési év utolsó két jegye!",
+       "m": [
+        {
+         "t": "p",
+         "s": "C2: `=BAL(A2;2)`, D2: `=SZÖVEG.KERES(\" \";A2)`, E2: `=KÖZÉP(A2;D2+1;2)`, F2: `=ÉV(B2)`, G2: `=C2&E2&SZÖVEG(MARADÉK(F2;100);\"00\")`. Füle Imre (1988): **FüIm88**. A SZÖVEG azért kell, mert a 2001-ben született Ügyet Lenkénél a maradék 1, és `ÜgLe1` lenne `ÜgLe01` helyett."
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/tablazatkezeles/account.xlsx",
+         "n": "account.xlsx",
+         "m": 16402
+        }
+       ]
+      },
+      {
+       "f": "Van-e az account.xlsx alapján két egyforma felhasználónév? Mit tennél?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Igen: két Har Mónika is 1995-ben született, mindkettő **HaMó95**. Felhasználónév csak egyedi lehet, ezért például sorszámot vagy a hónapot is hozzáfűzöd. Ellenőrzés: `=DARABTELI($G$2:$G$11;G2)>1`."
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/tablazatkezeles/account.xlsx",
+         "n": "account.xlsx",
+         "m": 16402
+        }
+       ]
+      },
+      {
+       "f": "A dolgozat.xlsx „Teljes osztály” lapján számíts jegyet a segédtáblából! Hány ötös lett, és mennyi az átlagpontszám?",
+       "m": [
+        {
+         "t": "p",
+         "s": "C2: `=HOL.VAN(B2;$G$4:$G$8)`, D2: `=INDEX($H$4:$H$8;C2)`. Ugyanez egy lépésben: `=FKERES(B2;$G$4:$H$8;2)`. **6 ötös**, 7 négyes, 5 hármas, 4 kettes, 3 egyes; az átlag **64 pont**."
+        }
+       ],
+       "fo": [
+        {
+         "u": "9/tablazatkezeles/dolgozat.xlsx",
+         "n": "dolgozat.xlsx",
+         "m": 17544
         }
        ]
       }
@@ -10050,6 +11121,29 @@ window.TANANYAG = {
       {
        "f": "segédtábla",
        "m": "a képlet által használt kiegészítő adatok, például ponthatárok"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "9/tablazatkezeles/account.xlsx",
+         "n": "account.xlsx",
+         "m": 16402
+        },
+        {
+         "u": "9/tablazatkezeles/dolgozat.xlsx",
+         "n": "dolgozat.xlsx",
+         "m": 17544
+        },
+        {
+         "u": "9/tablazatkezeles/osztstat.xlsx",
+         "n": "osztstat.xlsx",
+         "m": 16613
+        }
+       ]
       }
      ]
     },

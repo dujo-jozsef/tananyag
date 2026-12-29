@@ -176,6 +176,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "Élőfej: „Első oldal eltérő” és „Páros és páratlan eltérő” be. A páros élőfej balra, a páratlan jobbra zárt, mindkettő alsó szegéllyel."
         }
+       ],
+       "fo": [
+        {
+         "u": "11/szovegszerkesztes/ideg_alap.docx",
+         "n": "ideg_alap.docx",
+         "m": 1376922
+        }
        ]
       },
       {
@@ -283,6 +290,19 @@ window.TANANYAG = {
       {
        "f": "fattyúsor",
        "m": "a bekezdés utolsó sora, amely egyedül kerül a következő oldal tetejére"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "11/szovegszerkesztes/ideg_alap.docx",
+         "n": "ideg_alap.docx",
+         "m": 1376922
+        }
+       ]
       }
      ]
     },
@@ -492,6 +512,95 @@ window.TANANYAG = {
        "f": "körbefuttatás",
        "m": "annak beállítása, hogyan helyezkedjen el a szöveg a kép körül"
       }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "11/szovegszerkesztes/ideg_alap.docx",
+         "n": "ideg_alap.docx",
+         "m": 1376922
+        },
+        {
+         "u": "11/szovegszerkesztes/nyers.txt",
+         "n": "nyers.txt",
+         "m": 6528
+        }
+       ]
+      },
+      {
+       "c": "Képek a dokumentumhoz",
+       "z": null,
+       "l": [
+        {
+         "u": "11/szovegszerkesztes/2_11_16_fajdalomerzekeles_shutterstock_310968659.png",
+         "n": "2_11_16_fajdalomerzekeles_shutterstock_310968659.png",
+         "m": 259744
+        },
+        {
+         "u": "11/szovegszerkesztes/2_8_0_denrites_sejtek_shutterstock_762415555.jpg",
+         "n": "2_8_0_denrites_sejtek_shutterstock_762415555.jpg",
+         "m": 2691094
+        },
+        {
+         "u": "11/szovegszerkesztes/2_8_10_ioncsatornak_shutterstock_480412786.png",
+         "n": "2_8_10_ioncsatornak_shutterstock_480412786.png",
+         "m": 230445
+        },
+        {
+         "u": "11/szovegszerkesztes/2_8_1_idegsejt_felepites_shutterstock_646187581.png",
+         "n": "2_8_1_idegsejt_felepites_shutterstock_646187581.png",
+         "m": 162465
+        },
+        {
+         "u": "11/szovegszerkesztes/2_8_2_idegsejttipusok_shutterstock_1736824475.png",
+         "n": "2_8_2_idegsejttipusok_shutterstock_1736824475.png",
+         "m": 109359
+        },
+        {
+         "u": "11/szovegszerkesztes/2_8_6_jelfeldolgozas_shutterstock_1111851413.png",
+         "n": "2_8_6_jelfeldolgozas_shutterstock_1111851413.png",
+         "m": 245055
+        },
+        {
+         "u": "11/szovegszerkesztes/2_8_K_Ed_Sheeran_shutterstock_252887521_yakub88.jpg",
+         "n": "2_8_K_Ed_Sheeran_shutterstock_252887521_yakub88.jpg",
+         "m": 8158390
+        },
+        {
+         "u": "11/szovegszerkesztes/2_8_K_elefant_ember_shutterstock_685844026.jpg",
+         "n": "2_8_K_elefant_ember_shutterstock_685844026.jpg",
+         "m": 2566764
+        },
+        {
+         "u": "11/szovegszerkesztes/3.png",
+         "n": "3.png",
+         "m": 127626
+        },
+        {
+         "u": "11/szovegszerkesztes/7.png",
+         "n": "7.png",
+         "m": 266645
+        },
+        {
+         "u": "11/szovegszerkesztes/8.png",
+         "n": "8.png",
+         "m": 288702
+        },
+        {
+         "u": "11/szovegszerkesztes/Idegvegzodesek_tipusai.png",
+         "n": "Idegvegzodesek_tipusai.png",
+         "m": 98448
+        },
+        {
+         "u": "11/szovegszerkesztes/Ingerulet_tovabbitas.png",
+         "n": "Ingerulet_tovabbitas.png",
+         "m": 81777
+        }
+       ]
+      }
      ]
     },
     {
@@ -629,6 +738,18 @@ window.TANANYAG = {
          "t": "p",
          "s": "Véleményezés > Összehasonlítás > eredeti: ver1, módosított: ver2. A véleményezési ablaktáblán egyenként végigmész: ami jó, elfogadod, ami nem, elveted. Mented új néven."
         }
+       ],
+       "fo": [
+        {
+         "u": "11/szovegszerkesztes/erzekeles_ver1.docx",
+         "n": "erzekeles_ver1.docx",
+         "m": 122505
+        },
+        {
+         "u": "11/szovegszerkesztes/erzekeles_ver2.docx",
+         "n": "erzekeles_ver2.docx",
+         "m": 121282
+        }
        ]
       },
       {
@@ -646,6 +767,13 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Átnézem az összes módosítást (Minden korrektúra nézet). Korrektoronként szűrve egyenként döntök. Ahol ütköznek, a tartalmi érv dönt, nem az, ki volt az utolsó. A hiányzó stílust (Nyugalmi potenciál: Címsor 3) pótlom, a tartalomjegyzéket frissítem, a követést kikapcsolom, a megjegyzéseket törlöm."
+        }
+       ],
+       "fo": [
+        {
+         "u": "11/szovegszerkesztes/ideg_2pelda_forras.docx",
+         "n": "ideg_2pelda_forras.docx",
+         "m": 1157439
         }
        ]
       },
@@ -732,6 +860,29 @@ window.TANANYAG = {
       {
        "f": "konkurencia",
        "m": "ütközés, amikor többen egyszerre módosítják ugyanazt"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "11/szovegszerkesztes/ideg_2pelda_forras.docx",
+         "n": "ideg_2pelda_forras.docx",
+         "m": 1157439
+        },
+        {
+         "u": "11/szovegszerkesztes/erzekeles_ver1.docx",
+         "n": "erzekeles_ver1.docx",
+         "m": 122505
+        },
+        {
+         "u": "11/szovegszerkesztes/erzekeles_ver2.docx",
+         "n": "erzekeles_ver2.docx",
+         "m": 121282
+        }
+       ]
       }
      ]
     }
@@ -1149,6 +1300,30 @@ window.TANANYAG = {
        "f": "nem törhető szóköz",
        "m": "szóköznek látszó, külön kódú karakter, amelynél a sor nem törik"
       }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "11/tablazatkezeles/taborok.txt",
+         "n": "taborok.txt",
+         "m": 1391
+        }
+       ]
+      },
+      {
+       "c": "Kész megoldás: előbb próbáld meg egyedül!",
+       "z": null,
+       "l": [
+        {
+         "u": "11/tablazatkezeles/megoldas/Táborok_megoldás.xlsx",
+         "n": "Táborok_megoldás.xlsx",
+         "m": 13196
+        }
+       ]
+      }
      ]
     },
     {
@@ -1350,6 +1525,19 @@ window.TANANYAG = {
       {
        "f": "KEREK.FEL",
        "m": "mindig felfelé kerekítő függvény"
+      }
+     ],
+     "fo": [
+      {
+       "c": "Kész megoldás: előbb próbáld meg egyedül!",
+       "z": null,
+       "l": [
+        {
+         "u": "11/tablazatkezeles/megoldas/Vásárlási kedvezmény_megoldás.xlsx",
+         "n": "Vásárlási kedvezmény_megoldás.xlsx",
+         "m": 10686
+        }
+       ]
       }
      ]
     },
@@ -1587,6 +1775,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "**Tibor**, 84 kg, 48 s: 84 · 9,81 · 14,82 / 48 ≈ **254 W**."
         }
+       ],
+       "fo": [
+        {
+         "u": "11/tablazatkezeles/lepcsofutas.xlsx",
+         "n": "lepcsofutas.xlsx",
+         "m": 11570
+        }
        ]
       },
       {
@@ -1595,6 +1790,13 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "15 fiú átlaga kb. **53,1 s**, 15 lányé kb. **55,5 s**."
+        }
+       ],
+       "fo": [
+        {
+         "u": "11/tablazatkezeles/lepcsofutas.xlsx",
+         "n": "lepcsofutas.xlsx",
+         "m": 11570
         }
        ]
       },
@@ -1660,6 +1862,38 @@ window.TANANYAG = {
         ],
         "n": "Soronként n és a távolság."
        }
+      },
+      {
+       "f": "A diagram.xlsx Korfa lapjából készíts korfát! Mi a trükk, hogy a két nem sávja két irányba nézzen?",
+       "m": [
+        {
+         "t": "p",
+         "s": "A lapon sok népszámlálás adata van, előbb válassz egy évet! Halmozott sávdiagram kell, az egyik nem adatai negatív előjellel (segédoszlopban, `=-` és az eredeti cella). A tengely számformátuma `0;0`, így nem látszik mínuszjel, a sávok közötti térköz pedig 0–10%."
+        }
+       ],
+       "fo": [
+        {
+         "u": "11/tablazatkezeles/diagram.xlsx",
+         "n": "diagram.xlsx",
+         "m": 123468
+        }
+       ]
+      },
+      {
+       "f": "A haromszog.xlsx fájlban két befogóból számold ki az átfogót és a szögeket! Milyen függvények kellenek?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Átfogó: `=GYÖK(A2^2+B2^2)`. Szög: `=FOK(ARCTAN(A2/B2))`, a másik hegyesszög 90° mínusz ez az érték. Az a = 5, b = 12 sorban: c = **13**, a szögek 22,62° és 67,38°. A FOK nélkül radiánban kapnád a szöget."
+        }
+       ],
+       "fo": [
+        {
+         "u": "11/tablazatkezeles/haromszog.xlsx",
+         "n": "haromszog.xlsx",
+         "m": 18231
+        }
+       ]
       }
      ],
      "k": [
@@ -1752,6 +1986,55 @@ window.TANANYAG = {
       {
        "f": "célértékkeresés",
        "m": "a program megkeresi, milyen bemenetnél lesz a képlet a kívánt érték"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "11/tablazatkezeles/diagram.xlsx",
+         "n": "diagram.xlsx",
+         "m": 123468
+        },
+        {
+         "u": "11/tablazatkezeles/lepcsofutas.xlsx",
+         "n": "lepcsofutas.xlsx",
+         "m": 11570
+        },
+        {
+         "u": "11/tablazatkezeles/haromszog.xlsx",
+         "n": "haromszog.xlsx",
+         "m": 18231
+        }
+       ]
+      },
+      {
+       "c": "Kész megoldás: előbb próbáld meg egyedül!",
+       "z": null,
+       "l": [
+        {
+         "u": "11/tablazatkezeles/megoldas/Lakásállomány_megoldás.xlsx",
+         "n": "Lakásállomány_megoldás.xlsx",
+         "m": 20646
+        },
+        {
+         "u": "11/tablazatkezeles/megoldas/Árfolyam_megoldás.xlsx",
+         "n": "Árfolyam_megoldás.xlsx",
+         "m": 26569
+        },
+        {
+         "u": "11/tablazatkezeles/megoldas/Lépcsőfutás_megoldás.xlsx",
+         "n": "Lépcsőfutás_megoldás.xlsx",
+         "m": 13466
+        },
+        {
+         "u": "11/tablazatkezeles/megoldas/Háromszög_megoldás.xlsx",
+         "n": "Háromszög_megoldás.xlsx",
+         "m": 21463
+        }
+       ]
       }
      ]
     },
@@ -2080,6 +2363,19 @@ window.TANANYAG = {
        "f": "infláció",
        "m": "az árak általános emelkedése, a pénz vásárlóerejének csökkenése"
       }
+     ],
+     "fo": [
+      {
+       "c": "Kész megoldás: előbb próbáld meg egyedül!",
+       "z": null,
+       "l": [
+        {
+         "u": "11/tablazatkezeles/megoldas/Pénzügyi_megoldás.xlsx",
+         "n": "Pénzügyi_megoldás.xlsx",
+         "m": 16233
+        }
+       ]
+      }
      ]
     },
     {
@@ -2233,6 +2529,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "Autoszűrő: Tagozat = humán, Magyar ≥ 40 → **22** tanuló."
         }
+       ],
+       "fo": [
+        {
+         "u": "11/tablazatkezeles/felveteli.xlsx",
+         "n": "felveteli.xlsx",
+         "m": 20331
+        }
        ]
       },
       {
@@ -2242,6 +2545,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "**4** tanuló."
         }
+       ],
+       "fo": [
+        {
+         "u": "11/tablazatkezeles/felveteli.xlsx",
+         "n": "felveteli.xlsx",
+         "m": 20331
+        }
        ]
       },
       {
@@ -2250,6 +2560,13 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Jelöld ki az A2:J151 tartományt, képlet: `=$J2>=110`, majd kitöltőszín."
+        }
+       ],
+       "fo": [
+        {
+         "u": "11/tablazatkezeles/felveteli.xlsx",
+         "n": "felveteli.xlsx",
+         "m": 20331
         }
        ]
       },
@@ -2268,6 +2585,22 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "A1: 1 + 1 = 2, maradék 0: igaz. B1: 1 + 2 = 3: hamis. A2: 2 + 1 = 3: hamis. Tehát átlósan ismétlődik, ez a sakktábla."
+        }
+       ]
+      },
+      {
+       "f": "Nyisd meg a felveteli.xlsx fájlt, alakítsd táblázattá, és rendezd tagozat, azon belül csökkenő összpontszám szerint! Mi a lépések sorrendje?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Kattints az adatok közé, Ctrl + T (rovatfejek pipa). Adatok > Rendezés: 1. kulcs Tagozat, A–Z; Új szint: Összesen, a legnagyobbtól. Az eredeti sorrend név szerinti volt, így a Név oszlop A–Z rendezése visszaállítja."
+        }
+       ],
+       "fo": [
+        {
+         "u": "11/tablazatkezeles/felveteli.xlsx",
+         "n": "felveteli.xlsx",
+         "m": 20331
         }
        ]
       }
@@ -2345,6 +2678,30 @@ window.TANANYAG = {
       {
        "f": "panelek rögzítése",
        "m": "görgetéskor is látható sorok és oszlopok beállítása"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "11/tablazatkezeles/felveteli.xlsx",
+         "n": "felveteli.xlsx",
+         "m": 20331
+        }
+       ]
+      },
+      {
+       "c": "Kész megoldás: előbb próbáld meg egyedül!",
+       "z": null,
+       "l": [
+        {
+         "u": "11/tablazatkezeles/megoldas/Felvételi_megoldás.xlsx",
+         "n": "Felvételi_megoldás.xlsx",
+         "m": 117684
+        }
+       ]
       }
      ]
     },
@@ -2539,6 +2896,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "Sorok: Nyelv1, értékek: Név darabszáma. A legtöbb a **francia (34)**, utána spanyol (33), német (31)."
         }
+       ],
+       "fo": [
+        {
+         "u": "11/tablazatkezeles/felveteli.xlsx",
+         "n": "felveteli.xlsx",
+         "m": 20331
+        }
        ]
       },
       {
@@ -2547,6 +2911,13 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "`=DARABHATÖBB(D2:D151;\"reál\";G2:G151;\">=45\")`"
+        }
+       ],
+       "fo": [
+        {
+         "u": "11/tablazatkezeles/felveteli.xlsx",
+         "n": "felveteli.xlsx",
+         "m": 20331
         }
        ]
       },
@@ -2557,6 +2928,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "Sorok: Nyelv1, Oszlopok: Tagozat, Értékek: Kód darabszáma, **az oszlopösszeg százalékában**. Azért százalék, mert a tagozatok létszáma eltér (67, 38, 45): a puszta darabszám félrevezet."
         }
+       ],
+       "fo": [
+        {
+         "u": "11/tablazatkezeles/felveteli.xlsx",
+         "n": "felveteli.xlsx",
+         "m": 20331
+        }
        ]
       },
       {
@@ -2565,6 +2943,13 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Első kulcs: vármegye, második: járás. Aztán két részösszeg egymás után, a másodiknál a „Jelenlegi részösszegek lecserélése” kikapcsolva."
+        }
+       ],
+       "fo": [
+        {
+         "u": "11/tablazatkezeles/kir_mukodo_intezmenyek_2021_06_28.xlsx",
+         "n": "kir_mukodo_intezmenyek_2021_06_28.xlsx",
+         "m": 894725
         }
        ]
       }
@@ -2656,6 +3041,35 @@ window.TANANYAG = {
       {
        "f": "adatbázisfüggvény",
        "m": "feltételtáblával dolgozó függvény, például AB.SZUM"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "11/tablazatkezeles/felveteli.xlsx",
+         "n": "felveteli.xlsx",
+         "m": 20331
+        },
+        {
+         "u": "11/tablazatkezeles/kir_mukodo_intezmenyek_2021_06_28.xlsx",
+         "n": "kir_mukodo_intezmenyek_2021_06_28.xlsx",
+         "m": 894725
+        }
+       ]
+      },
+      {
+       "c": "Kész megoldás: előbb próbáld meg egyedül!",
+       "z": null,
+       "l": [
+        {
+         "u": "11/tablazatkezeles/megoldas/Felvételi_megoldás.xlsx",
+         "n": "Felvételi_megoldás.xlsx",
+         "m": 117684
+        }
+       ]
       }
      ]
     }
@@ -3412,6 +3826,27 @@ window.TANANYAG = {
         "m": "SELECT város.név, megye.név\nFROM város JOIN megye ON város.megyeazonosító = megye.azonosító\nWHERE város.név = 'Budapest';",
         "n": ""
        }
+      },
+      {
+       "f": "Importáld a város.txt és a megye.txt fájlt egy új adatbázisba! Mire figyelsz?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Kódolás UTF-8, elválasztó a tabulátor, és hogy az első sor már adat, tehát nincs mezőneveket tartalmazó fejléc. Az azonosító legyen elsődleges kulcs, a lélekszám egész, a terület valós szám. Végül beállítod a kapcsolatot: `város.megyeazonosító` → `megye.azonosító`. Ha elakadsz, a városok.accdb a kész változat."
+        }
+       ],
+       "fo": [
+        {
+         "u": "11/adatbazis/városok/megye.txt",
+         "n": "megye.txt",
+         "m": 365
+        },
+        {
+         "u": "11/adatbazis/városok/város.txt",
+         "n": "város.txt",
+         "m": 10777
+        }
+       ]
       }
      ],
      "k": [
@@ -3480,6 +3915,102 @@ window.TANANYAG = {
       {
        "f": "export",
        "m": "az adatok kiírása más programnak is olvasható fájlba"
+      }
+     ],
+     "fo": [
+      {
+       "c": "városok: táblák szövegfájlban, importáláshoz",
+       "z": null,
+       "l": [
+        {
+         "u": "11/adatbazis/városok/Magyarország városai - Wikipédia.htm",
+         "n": "Magyarország városai - Wikipédia.htm",
+         "m": 156898
+        },
+        {
+         "u": "11/adatbazis/városok/varosok.sql",
+         "n": "varosok.sql",
+         "m": 414
+        },
+        {
+         "u": "11/adatbazis/városok/varosok_export.sql",
+         "n": "varosok_export.sql",
+         "m": 15870
+        },
+        {
+         "u": "11/adatbazis/városok/megye.txt",
+         "n": "megye.txt",
+         "m": 365
+        },
+        {
+         "u": "11/adatbazis/városok/város.txt",
+         "n": "város.txt",
+         "m": 10777
+        }
+       ]
+      },
+      {
+       "c": "étkezés: táblák szövegfájlban, importáláshoz",
+       "z": null,
+       "l": [
+        {
+         "u": "11/adatbazis/étkezés/ebéd.txt",
+         "n": "ebéd.txt",
+         "m": 173464
+        },
+        {
+         "u": "11/adatbazis/étkezés/menü.txt",
+         "n": "menü.txt",
+         "m": 100
+        },
+        {
+         "u": "11/adatbazis/étkezés/vendég.txt",
+         "n": "vendég.txt",
+         "m": 9670
+        }
+       ]
+      },
+      {
+       "c": "javítás: táblák szövegfájlban, importáláshoz",
+       "z": null,
+       "l": [
+        {
+         "u": "11/adatbazis/javítás/munka.txt",
+         "n": "munka.txt",
+         "m": 55510
+        },
+        {
+         "u": "11/adatbazis/javítás/típus.txt",
+         "n": "típus.txt",
+         "m": 114
+        },
+        {
+         "u": "11/adatbazis/javítás/ügyfél.txt",
+         "n": "ügyfél.txt",
+         "m": 10308
+        }
+       ]
+      },
+      {
+       "c": "Adatbázis Accesshez",
+       "z": null,
+       "l": [
+        {
+         "u": "11/adatbazis/városok.accdb",
+         "n": "városok.accdb",
+         "m": 458752
+        },
+        {
+         "u": "11/adatbazis/étkezés.accdb",
+         "n": "étkezés.accdb",
+         "m": 741376
+        },
+        {
+         "u": "11/adatbazis/javítás.accdb",
+         "n": "javítás.accdb",
+         "m": 626688
+        }
+       ]
       }
      ]
     }
@@ -3827,6 +4358,19 @@ window.TANANYAG = {
       {
        "f": "tervezőrács",
        "m": "az Access felülete, ahol táblázatosan adod meg a mezőket és feltételeket"
+      }
+     ],
+     "fo": [
+      {
+       "c": "Adatbázis Accesshez",
+       "z": null,
+       "l": [
+        {
+         "u": "11/adatbazis/városok.accdb",
+         "n": "városok.accdb",
+         "m": 458752
+        }
+       ]
       }
      ]
     },
@@ -4231,6 +4775,24 @@ window.TANANYAG = {
        "f": "mintaillesztés",
        "m": "szöveg vizsgálata helyettesítő karaktereket tartalmazó mintával"
       }
+     ],
+     "fo": [
+      {
+       "c": "Adatbázis Accesshez",
+       "z": null,
+       "l": [
+        {
+         "u": "11/adatbazis/étkezés.accdb",
+         "n": "étkezés.accdb",
+         "m": 741376
+        },
+        {
+         "u": "11/adatbazis/javítás.accdb",
+         "n": "javítás.accdb",
+         "m": 626688
+        }
+       ]
+      }
      ]
     },
     {
@@ -4587,6 +5149,29 @@ window.TANANYAG = {
       {
        "f": "tábla-álnév",
        "m": "az AS szóval adott második név, ha egy tábla többször szerepel"
+      }
+     ],
+     "fo": [
+      {
+       "c": "Adatbázis Accesshez",
+       "z": null,
+       "l": [
+        {
+         "u": "11/adatbazis/városok.accdb",
+         "n": "városok.accdb",
+         "m": 458752
+        },
+        {
+         "u": "11/adatbazis/étkezés.accdb",
+         "n": "étkezés.accdb",
+         "m": 741376
+        },
+        {
+         "u": "11/adatbazis/javítás.accdb",
+         "n": "javítás.accdb",
+         "m": 626688
+        }
+       ]
       }
      ]
     },
@@ -5008,6 +5593,29 @@ window.TANANYAG = {
       {
        "f": "lebegőpontos pontatlanság",
        "m": "a törtek kettes számrendszerbeli, véges tárolásából adódó apró eltérés"
+      }
+     ],
+     "fo": [
+      {
+       "c": "Adatbázis Accesshez",
+       "z": null,
+       "l": [
+        {
+         "u": "11/adatbazis/városok.accdb",
+         "n": "városok.accdb",
+         "m": 458752
+        },
+        {
+         "u": "11/adatbazis/étkezés.accdb",
+         "n": "étkezés.accdb",
+         "m": 741376
+        },
+        {
+         "u": "11/adatbazis/javítás.accdb",
+         "n": "javítás.accdb",
+         "m": 626688
+        }
+       ]
       }
      ]
     },
@@ -5457,6 +6065,29 @@ window.TANANYAG = {
        "f": "komplementer halmaz",
        "m": "az alaphalmaz azon elemei, amelyek nincsenek a részhalmazban"
       }
+     ],
+     "fo": [
+      {
+       "c": "Adatbázis Accesshez",
+       "z": null,
+       "l": [
+        {
+         "u": "11/adatbazis/városok.accdb",
+         "n": "városok.accdb",
+         "m": 458752
+        },
+        {
+         "u": "11/adatbazis/étkezés.accdb",
+         "n": "étkezés.accdb",
+         "m": 741376
+        },
+        {
+         "u": "11/adatbazis/javítás.accdb",
+         "n": "javítás.accdb",
+         "m": 626688
+        }
+       ]
+      }
      ]
     },
     {
@@ -5800,6 +6431,24 @@ window.TANANYAG = {
       {
        "f": "beviteli maszk",
        "m": "előre megadott minta, amely szerint a mező kitölthető"
+      }
+     ],
+     "fo": [
+      {
+       "c": "Adatbázis Accesshez",
+       "z": null,
+       "l": [
+        {
+         "u": "11/adatbazis/étkezés.accdb",
+         "n": "étkezés.accdb",
+         "m": 741376
+        },
+        {
+         "u": "11/adatbazis/javítás.accdb",
+         "n": "javítás.accdb",
+         "m": 626688
+        }
+       ]
       }
      ]
     }
@@ -8806,6 +9455,358 @@ window.TANANYAG = {
        "f": "eljárás",
        "m": "visszatérési érték nélküli, önálló programrész"
       }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai (1. rész)",
+       "z": {
+        "u": "11/programok/01_lecke.zip",
+        "n": "01_lecke.zip",
+        "m": 1595
+       },
+       "l": [
+        {
+         "u": "11/programok/01_lecke/01_01_iden_is_lesz_programozas.py",
+         "n": "01_01_iden_is_lesz_programozas.py",
+         "m": 94
+        },
+        {
+         "u": "11/programok/01_lecke/01_02_iden_is_lesz_programozas.py",
+         "n": "01_02_iden_is_lesz_programozas.py",
+         "m": 296
+        },
+        {
+         "u": "11/programok/01_lecke/01_03_cicakutya.py",
+         "n": "01_03_cicakutya.py",
+         "m": 239
+        },
+        {
+         "u": "11/programok/01_lecke/01_04_cincin.py",
+         "n": "01_04_cincin.py",
+         "m": 217
+        },
+        {
+         "u": "11/programok/01_lecke/01_05_harminceves_haboru.py",
+         "n": "01_05_harminceves_haboru.py",
+         "m": 440
+        }
+       ]
+      },
+      {
+       "c": "A könyv programjai (2. rész)",
+       "z": {
+        "u": "11/programok/02_lecke.zip",
+        "n": "02_lecke.zip",
+        "m": 2931
+       },
+       "l": [
+        {
+         "u": "11/programok/02_lecke/02_01_ferenc_jozsef_szokoev.py",
+         "n": "02_01_ferenc_jozsef_szokoev.py",
+         "m": 178
+        },
+        {
+         "u": "11/programok/02_lecke/02_02_lista_es_karakterlanc.py",
+         "n": "02_02_lista_es_karakterlanc.py",
+         "m": 262
+        },
+        {
+         "u": "11/programok/02_lecke/02_03_malacok.py",
+         "n": "02_03_malacok.py",
+         "m": 333
+        },
+        {
+         "u": "11/programok/02_lecke/02_04_debora.py",
+         "n": "02_04_debora.py",
+         "m": 323
+        },
+        {
+         "u": "11/programok/02_lecke/02_05_kedvencek.py",
+         "n": "02_05_kedvencek.py",
+         "m": 620
+        },
+        {
+         "u": "11/programok/02_lecke/02_06_kedvencek2.py",
+         "n": "02_06_kedvencek2.py",
+         "m": 1063
+        },
+        {
+         "u": "11/programok/02_lecke/02_07_kedvencek3.py",
+         "n": "02_07_kedvencek3.py",
+         "m": 1182
+        }
+       ]
+      },
+      {
+       "c": "Programelemző gyakorlatok: értsd meg, aztán alakítsd át",
+       "z": {
+        "u": "11/programok/programelemzo_gyakorlatok.zip",
+        "n": "programelemzo_gyakorlatok.zip",
+        "m": 29155
+       },
+       "l": [
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/algoritmus_atkodolas.py",
+         "n": "algoritmus_atkodolas.py",
+         "m": 2319
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/aruhazak_bevetelei.txt",
+         "n": "aruhazak_bevetelei.txt",
+         "m": 191
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/aruhazakbevetelei.py",
+         "n": "aruhazakbevetelei.py",
+         "m": 821
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/atlagbol_osztalyzat.py",
+         "n": "atlagbol_osztalyzat.py",
+         "m": 824
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/atlagfelett.py",
+         "n": "atlagfelett.py",
+         "m": 713
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/belepes.py",
+         "n": "belepes.py",
+         "m": 932
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/bevetelek.py",
+         "n": "bevetelek.py",
+         "m": 572
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/bevetelek.txt",
+         "n": "bevetelek.txt",
+         "m": 98
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/csoportositas.py",
+         "n": "csoportositas.py",
+         "m": 831
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/dechexatalakitas.py",
+         "n": "dechexatalakitas.py",
+         "m": 787
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/dontosok.py",
+         "n": "dontosok.py",
+         "m": 782
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/egyszerurendezes.py",
+         "n": "egyszerurendezes.py",
+         "m": 498
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/eredmenyek_1.txt",
+         "n": "eredmenyek_1.txt",
+         "m": 390
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/eredmenyek_2.txt",
+         "n": "eredmenyek_2.txt",
+         "m": 373
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/eredmenyekolvasasa.py",
+         "n": "eredmenyekolvasasa.py",
+         "m": 588
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/fuggvenyekadatok.py",
+         "n": "fuggvenyekadatok.py",
+         "m": 912
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/gombok.py",
+         "n": "gombok.py",
+         "m": 1186
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/havi_bevetel_kiadas.txt",
+         "n": "havi_bevetel_kiadas.txt",
+         "m": 473
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/havi_bevetelek.txt",
+         "n": "havi_bevetelek.txt",
+         "m": 263
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/kapcsolatok.py",
+         "n": "kapcsolatok.py",
+         "m": 902
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/ketaruhaz.py",
+         "n": "ketaruhaz.py",
+         "m": 1143
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/kozoslista.py",
+         "n": "kozoslista.py",
+         "m": 1216
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/legnagyobbvasarlas.py",
+         "n": "legnagyobbvasarlas.py",
+         "m": 684
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/lezaras.py",
+         "n": "lezaras.py",
+         "m": 995
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/lezaras_2.py",
+         "n": "lezaras_2.py",
+         "m": 1190
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/lottoszamok.py",
+         "n": "lottoszamok.py",
+         "m": 872
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/magyar.py",
+         "n": "magyar.py",
+         "m": 135
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/matek_jegyek.txt",
+         "n": "matek_jegyek.txt",
+         "m": 559
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/matek_jegyek_1.txt",
+         "n": "matek_jegyek_1.txt",
+         "m": 559
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/menu11.py",
+         "n": "menu11.py",
+         "m": 879
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/mukodoaruhazak.py",
+         "n": "mukodoaruhazak.py",
+         "m": 814
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/naploellenorzes.py",
+         "n": "naploellenorzes.py",
+         "m": 885
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/nettobrutto.py",
+         "n": "nettobrutto.py",
+         "m": 788
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/nevek.py",
+         "n": "nevek.py",
+         "m": 2532
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/nevesprogram.py",
+         "n": "nevesprogram.py",
+         "m": 1011
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/nocsokken.py",
+         "n": "nocsokken.py",
+         "m": 819
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/nyereseg.py",
+         "n": "nyereseg.py",
+         "m": 1157
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/szamologep.py",
+         "n": "szamologep.py",
+         "m": 589
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/szorzotabla.py",
+         "n": "szorzotabla.py",
+         "m": 425
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/szotarakrendezese.py",
+         "n": "szotarakrendezese.py",
+         "m": 940
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/tanulok.py",
+         "n": "tanulok.py",
+         "m": 669
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/tanulok.txt",
+         "n": "tanulok.txt",
+         "m": 355
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/tanulokkora.py",
+         "n": "tanulokkora.py",
+         "m": 879
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/telefonkonyv.py",
+         "n": "telefonkonyv.py",
+         "m": 709
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/telefonkonyv.txt",
+         "n": "telefonkonyv.txt",
+         "m": 623
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/tobbnyelvuen.py",
+         "n": "tobbnyelvuen.py",
+         "m": 388
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/valogatas.py",
+         "n": "valogatas.py",
+         "m": 890
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/vasarlasok.txt",
+         "n": "vasarlasok.txt",
+         "m": 1021
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/vasarlasok_1.txt",
+         "n": "vasarlasok_1.txt",
+         "m": 1024
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/vasarlok_a.txt",
+         "n": "vasarlok_a.txt",
+         "m": 229
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/vasarlok_b.txt",
+         "n": "vasarlok_b.txt",
+         "m": 256
+        },
+        {
+         "u": "11/programok/programelemzo_gyakorlatok/versenyeredmenyek.py",
+         "n": "versenyeredmenyek.py",
+         "m": 742
+        }
+       ]
+      }
      ]
     },
     {
@@ -9358,6 +10359,98 @@ window.TANANYAG = {
        "f": "szomszédos elemek vizsgálata",
        "m": "a lista h[i] és h[i-1] elemének összevetése"
       }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "11/programok/03_lecke.zip",
+        "n": "03_lecke.zip",
+        "m": 5989
+       },
+       "l": [
+        {
+         "u": "11/programok/03_lecke/03_01_ev_hossza.py",
+         "n": "03_01_ev_hossza.py",
+         "m": 291
+        },
+        {
+         "u": "11/programok/03_lecke/03_02_van28.py",
+         "n": "03_02_van28.py",
+         "m": 1549
+        },
+        {
+         "u": "11/programok/03_lecke/03_03_hanyadik_a_28.py",
+         "n": "03_03_hanyadik_a_28.py",
+         "m": 740
+        },
+        {
+         "u": "11/programok/03_lecke/03_04_kereses.py",
+         "n": "03_04_kereses.py",
+         "m": 1250
+        },
+        {
+         "u": "11/programok/03_lecke/03_05_hany_30.py",
+         "n": "03_05_hany_30.py",
+         "m": 341
+        },
+        {
+         "u": "11/programok/03_lecke/03_06_min.py",
+         "n": "03_06_min.py",
+         "m": 403
+        },
+        {
+         "u": "11/programok/03_lecke/03_07_kerdes01.py",
+         "n": "03_07_kerdes01.py",
+         "m": 185
+        },
+        {
+         "u": "11/programok/03_lecke/03_08_kerdes02.py",
+         "n": "03_08_kerdes02.py",
+         "m": 293
+        },
+        {
+         "u": "11/programok/03_lecke/03_09_kerdes03.py",
+         "n": "03_09_kerdes03.py",
+         "m": 192
+        },
+        {
+         "u": "11/programok/03_lecke/03_10_kerdes04.py",
+         "n": "03_10_kerdes04.py",
+         "m": 173
+        },
+        {
+         "u": "11/programok/03_lecke/03_11_kerdes05.py",
+         "n": "03_11_kerdes05.py",
+         "m": 220
+        },
+        {
+         "u": "11/programok/03_lecke/03_12_kerdes06.py",
+         "n": "03_12_kerdes06.py",
+         "m": 568
+        },
+        {
+         "u": "11/programok/03_lecke/03_13_kerdes07.py",
+         "n": "03_13_kerdes07.py",
+         "m": 556
+        },
+        {
+         "u": "11/programok/03_lecke/03_14_kerdes08.py",
+         "n": "03_14_kerdes08.py",
+         "m": 291
+        },
+        {
+         "u": "11/programok/03_lecke/03_15_kerdes09.py",
+         "n": "03_15_kerdes09.py",
+         "m": 519
+        },
+        {
+         "u": "11/programok/03_lecke/03_16_kerdes10.py",
+         "n": "03_16_kerdes10.py",
+         "m": 564
+        }
+       ]
+      }
      ]
     },
     {
@@ -9665,6 +10758,88 @@ window.TANANYAG = {
        "f": "kétdimenziós lista",
        "m": "listákból álló lista, sorokkal és oszlopokkal"
       }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "11/programok/04_lecke.zip",
+        "n": "04_lecke.zip",
+        "m": 5760
+       },
+       "l": [
+        {
+         "u": "11/programok/04_lecke/04_01_hanyhianyzas.py",
+         "n": "04_01_hanyhianyzas.py",
+         "m": 610
+        },
+        {
+         "u": "11/programok/04_lecke/04_02_hianyzasmentes_het.py",
+         "n": "04_02_hianyzasmentes_het.py",
+         "m": 629
+        },
+        {
+         "u": "11/programok/04_lecke/04_03_otnel_kevesebb.py",
+         "n": "04_03_otnel_kevesebb.py",
+         "m": 663
+        },
+        {
+         "u": "11/programok/04_lecke/04_04_meyik_heten_legtobb_hianyzas.py",
+         "n": "04_04_meyik_heten_legtobb_hianyzas.py",
+         "m": 411
+        },
+        {
+         "u": "11/programok/04_lecke/04_05_melyik_heten_egyetlen_hianyzas.py",
+         "n": "04_05_melyik_heten_egyetlen_hianyzas.py",
+         "m": 364
+        },
+        {
+         "u": "11/programok/04_lecke/04_06_hetfo_kedd.py",
+         "n": "04_06_hetfo_kedd.py",
+         "m": 525
+        },
+        {
+         "u": "11/programok/04_lecke/04_07_hany_kutya_a_heten.py",
+         "n": "04_07_hany_kutya_a_heten.py",
+         "m": 274
+        },
+        {
+         "u": "11/programok/04_lecke/04_07_hany_kuyta_a_heten.py",
+         "n": "04_07_hany_kuyta_a_heten.py",
+         "m": 274
+        },
+        {
+         "u": "11/programok/04_lecke/04_08_legalabb_tiz.py",
+         "n": "04_08_legalabb_tiz.py",
+         "m": 314
+        },
+        {
+         "u": "11/programok/04_lecke/04_09_legkevesebb.py",
+         "n": "04_09_legkevesebb.py",
+         "m": 431
+        },
+        {
+         "u": "11/programok/04_lecke/04_10_bukk_csucsai.py",
+         "n": "04_10_bukk_csucsai.py",
+         "m": 790
+        },
+        {
+         "u": "11/programok/04_lecke/04_11_matra_atlag.py",
+         "n": "04_11_matra_atlag.py",
+         "m": 978
+        },
+        {
+         "u": "11/programok/04_lecke/04_12_bukk_legmagasabb.py",
+         "n": "04_12_bukk_legmagasabb.py",
+         "m": 937
+        },
+        {
+         "u": "11/programok/04_lecke/04_13_ezernel_tobb.py",
+         "n": "04_13_ezernel_tobb.py",
+         "m": 773
+        }
+       ]
+      }
      ]
     },
     {
@@ -9929,7 +11104,14 @@ window.TANANYAG = {
           ]
          }
         ]
-       }
+       },
+       "fo": [
+        {
+         "u": "11/programok/05_lecke/allatok.txt",
+         "n": "allatok.txt",
+         "m": 248
+        }
+       ]
       },
       {
        "f": "Miért ad hibát a `kor = sor[2]; print(kor + 1)`, ha a sor a split() eredménye?",
@@ -10029,6 +11211,63 @@ window.TANANYAG = {
       {
        "f": "karakterkódolás",
        "m": "szabály arra, melyik karaktert milyen szám jelöli; a mai szabvány az UTF-8"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "11/programok/05_lecke.zip",
+        "n": "05_lecke.zip",
+        "m": 2783
+       },
+       "l": [
+        {
+         "u": "11/programok/05_lecke/05_01_beolvas_es_kiir.py",
+         "n": "05_01_beolvas_es_kiir.py",
+         "m": 120
+        },
+        {
+         "u": "11/programok/05_lecke/05_02_beolvas_es_tarol.py",
+         "n": "05_02_beolvas_es_tarol.py",
+         "m": 209
+        },
+        {
+         "u": "11/programok/05_lecke/05_03beolvas_es_tarol2.py",
+         "n": "05_03beolvas_es_tarol2.py",
+         "m": 208
+        },
+        {
+         "u": "11/programok/05_lecke/05_04_lista_a_mondatbol.py",
+         "n": "05_04_lista_a_mondatbol.py",
+         "m": 189
+        },
+        {
+         "u": "11/programok/05_lecke/05_05_beolvas_es_tarol3.py",
+         "n": "05_05_beolvas_es_tarol3.py",
+         "m": 190
+        },
+        {
+         "u": "11/programok/05_lecke/05_06_allatok_szotarban.py",
+         "n": "05_06_allatok_szotarban.py",
+         "m": 280
+        },
+        {
+         "u": "11/programok/05_lecke/05_07_legoregebb_allat.py",
+         "n": "05_07_legoregebb_allat.py",
+         "m": 450
+        },
+        {
+         "u": "11/programok/05_lecke/05_08_legoregebb_irassal.py",
+         "n": "05_08_legoregebb_irassal.py",
+         "m": 518
+        },
+        {
+         "u": "11/programok/05_lecke/allatok.txt",
+         "n": "allatok.txt",
+         "m": 248
+        }
+       ]
       }
      ]
     },
@@ -10186,7 +11425,14 @@ window.TANANYAG = {
          }
         ],
         "n": "A „fel”, „le”, „szint” szavakat használd!"
-       }
+       },
+       "fo": [
+        {
+         "u": "11/programok/07_lecke/tura.txt",
+         "n": "tura.txt",
+         "m": 441
+        }
+       ]
       },
       {
        "f": "Írj eszperente-fordítót: minden magánhangzóból e legyen!",
@@ -10514,6 +11760,148 @@ window.TANANYAG = {
        "f": "map",
        "m": "a megadott függvényt a sorozat minden elemére lefuttató függvény"
       }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai (1. rész)",
+       "z": {
+        "u": "11/programok/06_lecke.zip",
+        "n": "06_lecke.zip",
+        "m": 2481
+       },
+       "l": [
+        {
+         "u": "11/programok/06_lecke/06_01_szamma_alakitas.py",
+         "n": "06_01_szamma_alakitas.py",
+         "m": 561
+        },
+        {
+         "u": "11/programok/06_lecke/06_02_pelda01.py",
+         "n": "06_02_pelda01.py",
+         "m": 288
+        },
+        {
+         "u": "11/programok/06_lecke/06_03_pelda02.py",
+         "n": "06_03_pelda02.py",
+         "m": 328
+        },
+        {
+         "u": "11/programok/06_lecke/06_04_pelda03.py",
+         "n": "06_04_pelda03.py",
+         "m": 534
+        },
+        {
+         "u": "11/programok/06_lecke/06_05_pelda04.py",
+         "n": "06_05_pelda04.py",
+         "m": 479
+        },
+        {
+         "u": "11/programok/06_lecke/06_06_pelda05.py",
+         "n": "06_06_pelda05.py",
+         "m": 388
+        },
+        {
+         "u": "11/programok/06_lecke/allatok.txt",
+         "n": "allatok.txt",
+         "m": 248
+        }
+       ]
+      },
+      {
+       "c": "A könyv programjai (2. rész)",
+       "z": {
+        "u": "11/programok/07_lecke.zip",
+        "n": "07_lecke.zip",
+        "m": 2826
+       },
+       "l": [
+        {
+         "u": "11/programok/07_lecke/07_01_szintmeres.py",
+         "n": "07_01_szintmeres.py",
+         "m": 478
+        },
+        {
+         "u": "11/programok/07_lecke/07_02_szintmeres2.py",
+         "n": "07_02_szintmeres2.py",
+         "m": 503
+        },
+        {
+         "u": "11/programok/07_lecke/07_03_eszperente.py",
+         "n": "07_03_eszperente.py",
+         "m": 353
+        },
+        {
+         "u": "11/programok/07_lecke/07_04_eszperente2.py",
+         "n": "07_04_eszperente2.py",
+         "m": 456
+        },
+        {
+         "u": "11/programok/07_lecke/07_05_kutyamacska.py",
+         "n": "07_05_kutyamacska.py",
+         "m": 539
+        },
+        {
+         "u": "11/programok/07_lecke/07_06_tojasrakok.py",
+         "n": "07_06_tojasrakok.py",
+         "m": 464
+        },
+        {
+         "u": "11/programok/07_lecke/allatok.txt",
+         "n": "allatok.txt",
+         "m": 248
+        },
+        {
+         "u": "11/programok/07_lecke/tura.txt",
+         "n": "tura.txt",
+         "m": 441
+        }
+       ]
+      },
+      {
+       "c": "A könyv programjai (3. rész)",
+       "z": {
+        "u": "11/programok/08_lecke.zip",
+        "n": "08_lecke.zip",
+        "m": 2792
+       },
+       "l": [
+        {
+         "u": "11/programok/08_lecke/08_01_orwell.py",
+         "n": "08_01_orwell.py",
+         "m": 492
+        },
+        {
+         "u": "11/programok/08_lecke/08_02_orwell2.py",
+         "n": "08_02_orwell2.py",
+         "m": 787
+        },
+        {
+         "u": "11/programok/08_lecke/08_03_kormanyos.py",
+         "n": "08_03_kormanyos.py",
+         "m": 714
+        },
+        {
+         "u": "11/programok/08_lecke/08_04_tavirat.py",
+         "n": "08_04_tavirat.py",
+         "m": 1162
+        },
+        {
+         "u": "11/programok/08_lecke/08_05_tavirat2.py",
+         "n": "08_05_tavirat2.py",
+         "m": 644
+        },
+        {
+         "u": "11/programok/08_lecke/allatok.txt",
+         "n": "allatok.txt",
+         "m": 248
+        },
+        {
+         "u": "11/programok/08_lecke/hajonaplo.txt",
+         "n": "hajonaplo.txt",
+         "m": 56
+        }
+       ]
+      }
      ]
     },
     {
@@ -10761,7 +12149,14 @@ window.TANANYAG = {
          }
         ],
         "n": "A kész fájlok tartalmát a gép a program után mutatja."
-       }
+       },
+       "fo": [
+        {
+         "u": "11/programok/09_lecke/kutya.txt",
+         "n": "kutya.txt",
+         "m": 15
+        }
+       ]
       }
      ],
      "k": [
@@ -10816,6 +12211,73 @@ window.TANANYAG = {
       {
        "f": "get",
        "m": "a szótár kulcsához tartozó értéket, hiányzó kulcsnál az alapértéket adó tagfüggvény"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "11/programok/09_lecke.zip",
+        "n": "09_lecke.zip",
+        "m": 2607
+       },
+       "l": [
+        {
+         "u": "11/programok/09_lecke/09_01_mindent_bele.py",
+         "n": "09_01_mindent_bele.py",
+         "m": 3421
+        },
+        {
+         "u": "11/programok/09_lecke/allatok.txt",
+         "n": "allatok.txt",
+         "m": 248
+        },
+        {
+         "u": "11/programok/09_lecke/birka.txt",
+         "n": "birka.txt",
+         "m": 14
+        },
+        {
+         "u": "11/programok/09_lecke/kacsa.txt",
+         "n": "kacsa.txt",
+         "m": 16
+        },
+        {
+         "u": "11/programok/09_lecke/kakas.txt",
+         "n": "kakas.txt",
+         "m": 9
+        },
+        {
+         "u": "11/programok/09_lecke/kecske.txt",
+         "n": "kecske.txt",
+         "m": 11
+        },
+        {
+         "u": "11/programok/09_lecke/kutya.txt",
+         "n": "kutya.txt",
+         "m": 15
+        },
+        {
+         "u": "11/programok/09_lecke/liba.txt",
+         "n": "liba.txt",
+         "m": 8
+        },
+        {
+         "u": "11/programok/09_lecke/macska.txt",
+         "n": "macska.txt",
+         "m": 16
+        },
+        {
+         "u": "11/programok/09_lecke/malac.txt",
+         "n": "malac.txt",
+         "m": 20
+        },
+        {
+         "u": "11/programok/09_lecke/szarvasmarha.txt",
+         "n": "szarvasmarha.txt",
+         "m": 11
+        }
+       ]
       }
      ]
     },
@@ -11177,6 +12639,78 @@ window.TANANYAG = {
       {
        "f": "többszintű rendezés",
        "m": "egyezés esetén további szempont dönt a sorrendről"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai (1. rész)",
+       "z": {
+        "u": "11/programok/10_lecke.zip",
+        "n": "10_lecke.zip",
+        "m": 2161
+       },
+       "l": [
+        {
+         "u": "11/programok/10_lecke/10_01_egyszeru_cseres_rendezes.py",
+         "n": "10_01_egyszeru_cseres_rendezes.py",
+         "m": 487
+        },
+        {
+         "u": "11/programok/10_lecke/10_02_sorted_es_sort.py",
+         "n": "10_02_sorted_es_sort.py",
+         "m": 252
+        },
+        {
+         "u": "11/programok/10_lecke/10_03_nagybetuk_es_kisbetuk_sorrendje.py",
+         "n": "10_03_nagybetuk_es_kisbetuk_sorrendje.py",
+         "m": 92
+        },
+        {
+         "u": "11/programok/10_lecke/10_04_rendezett_allatok.py",
+         "n": "10_04_rendezett_allatok.py",
+         "m": 740
+        },
+        {
+         "u": "11/programok/10_lecke/10_05_rendezett_allatok2.py",
+         "n": "10_05_rendezett_allatok2.py",
+         "m": 600
+        },
+        {
+         "u": "11/programok/10_lecke/allatok.txt",
+         "n": "allatok.txt",
+         "m": 248
+        }
+       ]
+      },
+      {
+       "c": "A könyv programjai (2. rész)",
+       "z": {
+        "u": "11/programok/11_lecke.zip",
+        "n": "11_lecke.zip",
+        "m": 1781
+       },
+       "l": [
+        {
+         "u": "11/programok/11_lecke/11_01_atszallas.py",
+         "n": "11_01_atszallas.py",
+         "m": 661
+        },
+        {
+         "u": "11/programok/11_lecke/11_02_atszallas2.py",
+         "n": "11_02_atszallas2.py",
+         "m": 515
+        },
+        {
+         "u": "11/programok/11_lecke/11_03_kozos_szavak.py",
+         "n": "11_03_kozos_szavak.py",
+         "m": 561
+        },
+        {
+         "u": "11/programok/11_lecke/11_04_kozos_szavak2.py",
+         "n": "11_04_kozos_szavak2.py",
+         "m": 567
+        }
+       ]
       }
      ]
     },
@@ -11705,7 +13239,14 @@ window.TANANYAG = {
           "hiv": "_a = Állat('Bodri', 'kutya', 3)\nprint(_a.név, _a.faj, _a.kor)"
          }
         ]
-       }
+       },
+       "fo": [
+        {
+         "u": "11/programok/13_lecke/allatok.txt",
+         "n": "allatok.txt",
+         "m": 248
+        }
+       ]
       },
       {
        "f": "Macskák csatája: az legyen a „kisebb”, akinek kisebb a tapasztalata! Írd meg az `__init__(név, tapasztalat)` és a `__lt__` tagfüggvényt!",
@@ -11842,6 +13383,59 @@ window.TANANYAG = {
       {
        "f": "példányosítás",
        "m": "objektum létrehozása osztályból"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai (1. rész)",
+       "z": {
+        "u": "11/programok/13_lecke.zip",
+        "n": "13_lecke.zip",
+        "m": 2104
+       },
+       "l": [
+        {
+         "u": "11/programok/13_lecke/13_01_osztalyok01.py",
+         "n": "13_01_osztalyok01.py",
+         "m": 385
+        },
+        {
+         "u": "11/programok/13_lecke/13_02_osztalyok02.py",
+         "n": "13_02_osztalyok02.py",
+         "m": 385
+        },
+        {
+         "u": "11/programok/13_lecke/13_03_osztalyok03.py",
+         "n": "13_03_osztalyok03.py",
+         "m": 503
+        },
+        {
+         "u": "11/programok/13_lecke/13_04_allataink.py",
+         "n": "13_04_allataink.py",
+         "m": 420
+        },
+        {
+         "u": "11/programok/13_lecke/13_05_allataink_szotarral.py",
+         "n": "13_05_allataink_szotarral.py",
+         "m": 344
+        },
+        {
+         "u": "11/programok/13_lecke/allatok.txt",
+         "n": "allatok.txt",
+         "m": 248
+        }
+       ]
+      },
+      {
+       "c": "A könyv programjai (2. rész)",
+       "z": null,
+       "l": [
+        {
+         "u": "11/programok/15_lecke/15_01_macsek.py",
+         "n": "15_01_macsek.py",
+         "m": 1749
+        }
+       ]
       }
      ]
     },
@@ -12088,6 +13682,68 @@ window.TANANYAG = {
       {
        "f": "karbantarthatóság",
        "m": "mennyire könnyű a programot később megérteni és módosítani"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai (1. rész)",
+       "z": {
+        "u": "11/programok/12_lecke.zip",
+        "n": "12_lecke.zip",
+        "m": 1190
+       },
+       "l": [
+        {
+         "u": "11/programok/12_lecke/12_01_csoportnaplo.py",
+         "n": "12_01_csoportnaplo.py",
+         "m": 2164
+        },
+        {
+         "u": "11/programok/12_lecke/naplo.txt",
+         "n": "naplo.txt",
+         "m": 370
+        }
+       ]
+      },
+      {
+       "c": "A könyv programjai (2. rész)",
+       "z": {
+        "u": "11/programok/14_lecke.zip",
+        "n": "14_lecke.zip",
+        "m": 1154
+       },
+       "l": [
+        {
+         "u": "11/programok/14_lecke/14_01_csoportnaplo2.py",
+         "n": "14_01_csoportnaplo2.py",
+         "m": 2014
+        },
+        {
+         "u": "11/programok/14_lecke/naplo.txt",
+         "n": "naplo.txt",
+         "m": 370
+        }
+       ]
+      },
+      {
+       "c": "A könyv programjai (3. rész)",
+       "z": {
+        "u": "11/programok/16_lecke.zip",
+        "n": "16_lecke.zip",
+        "m": 1336
+       },
+       "l": [
+        {
+         "u": "11/programok/16_lecke/16_01_csoportnaplo3.py",
+         "n": "16_01_csoportnaplo3.py",
+         "m": 2908
+        },
+        {
+         "u": "11/programok/16_lecke/naplo.txt",
+         "n": "naplo.txt",
+         "m": 370
+        }
+       ]
       }
      ]
     },
@@ -12404,6 +14060,33 @@ window.TANANYAG = {
       {
        "f": "névtér",
        "m": "a nevek „lakóhelye”; a modulnév.név alak mutatja, honnan való a név"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "11/programok/17_lecke.zip",
+        "n": "17_lecke.zip",
+        "m": 1277
+       },
+       "l": [
+        {
+         "u": "11/programok/17_lecke/17_01_kulcszo.py",
+         "n": "17_01_kulcszo.py",
+         "m": 1249
+        },
+        {
+         "u": "11/programok/17_lecke/17_02_modulok.py",
+         "n": "17_02_modulok.py",
+         "m": 181
+        },
+        {
+         "u": "11/programok/17_lecke/beka.py",
+         "n": "beka.py",
+         "m": 538
+        }
+       ]
       }
      ]
     },
@@ -12826,6 +14509,50 @@ window.TANANYAG = {
       {
        "f": "Toplevel",
        "m": "a program további, önálló ablaka"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai (1. rész)",
+       "z": null,
+       "l": [
+        {
+         "u": "11/programok/18_lecke/18_01_sajattomb.py",
+         "n": "18_01_sajattomb.py",
+         "m": 3643
+        }
+       ]
+      },
+      {
+       "c": "A könyv programjai (2. rész)",
+       "z": null,
+       "l": [
+        {
+         "u": "11/programok/19_lecke/19_01_sajattomb2.py",
+         "n": "19_01_sajattomb2.py",
+         "m": 6720
+        }
+       ]
+      },
+      {
+       "c": "A könyv programjai (3. rész)",
+       "z": {
+        "u": "11/programok/20_lecke.zip",
+        "n": "20_lecke.zip",
+        "m": 1221
+       },
+       "l": [
+        {
+         "u": "11/programok/20_lecke/20_01_parszoban.py",
+         "n": "20_01_parszoban.py",
+         "m": 2514
+        },
+        {
+         "u": "11/programok/20_lecke/szavak.txt",
+         "n": "szavak.txt",
+         "m": 177
+        }
+       ]
       }
      ]
     }

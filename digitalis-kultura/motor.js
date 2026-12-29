@@ -74,12 +74,18 @@ function kerdes(hova, k, kesz) {
   }
   d.append(vis); hova.append(d);
 }
+// Forrásfájlok: a letöltött és a GitHub-változatban a szomszéd mappából, máshol a tananyag webhelyéről.
+const FORRAS = window.FORRAS_HELY || 'https://dujo-jozsef.github.io/tananyag/digitalis-kultura/forras/';
+const meret = n => n < 1024 ? n + ' bájt' : n < 1048576 ? Math.round(n / 1024) + ' KB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+const flink = (x, c) => `<a class="fajl" href="${FORRAS + x.u.split('/').map(encodeURIComponent).join('/')}" download="${esc(x.n)}" target="_blank" rel="noopener"><span class="kit">${esc(x.n.split('.').pop())}</span><span>${c ? `<b>${esc(c)}</b> ` : ''}${esc(x.n)}</span><small>${meret(x.m)}</small></a>`;
+const fcsop = c => { const l = c.l.map(x => flink(x)).join(''); return `<div class="fcs">${c.c ? `<h3>${esc(c.c)}</h3>` : ''}${c.z ? flink(c.z, 'Mind egyben:') + `<details><summary>Egyenként (${c.l.length} fájl)</summary>${l}</details>` : c.l.length > 6 ? `<details><summary>Fájlok (${c.l.length} db)</summary>${l}</details>` : l}</div>`; };
 function lecke(l) {
   const f = T.fejezetek[l.fi], e = L[l.i - 1], u = L[l.i + 1], utolso = !u || u.fi !== l.fi;
   app.innerHTML = `<main class="belso"><article class="lap"><p class="mor">${esc(f.cim)} · ${/^\d/.test(l.o) ? `tankönyv ${esc(l.o)}. oldal` : `${esc(l.o)}, kiegészítő lecke`}</p><h1>${fmt(l.cim)}</h1>
   <div class="cel"><b>A lecke végére tudod:</b><ul>${l.cel.map(c => `<li>${fmt(c)}</li>`).join('')}</ul></div>
+  ${l.fo ? `<section class="forras"><h2>Forrásfájlok a leckéhez</h2>${l.fo.map(fcsop).join('')}</section>` : ''}
   ${l.b.map(blokk).join('')}
-  ${l.gy.length ? `<h2>Feladatok</h2>${l.gy.map((g, i) => `<div class="fel"><b>${i + 1}.</b> ${fmt(g.f)}${g.e ? sajat(g.e, l.id + '-' + i) : ''}<details><summary>Megoldás</summary><div>${g.m.map(blokk).join('')}</div></details></div>`).join('')}` : ''}
+  ${l.gy.length ? `<h2>Feladatok</h2>${l.gy.map((g, i) => `<div class="fel"><b>${i + 1}.</b> ${fmt(g.f)}${g.fo ? fcsop({ l: g.fo }) : ''}${g.e ? sajat(g.e, l.id + '-' + i) : ''}<details><summary>Megoldás</summary><div>${g.m.map(blokk).join('')}</div></details></div>`).join('')}` : ''}
   <h2>Ellenőrizd magad!</h2><div id="kerdesek"></div>
   <div class="also">${e ? `<a class="g v" href="#lecke-${e.i + 1}">Előző lecke</a>` : '<span></span>'}<button class="g v" id="keszgomb"></button>${utolso ? `<a class="g" href="#teszt-${l.fi + 1}">Fejezetteszt</a>` : `<a class="g" href="#lecke-${u.i + 1}">Következő lecke</a>`}</div></article></main>`;
   elesit(app);

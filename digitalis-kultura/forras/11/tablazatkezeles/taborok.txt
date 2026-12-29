@@ -1,0 +1,21 @@
+﻿Felelős	Helyszín	Típus	Kezdete	Vége	Létszám
+Szabó Ingeborg	Soroksár	némettábor	június 17.	június 19.	24
+Koczka Richárd	Fonyód	matektábor	június 18.	június 22.	24
+Csontos Csaba	Sülysáp	kézművestábor	június 21.	június 22.	32
+Farkas Fábián	Zamárdi	csapatépítés	június 23.	június 25.	32
+Fekete Lilla	Balaton	biciklitúra	június 23.	június 25.	24
+Katona Örs	Rezi	sziklamászás	június 25.	június 30.	16
+Boronkai László	Balaton	szörfoktatás	június 28.	július 2.	24
+Füvesi Tamás	Cserhát	kalandtábor	július 3.	július 17.	24
+Zimonyi Gábor	Tisza-tó	horgásztábor	július 10.	július 17.	16
+Gyulai Máté	Szarvas	ökotábor	július 11.	július 14.	32
+Horváth Ilona	Kemence	főzőtábor	július 12.	július 16.	16
+Mészáros Éva	Zebegény	erdei túra	július 14.	július 18.	48
+Czóbert Hanna	Siófok	nyaralás	július 19.	július 23.	32
+Buga Jakab	Sárvár	csapatépítés	augusztus 2.	augusztus 5.	32
+Mohos Melinda	Őrség	csillagásztábor	augusztus 11.	augusztus 14.	16
+Komonyik Pál	Hortobágy	lovastábor	augusztus 12.	augusztus 16.	16
+Hetes Máté	Komárom	régésztábor	augusztus 15.	augusztus 19.	12
+Cserepes Ilona	Balatonfüred	vitorlástábor	augusztus 18.	augusztus 22.	24
+Sámson Ivó	Talpasvölgy	felzárkóztató	augusztus 21.	augusztus 25.	18
+István Etelka	Sopron	erdei túra	augusztus 23.	augusztus 27.	32

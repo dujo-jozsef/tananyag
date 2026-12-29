@@ -133,6 +133,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "`=SZUM(C2:C28)` → kb. **4132 ezer km²**; `=SZUM(D2:D28)` → kb. **446,5 millió fő**; a hányados · 1000 → kb. **108 fő/km²**."
         }
+       ],
+       "fo": [
+        {
+         "u": "10/tablazatkezeles/eu.xlsx",
+         "n": "eu.xlsx",
+         "m": 19346
+        }
        ]
       },
       {
@@ -258,6 +265,19 @@ window.TANANYAG = {
       {
        "f": "korreláció",
        "m": "két mennyiség együttjárása, amely önmagában nem bizonyít ok-okozatot"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "10/tablazatkezeles/eu.xlsx",
+         "n": "eu.xlsx",
+         "m": 19346
+        }
+       ]
       }
      ]
     },
@@ -897,6 +917,24 @@ window.TANANYAG = {
        "f": "kódtábla",
        "m": "megadja, melyik betűt melyikre cseréljük a titkosításkor"
       }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "10/tablazatkezeles/legyjo.txt",
+         "n": "legyjo.txt",
+         "m": 1216767
+        },
+        {
+         "u": "10/tablazatkezeles/titkos.txt",
+         "n": "titkos.txt",
+         "m": 646239
+        }
+       ]
+      }
      ]
     }
    ]
@@ -1197,6 +1235,19 @@ window.TANANYAG = {
        "f": "identitáslopás",
        "m": "valaki más nevében, személyazonosságával való visszaélés"
       }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "10/online_kommunikacio/kiegészítés.txt",
+         "n": "kiegészítés.txt",
+         "m": 325
+        }
+       ]
+      }
      ]
     }
    ]
@@ -1423,6 +1474,13 @@ window.TANANYAG = {
          "t": "p",
          "s": "Kezdőlap (rövid bemutatás, telihold.png) · A Hold alakja és felszíne (holdfelszin.jpg) · Holdfázisok (dagadohold, telihold, fogyohold képek galériában) · Holdfogyatkozás · Források. A fejléc képe: holdfazisok_fejlec.jpg."
         }
+       ],
+       "fo": [
+        {
+         "u": "10/honlap/hold_honlap.zip",
+         "n": "hold_honlap.zip",
+         "m": 1813350
+        }
        ]
       },
       {
@@ -1594,6 +1652,24 @@ window.TANANYAG = {
       {
        "f": "iframe",
        "m": "másik weboldalt az oldalba ágyazó HTML-elem"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "10/honlap/hold_honlap.zip",
+         "n": "hold_honlap.zip",
+         "m": 1813350
+        },
+        {
+         "u": "10/honlap/honlap_gyakorlas.zip",
+         "n": "honlap_gyakorlas.zip",
+         "m": 230181
+        }
+       ]
       }
      ]
     }
@@ -1867,6 +1943,19 @@ window.TANANYAG = {
       {
        "f": "e-személyi",
        "m": "chippel ellátott igazolvány, azonosításra és elektronikus aláírásra"
+      }
+     ],
+     "fo": [
+      {
+       "c": "",
+       "z": null,
+       "l": [
+        {
+         "u": "10/informacios_tarsadalom/e-szolgáltatások_feladatlap.pdf",
+         "n": "e-szolgáltatások_feladatlap.pdf",
+         "m": 74154
+        }
+       ]
       }
      ]
     },
@@ -2612,6 +2701,83 @@ window.TANANYAG = {
        "f": "tesztadat",
        "m": "a program kipróbálásához kiválasztott bemenet, ismert elvárt eredménnyel"
       }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "10/programok/01-eddig-jutottunk-eddig.zip",
+        "n": "01-eddig-jutottunk-eddig.zip",
+        "m": 2126
+       },
+       "l": [
+        {
+         "u": "10/programok/01-eddig-jutottunk-eddig/01-ez-egy-futo-program.py",
+         "n": "01-ez-egy-futo-program.py",
+         "m": 81
+        },
+        {
+         "u": "10/programok/01-eddig-jutottunk-eddig/02-valtozok.py",
+         "n": "02-valtozok.py",
+         "m": 288
+        },
+        {
+         "u": "10/programok/01-eddig-jutottunk-eddig/03-print-sep.py",
+         "n": "03-print-sep.py",
+         "m": 299
+        },
+        {
+         "u": "10/programok/01-eddig-jutottunk-eddig/04-input.py",
+         "n": "04-input.py",
+         "m": 235
+        },
+        {
+         "u": "10/programok/01-eddig-jutottunk-eddig/05-piroska.py",
+         "n": "05-piroska.py",
+         "m": 313
+        },
+        {
+         "u": "10/programok/01-eddig-jutottunk-eddig/06-szorzat.py",
+         "n": "06-szorzat.py",
+         "m": 150
+        },
+        {
+         "u": "10/programok/01-eddig-jutottunk-eddig/07-varosok.py",
+         "n": "07-varosok.py",
+         "m": 152
+        }
+       ]
+      },
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "10/programok/02-elemi-adattipusok-es-elagazasok.zip",
+        "n": "02-elemi-adattipusok-es-elagazasok.zip",
+        "m": 1685
+       },
+       "l": [
+        {
+         "u": "10/programok/02-elemi-adattipusok-es-elagazasok/02-allatok-sebessege.py",
+         "n": "02-allatok-sebessege.py",
+         "m": 362
+        },
+        {
+         "u": "10/programok/02-elemi-adattipusok-es-elagazasok/02-szulinap.py",
+         "n": "02-szulinap.py",
+         "m": 348
+        },
+        {
+         "u": "10/programok/02-elemi-adattipusok-es-elagazasok/06-nepsuruseg.py",
+         "n": "06-nepsuruseg.py",
+         "m": 868
+        },
+        {
+         "u": "10/programok/02-elemi-adattipusok-es-elagazasok/07-osztok.py",
+         "n": "07-osztok.py",
+         "m": 504
+        }
+       ]
+      }
      ]
     },
     {
@@ -2998,6 +3164,98 @@ window.TANANYAG = {
        "f": "palindrom",
        "m": "visszafelé olvasva is ugyanaz a szöveg"
       }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "10/programok/03-ciklusok-es-listak.zip",
+        "n": "03-ciklusok-es-listak.zip",
+        "m": 2174
+       },
+       "l": [
+        {
+         "u": "10/programok/03-ciklusok-es-listak/01-gondoltam.py",
+         "n": "01-gondoltam.py",
+         "m": 183
+        },
+        {
+         "u": "10/programok/03-ciklusok-es-listak/03-hurra99-bejaros.py",
+         "n": "03-hurra99-bejaros.py",
+         "m": 80
+        },
+        {
+         "u": "10/programok/03-ciklusok-es-listak/03-hurra99-felteteles.py",
+         "n": "03-hurra99-felteteles.py",
+         "m": 135
+        },
+        {
+         "u": "10/programok/03-ciklusok-es-listak/04-harommal-oszthato-bejaros.py",
+         "n": "04-harommal-oszthato-bejaros.py",
+         "m": 465
+        },
+        {
+         "u": "10/programok/03-ciklusok-es-listak/04-harommal-oszthato-felteteles.py",
+         "n": "04-harommal-oszthato-felteteles.py",
+         "m": 488
+        },
+        {
+         "u": "10/programok/03-ciklusok-es-listak/05-komp.py",
+         "n": "05-komp.py",
+         "m": 741
+        }
+       ]
+      },
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "10/programok/04-szovegek-eljarasok-fuggvenyek.zip",
+        "n": "04-szovegek-eljarasok-fuggvenyek.zip",
+        "m": 2765
+       },
+       "l": [
+        {
+         "u": "10/programok/04-szovegek-eljarasok-fuggvenyek/01-szoveg-lista.py",
+         "n": "01-szoveg-lista.py",
+         "m": 497
+        },
+        {
+         "u": "10/programok/04-szovegek-eljarasok-fuggvenyek/02-mondat.py",
+         "n": "02-mondat.py",
+         "m": 208
+        },
+        {
+         "u": "10/programok/04-szovegek-eljarasok-fuggvenyek/03-mondatok.py",
+         "n": "03-mondatok.py",
+         "m": 303
+        },
+        {
+         "u": "10/programok/04-szovegek-eljarasok-fuggvenyek/04-alahuzas.py",
+         "n": "04-alahuzas.py",
+         "m": 250
+        },
+        {
+         "u": "10/programok/04-szovegek-eljarasok-fuggvenyek/05-alahuzas2.py",
+         "n": "05-alahuzas2.py",
+         "m": 262
+        },
+        {
+         "u": "10/programok/04-szovegek-eljarasok-fuggvenyek/06-eljaras-fuggveny1.py",
+         "n": "06-eljaras-fuggveny1.py",
+         "m": 148
+        },
+        {
+         "u": "10/programok/04-szovegek-eljarasok-fuggvenyek/06-eljaras-fuggveny2.py",
+         "n": "06-eljaras-fuggveny2.py",
+         "m": 132
+        },
+        {
+         "u": "10/programok/04-szovegek-eljarasok-fuggvenyek/07-mondatok-eljarassal.py",
+         "n": "07-mondatok-eljarassal.py",
+         "m": 354
+        }
+       ]
+      }
      ]
     },
     {
@@ -3293,6 +3551,28 @@ window.TANANYAG = {
       {
        "f": "argumentum",
        "m": "a híváskor átadott tényleges érték"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "10/programok/05-eljarasok-a-gyakorlatban.zip",
+        "n": "05-eljarasok-a-gyakorlatban.zip",
+        "m": 670
+       },
+       "l": [
+        {
+         "u": "10/programok/05-eljarasok-a-gyakorlatban/02-pozneg_program.py",
+         "n": "02-pozneg_program.py",
+         "m": 339
+        },
+        {
+         "u": "10/programok/05-eljarasok-a-gyakorlatban/03-listatagsag.py",
+         "n": "03-listatagsag.py",
+         "m": 169
+        }
+       ]
       }
      ]
     },
@@ -3620,6 +3900,58 @@ window.TANANYAG = {
        "f": "függvényhívás",
        "m": "a függvény lefuttatása a nevével és az átadott értékekkel"
       }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "10/programok/06-fuggvenyek-a-gyakorlatban.zip",
+        "n": "06-fuggvenyek-a-gyakorlatban.zip",
+        "m": 2965
+       },
+       "l": [
+        {
+         "u": "10/programok/06-fuggvenyek-a-gyakorlatban/01-ako.py",
+         "n": "01-ako.py",
+         "m": 122
+        },
+        {
+         "u": "10/programok/06-fuggvenyek-a-gyakorlatban/02-szam-betukkel.py",
+         "n": "02-szam-betukkel.py",
+         "m": 245
+        },
+        {
+         "u": "10/programok/06-fuggvenyek-a-gyakorlatban/03-nevelo-fuggveny.py",
+         "n": "03-nevelo-fuggveny.py",
+         "m": 289
+        },
+        {
+         "u": "10/programok/06-fuggvenyek-a-gyakorlatban/04-hangrend.py",
+         "n": "04-hangrend.py",
+         "m": 703
+        },
+        {
+         "u": "10/programok/06-fuggvenyek-a-gyakorlatban/05-monogram.py",
+         "n": "05-monogram.py",
+         "m": 223
+        },
+        {
+         "u": "10/programok/06-fuggvenyek-a-gyakorlatban/05-osszeadas-es-osztas.py",
+         "n": "05-osszeadas-es-osztas.py",
+         "m": 238
+        },
+        {
+         "u": "10/programok/06-fuggvenyek-a-gyakorlatban/06-ako2.py",
+         "n": "06-ako2.py",
+         "m": 277
+        },
+        {
+         "u": "10/programok/06-fuggvenyek-a-gyakorlatban/08-vogon.py",
+         "n": "08-vogon.py",
+         "m": 989
+        }
+       ]
+      }
      ]
     }
    ]
@@ -3921,6 +4253,88 @@ window.TANANYAG = {
        "f": "átlagolás",
        "m": "az összeg és a darabszám hányadosa; üres listánál nem értelmezhető"
       }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "10/programok/07-tipusalgoritmusok1.zip",
+        "n": "07-tipusalgoritmusok1.zip",
+        "m": 4906
+       },
+       "l": [
+        {
+         "u": "10/programok/07-tipusalgoritmusok1/tipusalgoritmusok-01a-sorozatszamitas-osszegzes.py",
+         "n": "tipusalgoritmusok-01a-sorozatszamitas-osszegzes.py",
+         "m": 194
+        },
+        {
+         "u": "10/programok/07-tipusalgoritmusok1/tipusalgoritmusok-01b-sorozatszamitas-osszegzes.py",
+         "n": "tipusalgoritmusok-01b-sorozatszamitas-osszegzes.py",
+         "m": 120
+        },
+        {
+         "u": "10/programok/07-tipusalgoritmusok1/tipusalgoritmusok-02-sorozatszamitas-osszegzes-roka.py",
+         "n": "tipusalgoritmusok-02-sorozatszamitas-osszegzes-roka.py",
+         "m": 192
+        },
+        {
+         "u": "10/programok/07-tipusalgoritmusok1/tipusalgoritmusok-03a-sorozatszamitas-atlagolas.py",
+         "n": "tipusalgoritmusok-03a-sorozatszamitas-atlagolas.py",
+         "m": 196
+        },
+        {
+         "u": "10/programok/07-tipusalgoritmusok1/tipusalgoritmusok-03b-sorozatszamitas-atlagolas.py",
+         "n": "tipusalgoritmusok-03b-sorozatszamitas-atlagolas.py",
+         "m": 157
+        },
+        {
+         "u": "10/programok/07-tipusalgoritmusok1/tipusalgoritmusok-03c-sorozatszamitas-atlagolas.py",
+         "n": "tipusalgoritmusok-03c-sorozatszamitas-atlagolas.py",
+         "m": 155
+        },
+        {
+         "u": "10/programok/07-tipusalgoritmusok1/tipusalgoritmusok-04-sorozatszamitas-atlagolas-roka.py",
+         "n": "tipusalgoritmusok-04-sorozatszamitas-atlagolas-roka.py",
+         "m": 239
+        },
+        {
+         "u": "10/programok/07-tipusalgoritmusok1/tipusalgoritmusok-05a-eldontes.py",
+         "n": "tipusalgoritmusok-05a-eldontes.py",
+         "m": 215
+        },
+        {
+         "u": "10/programok/07-tipusalgoritmusok1/tipusalgoritmusok-05b-eldontes.py",
+         "n": "tipusalgoritmusok-05b-eldontes.py",
+         "m": 111
+        },
+        {
+         "u": "10/programok/07-tipusalgoritmusok1/tipusalgoritmusok-06a-eldontes-roka.py",
+         "n": "tipusalgoritmusok-06a-eldontes-roka.py",
+         "m": 210
+        },
+        {
+         "u": "10/programok/07-tipusalgoritmusok1/tipusalgoritmusok-06b-eldontes-roka.py",
+         "n": "tipusalgoritmusok-06b-eldontes-roka.py",
+         "m": 293
+        },
+        {
+         "u": "10/programok/07-tipusalgoritmusok1/tipusalgoritmusok-07a-kivalasztas.py",
+         "n": "tipusalgoritmusok-07a-kivalasztas.py",
+         "m": 222
+        },
+        {
+         "u": "10/programok/07-tipusalgoritmusok1/tipusalgoritmusok-07b-kivalasztas.py",
+         "n": "tipusalgoritmusok-07b-kivalasztas.py",
+         "m": 116
+        },
+        {
+         "u": "10/programok/07-tipusalgoritmusok1/tipusalgoritmusok-08-kivalasztas-roka.py",
+         "n": "tipusalgoritmusok-08-kivalasztas-roka.py",
+         "m": 249
+        }
+       ]
+      }
      ]
     },
     {
@@ -4103,6 +4517,53 @@ window.TANANYAG = {
       {
        "f": "None",
        "m": "a Python „nincs érték” jele"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "10/programok/08-tipuslagoritmusok2.zip",
+        "n": "08-tipuslagoritmusok2.zip",
+        "m": 2440
+       },
+       "l": [
+        {
+         "u": "10/programok/08-tipuslagoritmusok2/tipusalgoritmusok-09a-kereses.py",
+         "n": "tipusalgoritmusok-09a-kereses.py",
+         "m": 324
+        },
+        {
+         "u": "10/programok/08-tipuslagoritmusok2/tipusalgoritmusok-09b-kereses.py",
+         "n": "tipusalgoritmusok-09b-kereses.py",
+         "m": 184
+        },
+        {
+         "u": "10/programok/08-tipuslagoritmusok2/tipusalgoritmusok-11-megszamolas.py",
+         "n": "tipusalgoritmusok-11-megszamolas.py",
+         "m": 132
+        },
+        {
+         "u": "10/programok/08-tipuslagoritmusok2/tipusalgoritmusok-12-megszamolas-roka.py",
+         "n": "tipusalgoritmusok-12-megszamolas-roka.py",
+         "m": 174
+        },
+        {
+         "u": "10/programok/08-tipuslagoritmusok2/tipusalgoritmusok-13a-maximumkivalasztas.py",
+         "n": "tipusalgoritmusok-13a-maximumkivalasztas.py",
+         "m": 200
+        },
+        {
+         "u": "10/programok/08-tipuslagoritmusok2/tipusalgoritmusok-13b-maximumkivalasztas.py",
+         "n": "tipusalgoritmusok-13b-maximumkivalasztas.py",
+         "m": 175
+        },
+        {
+         "u": "10/programok/08-tipuslagoritmusok2/tipusalgoritmusok-14-maximumkivalasztas-roka.py",
+         "n": "tipusalgoritmusok-14-maximumkivalasztas-roka.py",
+         "m": 279
+        }
+       ]
       }
      ]
     },
@@ -4423,6 +4884,103 @@ window.TANANYAG = {
        "f": "részletes forma",
        "m": "a típusalgoritmus ciklussal kiírt változata, feltételhez ez kell"
       }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "10/programok/09-tipusalgoritmusok3.zip",
+        "n": "09-tipusalgoritmusok3.zip",
+        "m": 6308
+       },
+       "l": [
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-15-pincer-01.py",
+         "n": "tipusalgoritmusok-15-pincer-01.py",
+         "m": 322
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-16-pincer-02.py",
+         "n": "tipusalgoritmusok-16-pincer-02.py",
+         "m": 129
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-17-pincer-03.py",
+         "n": "tipusalgoritmusok-17-pincer-03.py",
+         "m": 289
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-18-pincer-04.py",
+         "n": "tipusalgoritmusok-18-pincer-04.py",
+         "m": 307
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-19-pincer-05.py",
+         "n": "tipusalgoritmusok-19-pincer-05.py",
+         "m": 322
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-20-pincer-06.py",
+         "n": "tipusalgoritmusok-20-pincer-06.py",
+         "m": 131
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-21-pincer-07.py",
+         "n": "tipusalgoritmusok-21-pincer-07.py",
+         "m": 404
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-22-pincer-08.py",
+         "n": "tipusalgoritmusok-22-pincer-08.py",
+         "m": 153
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-23-pincer-09.py",
+         "n": "tipusalgoritmusok-23-pincer-09.py",
+         "m": 390
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-25-pincer-11.py",
+         "n": "tipusalgoritmusok-25-pincer-11.py",
+         "m": 225
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-26-pincer-12.py",
+         "n": "tipusalgoritmusok-26-pincer-12.py",
+         "m": 236
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-27-enelmentemavasarba-01.py",
+         "n": "tipusalgoritmusok-27-enelmentemavasarba-01.py",
+         "m": 151
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-28-enelmentemavasarba-02.py",
+         "n": "tipusalgoritmusok-28-enelmentemavasarba-02.py",
+         "m": 316
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-29-enelmentemavasarba-03.py",
+         "n": "tipusalgoritmusok-29-enelmentemavasarba-03.py",
+         "m": 233
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-30-enelmentemavasarba-04.py",
+         "n": "tipusalgoritmusok-30-enelmentemavasarba-04.py",
+         "m": 222
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-31-enelmentemavasarba-05.py",
+         "n": "tipusalgoritmusok-31-enelmentemavasarba-05.py",
+         "m": 189
+        },
+        {
+         "u": "10/programok/09-tipusalgoritmusok3/tipusalgoritmusok-32-enelmentemavasarba-06.py",
+         "n": "tipusalgoritmusok-32-enelmentemavasarba-06.py",
+         "m": 393
+        }
+       ]
+      }
      ]
     }
    ]
@@ -4713,6 +5271,68 @@ window.TANANYAG = {
       {
        "f": "objektum (adatként)",
        "m": "egy dolog, amelyet tulajdonságaival írunk le, például egy diák"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "10/programok/10-2d-listak.zip",
+        "n": "10-2d-listak.zip",
+        "m": 3731
+       },
+       "l": [
+        {
+         "u": "10/programok/10-2d-listak/2dlistak-01-jelenleti-iv.py",
+         "n": "2dlistak-01-jelenleti-iv.py",
+         "m": 318
+        },
+        {
+         "u": "10/programok/10-2d-listak/2dlistak-02-jelenletek_szama-1.py",
+         "n": "2dlistak-02-jelenletek_szama-1.py",
+         "m": 316
+        },
+        {
+         "u": "10/programok/10-2d-listak/2dlistak-03-jelenletek_szama-2.py",
+         "n": "2dlistak-03-jelenletek_szama-2.py",
+         "m": 247
+        },
+        {
+         "u": "10/programok/10-2d-listak/2dlistak-04-jelenletek_szama-3.py",
+         "n": "2dlistak-04-jelenletek_szama-3.py",
+         "m": 251
+        },
+        {
+         "u": "10/programok/10-2d-listak/2dlistak-05a-legtobbet-jelen-levo.py",
+         "n": "2dlistak-05a-legtobbet-jelen-levo.py",
+         "m": 420
+        },
+        {
+         "u": "10/programok/10-2d-listak/2dlistak-05b-legtobbet-jelen-levo.py",
+         "n": "2dlistak-05b-legtobbet-jelen-levo.py",
+         "m": 401
+        },
+        {
+         "u": "10/programok/10-2d-listak/2dlistak-07-nap-amikor-mindenki-itt-volt.py",
+         "n": "2dlistak-07-nap-amikor-mindenki-itt-volt.py",
+         "m": 390
+        },
+        {
+         "u": "10/programok/10-2d-listak/2dlistak-08-nevek-emailek.py",
+         "n": "2dlistak-08-nevek-emailek.py",
+         "m": 293
+        },
+        {
+         "u": "10/programok/10-2d-listak/2dlistak-09-osztaly-atlageletkora.py",
+         "n": "2dlistak-09-osztaly-atlageletkora.py",
+         "m": 355
+        },
+        {
+         "u": "10/programok/10-2d-listak/2dlistak-10-fiuk-lanyok.py",
+         "n": "2dlistak-10-fiuk-lanyok.py",
+         "m": 526
+        }
+       ]
       }
      ]
     },
@@ -5033,6 +5653,73 @@ window.TANANYAG = {
       {
        "f": "adatszerkezet",
        "m": "az adatok tárolásának és elérésének módja, például lista, szótár"
+      }
+     ],
+     "fo": [
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "10/programok/11-objektumok-szotarban.zip",
+        "n": "11-objektumok-szotarban.zip",
+        "m": 2792
+       },
+       "l": [
+        {
+         "u": "10/programok/11-objektumok-szotarban/szotarak-01-szotar-szavai-listaval.py",
+         "n": "szotarak-01-szotar-szavai-listaval.py",
+         "m": 639
+        },
+        {
+         "u": "10/programok/11-objektumok-szotarban/szotarak-02-szotar-szavai-szotarral.py",
+         "n": "szotarak-02-szotar-szavai-szotarral.py",
+         "m": 509
+        },
+        {
+         "u": "10/programok/11-objektumok-szotarban/szotarak-03-osztaly.py",
+         "n": "szotarak-03-osztaly.py",
+         "m": 324
+        },
+        {
+         "u": "10/programok/11-objektumok-szotarban/szotarak-04-osztaly2.py",
+         "n": "szotarak-04-osztaly2.py",
+         "m": 246
+        },
+        {
+         "u": "10/programok/11-objektumok-szotarban/szotarak-05-osztaly-atlageletkora.py",
+         "n": "szotarak-05-osztaly-atlageletkora.py",
+         "m": 353
+        },
+        {
+         "u": "10/programok/11-objektumok-szotarban/szotarak-06-fiuk-lanyok.py",
+         "n": "szotarak-06-fiuk-lanyok.py",
+         "m": 522
+        },
+        {
+         "u": "10/programok/11-objektumok-szotarban/szotarak-07-vonosnegyes.py",
+         "n": "szotarak-07-vonosnegyes.py",
+         "m": 215
+        }
+       ]
+      },
+      {
+       "c": "A könyv programjai",
+       "z": {
+        "u": "10/programok/12-2d-listak-es-szotarak-a-gyakorlatban.zip",
+        "n": "12-2d-listak-es-szotarak-a-gyakorlatban.zip",
+        "m": 1133
+       },
+       "l": [
+        {
+         "u": "10/programok/12-2d-listak-es-szotarak-a-gyakorlatban/2dlistak-es-szotarak-03-bolthalozat-legnagyobb-kulonbseg.py",
+         "n": "2dlistak-es-szotarak-03-bolthalozat-legnagyobb-kulonbseg.py",
+         "m": 664
+        },
+        {
+         "u": "10/programok/12-2d-listak-es-szotarak-a-gyakorlatban/2dlistak-es-szotarak-07-orszagok-rosszabb-adat.py",
+         "n": "2dlistak-es-szotarak-07-orszagok-rosszabb-adat.py",
+         "m": 531
+        }
+       ]
       }
      ]
     }

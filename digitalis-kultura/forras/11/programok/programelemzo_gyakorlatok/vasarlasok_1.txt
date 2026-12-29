@@ -1,0 +1,28 @@
+﻿Kékes Dénes, Budapesti pláza, 10140
+Hidas Bérci, Kecskeméti pláza, 12010
+Galya Benő, Pécsi pláza, 8890
+Szilvási Szilárd, Budapesti pláza, 9560
+Havasi Gyopár, Pécsi pláza, 7980
+Hegyes Péter, Kecskeméti pláza, 3000
+Erdős Endre, Budapesti pláza, 9980
+Seres Ivó, Kecskeméti pláza, 10010
+Istállós Ákos, Budapesti pláza, 6540
+Harang Virág, Pécsi pláza, 102300
+Németh Márk, Kecskeméti pláza, 102300
+Tóth Ottó, Pécsi pláza, 23300
+Bő Ödön, Budapesti pláza, 11000
+Nagy Pál, Kecskeméti pláza, 10290
+Kiss Pista, Budapesti pláza, 11980
+Nyilas Mihály, Kecskeméti pláza, 9910
+Sándor Áron, Pécsi pláza, 7700
+Bujdosó Előd, Budapesti pláza, 36700
+Álmos Ágota, Kecskeméti pláza, 12000
+Bauer Klotild, Budapesti pláza, 88300
+Bodza Róza, Budapesti pláza, 102300
+Uri Imre, Kecskeméti pláza, 8540
+Mészáros Ákos, Pécsi pláza, 11520
+Hunczut Amina, Budapesti pláza, 3200
+Kapitány Ottó, Budapesti pláza, 4320
+Kosaras Ádám, Pécsi pláza, 5670
+
+

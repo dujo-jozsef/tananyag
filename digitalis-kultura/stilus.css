@@ -91,3 +91,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);padding:18px 0;font-siz
 .racs .bill{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.racs .bill button,.racs .fl button{min-width:44px;min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-weight:700}
 .racs .fl{display:flex;flex-wrap:wrap;gap:6px}.racs .fl button.m{border-color:var(--link);background:var(--soft)}.racs .fl button.k{color:var(--ok);border-color:var(--ok)}
 .racs td.c.k,.racs td.c.h{color:#15202b}
+
+.forras{border:2px solid var(--line);border-radius:10px;padding:14px 16px 16px;margin:18px 0}.forras h2{margin:0 0 6px;font-size:22px}
+.fcs h3{margin:12px 0 0;font-size:16px}.fajl{display:flex;align-items:center;gap:10px;min-height:46px;margin-top:8px;padding:6px 12px;border:2px solid var(--line);border-radius:8px;text-decoration:none;color:var(--link);line-height:1.3}
+.fajl:hover,.fajl:focus-visible{border-color:var(--link)}.fajl>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}.fajl small{color:var(--mut);white-space:nowrap}
+.fajl .kit{font:600 12px/1 "Source Code Pro",monospace;background:var(--soft);border-radius:5px;padding:6px 7px;min-width:42px;text-align:center}
+.forras details{margin-top:6px}
