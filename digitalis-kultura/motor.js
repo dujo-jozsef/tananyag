@@ -76,7 +76,7 @@ function kerdes(hova, k, kesz) {
 }
 function lecke(l) {
   const f = T.fejezetek[l.fi], e = L[l.i - 1], u = L[l.i + 1], utolso = !u || u.fi !== l.fi;
-  app.innerHTML = `<main class="belso"><article class="lap"><p class="mor">${esc(f.cim)} · tankönyv ${esc(l.o)}. oldal</p><h1>${fmt(l.cim)}</h1>
+  app.innerHTML = `<main class="belso"><article class="lap"><p class="mor">${esc(f.cim)} · ${/^\d/.test(l.o) ? `tankönyv ${esc(l.o)}. oldal` : `${esc(l.o)}, kiegészítő lecke`}</p><h1>${fmt(l.cim)}</h1>
   <div class="cel"><b>A lecke végére tudod:</b><ul>${l.cel.map(c => `<li>${fmt(c)}</li>`).join('')}</ul></div>
   ${l.b.map(blokk).join('')}
   ${l.gy.length ? `<h2>Feladatok</h2>${l.gy.map((g, i) => `<div class="fel"><b>${i + 1}.</b> ${fmt(g.f)}${g.e ? sajat(g.e, l.id + '-' + i) : ''}<details><summary>Megoldás</summary><div>${g.m.map(blokk).join('')}</div></details></div>`).join('')}` : ''}

@@ -13,7 +13,8 @@ window.TANANYAG = {
      "cel": [
       "helyesen gépelsz be egy szöveget, fölösleges szóközök és Enterek nélkül",
       "gyorsan kijelölsz egy szót, sort vagy a teljes szöveget",
-      "tudod, mire jók a nem nyomtatható karakterek"
+      "tudod, mire jók a nem nyomtatható karakterek",
+      "gyakorlószöveget állítasz elő, és billentyűvel is kijelölsz"
      ],
      "b": [
       {
@@ -86,6 +87,96 @@ window.TANANYAG = {
       {
        "t": "tipp",
        "s": "A piros hullámos aláhúzás csak annyit jelent, hogy a szó nincs a szótárban. Egy ritka név helyes is lehet, a „mellet” szót viszont a gép nem jelzi, pedig lehet, hogy „mellett” kellene."
+      },
+      {
+       "t": "h",
+       "s": "Honnan jött a nyomtatás?"
+      },
+      {
+       "t": "p",
+       "s": "Kínában jóval Gutenberg előtt sokszorosítottak: a szöveget tükörképben fatáblába faragták, befestékezték, és papírra nyomták. Hátránya, hogy minden oldalhoz új tábla kellett. Az 1430-as évektől kísérletező Gutenberg ötlete az **újrahasznosítható fémbetű** volt. Később az írógép már egyetlen példányhoz is szép betűket adott, a mai billentyűzet kiosztása is tőle maradt ránk."
+      },
+      {
+       "t": "h",
+       "s": "Vakszöveg próbához"
+      },
+      {
+       "t": "p",
+       "s": "Ha csak a formázást szeretnéd kipróbálni, ne gépelj! A **lorem ipsum** egy szándékosan értelmetlen, latinos szöveg, Cicero egyik művének összekevert részleteiből. Wordben egy üres bekezdésbe írd be, majd nyomj Entert:"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Beírod",
+         "Eredmény"
+        ],
+        [
+         "`=lorem(12,8)`",
+         "12 bekezdés, mindegyikben 8 latinos mondat"
+        ],
+        [
+         "`=rand(12,8)`",
+         "12 bekezdés, 8 mondattal, a Word saját szövegéből"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "LibreOffice Writerben a `lorem` szó után az **F3** billentyűt nyomd meg."
+      },
+      {
+       "t": "h",
+       "s": "Kijelölés profi módon"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Mit?",
+         "Hogyan?"
+        ],
+        [
+         "sort",
+         "kattints a bal margóra a sor mellett"
+        ],
+        [
+         "két távoli szót egyszerre",
+         "az elsőt kijelölöd, a másodiknál nyomva tartod a Ctrl-t"
+        ],
+        [
+         "betűnként, soronként",
+         "Shift + nyilak"
+        ],
+        [
+         "a sor végéig, elejéig",
+         "Shift + End, Shift + Home"
+        ],
+        [
+         "hosszú részt",
+         "kattintás az elejére, Shift + kattintás a végére"
+        ]
+       ]
+      },
+      {
+       "t": "tipp",
+       "s": "Writerben a tripla kattintás **mondatot** jelöl ki, a bekezdéshez négy kattintás kell. Wordben a tripla kattintás már a teljes bekezdés."
+      },
+      {
+       "t": "h",
+       "s": "Véletlenül bekapcsolt Caps Lock"
+      },
+      {
+       "t": "p",
+       "s": "Ha „mÁTYÁS KIRÁLY” lett a szövegből, nem kell újraírni. Jelöld ki, és nyomkodd a **Shift + F3** billentyűket: a program sorban váltogat a kisbetűs, nagybetűs és nagy kezdőbetűs alak között."
+      },
+      {
+       "t": "h",
+       "s": "Mennyi a leütés?"
+      },
+      {
+       "t": "p",
+       "s": "A **leütésszám** a karakterek száma szóközökkel együtt. Pályázatnál, újságcikknél gyakran ezt írják elő, mert nem függ a betűmérettől, szemben az oldalszámmal. A Word a Véleményezés > Szavak száma menüben mutatja meg."
       }
      ],
      "gy": [
@@ -104,6 +195,24 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "A gép csak azt nézi, létezik-e a szó. „Hét végén pihenek” (hétvégén kellene) és „Eladom a házat a kert mellet” (mellett kellene): minden szó létezik, a mondat mégis hibás."
+        }
+       ]
+      },
+      {
+       "f": "Készíts 5 bekezdésnyi próbaszöveget, és tedd félkövérré minden bekezdés első szavát egyetlen művelettel!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Írd be: `=lorem(5,3)`, Enter. Jelöld ki dupla kattintással az első bekezdés első szavát, majd a **Ctrl nyomva tartása mellett** a többi bekezdését is. Végül Ctrl + B. Egyszerre mind az öt félkövér lesz."
+        }
+       ]
+      },
+      {
+       "f": "Szövegszerkesztő-e a Jegyzettömb? Érvelj mellette és ellene!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Szöveget írni, menteni, cserélni tud vele az ember, de a betűk, bekezdések, oldalak kinézetét nem tárolja a fájlban. Ezért inkább **szövegbeviteli program (editor)**. Éppen ez az előnye is: programkódhoz, HTML-hez ez kell, mert semmi fölöslegeset nem ment."
         }
        ]
       }
@@ -151,6 +260,28 @@ window.TANANYAG = {
         "ctrl z"
        ],
        "m": "A Ctrl + Y pedig újra végrehajtja."
+      },
+      {
+       "t": "v",
+       "k": "Mit ír a Word az `=lorem(3,5)` helyére?",
+       "v": [
+        "3 bekezdést, bekezdésenként 5 mondattal",
+        "5 bekezdést 3 mondattal",
+        "15 szót",
+        "3 oldalt"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "„kOLOZSVÁR” lett, mert bekapcsolva maradt a Caps Lock. Mi a leggyorsabb javítás?",
+       "v": [
+        "kijelölés, majd Shift + F3",
+        "újragépelés",
+        "Ctrl + A",
+        "helyesírás-ellenőrző"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -165,6 +296,14 @@ window.TANANYAG = {
       {
        "f": "vágólap",
        "m": "átmeneti tár, ahová a kivágott vagy másolt adat kerül"
+      },
+      {
+       "f": "leütésszám",
+       "m": "a szöveg karaktereinek száma a szóközökkel együtt"
+      },
+      {
+       "f": "vakszöveg (lorem ipsum)",
+       "m": "értelmetlen kitöltőszöveg a formázás kipróbálásához"
       }
      ]
     },
@@ -175,7 +314,8 @@ window.TANANYAG = {
      "cel": [
       "megkülönbözteted a talpas és a talpatlan betűt, és tudod, melyik mire jó",
       "használod a félkövér, dőlt, kiskapitális, index és betűköz beállítást",
-      "megakadályozod, hogy egy mennyiség és a mértékegysége két sorba essen"
+      "megakadályozod, hogy egy mennyiség és a mértékegysége két sorba essen",
+      "pozíciót, szimbólumot és feltételes kötőjelet használsz"
      ],
      "b": [
       {
@@ -250,6 +390,70 @@ window.TANANYAG = {
       {
        "t": "hiba",
        "s": "Világos betű világos háttéren: a tervező gépén még olvasható, kivetítve már nem. Legyen nagy a kontraszt!"
+      },
+      {
+       "t": "h",
+       "s": "Betűtípus, betűcsalád, betűstílus"
+      },
+      {
+       "t": "p",
+       "s": "A **betűtípus** a betűk rajza (Arial, Cambria), a **betűstílus** ennek változata (normál, félkövér, dőlt, félkövér dőlt). A pont eredetileg nyomdai mérték: 1 pont = 1/72 hüvelyk. Egy 72 pontos betű sora tehát körülbelül 1 hüvelyk, azaz 2,54 cm magas."
+      },
+      {
+       "t": "h",
+       "s": "Emelés és süllyesztés"
+      },
+      {
+       "t": "p",
+       "s": "Az index kicsinyít is, a **pozíció** csak fel-le tolja a betűt, a méret marad. Wordben: Betűtípus ablak > Speciális fül > Pozíció. Így készül a „hullámzó” felirat."
+      },
+      {
+       "t": "h",
+       "s": "Jelek a billentyűzeten túl"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "Beszúrás > Szimbólum: ©, ½, ≤, ☎. A Wingdings, Webdings, Symbol betűtípusban betűk helyett rajzok vannak.",
+        "Az automatikus javítás beírás közben cserél: a `-->` nyíl lesz, a `(c)` pedig ©. Ha nem kell, a csere után azonnal nyomj Ctrl + Z-t: csak a cserét vonja vissza."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Háromféle kötőjel"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Jel",
+         "Billentyű (Word)",
+         "Mit tesz?"
+        ],
+        [
+         "sima kötőjel",
+         "-",
+         "a sor vége itt lehet"
+        ],
+        [
+         "nem törhető",
+         "Ctrl + Shift + -",
+         "a két fél együtt marad"
+        ],
+        [
+         "feltételes",
+         "Ctrl + -",
+         "csak akkor látszik, ha itt törik a szó"
+        ]
+       ]
+      },
+      {
+       "t": "hiba",
+       "s": "A díszbetűk egy részéből hiányzik az ő és az ű. Ilyenkor a program más betűtípusból pótolja, és a „tűzoltó” szó közepén idegen betű virít. Választás előtt próbáld ki ezzel: **árvíztűrő tükörfúrógép**!"
+      },
+      {
+       "t": "tipp",
+       "s": "Az aláhúzás írógépes örökség. Elvágja a g, j, p, y szárát, és ma mindenki linknek nézi. Kiemelésre inkább félkövért vagy dőltet használj."
       }
      ],
      "gy": [
@@ -268,6 +472,15 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Jelöld ki a H2O-ban a 2-est, és kapcsold be az alsó indexet (Ctrl + =), az m3-ban a 3-asnál a felső indexet (Ctrl + Shift + +)."
+        }
+       ]
+      },
+      {
+       "f": "Tervezz céges levélpapír-fejlécet egy kitalált virágboltnak! Legyen benne név, cím, telefonszám, e-mail.",
+       "m": [
+        {
+         "t": "p",
+         "s": "Egy lehetséges megoldás: a név 24 pontos, kiskapitális, 3 pont ritkítással, sötétzöld; alatta 10 pontos talpatlan betűvel a cím, majd ☎ és ✉ szimbólum után a telefonszám és az e-mail. A telefonszámban nem törhető szóközök vannak. Két betűtípusnál ne legyen több."
         }
        ]
       }
@@ -316,6 +529,28 @@ window.TANANYAG = {
         "pirosat"
        ],
        "m": "Csak a vörös összetevő világít, teljes erővel."
+      },
+      {
+       "t": "v",
+       "k": "Mi a különbség a felső index és az emelt pozíció között?",
+       "v": [
+        "az index a betűt ki is csinyíti",
+        "nincs különbség",
+        "a pozíció színez",
+        "az index csak számra működik"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mikor látszik a feltételes kötőjel?",
+       "v": [
+        "csak ha a szó ott törik ketté a sor végén",
+        "mindig",
+        "soha",
+        "csak nyomtatásban"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -330,6 +565,14 @@ window.TANANYAG = {
       {
        "f": "pont (pt)",
        "m": "a betűméret mértékegysége, kb. 0,35 mm"
+      },
+      {
+       "f": "feltételes kötőjel",
+       "m": "olyan elválasztási hely, amely csak sorvégi törésnél jelenik meg"
+      },
+      {
+       "f": "betűstílus",
+       "m": "egy betűtípus változata: normál, félkövér, dőlt"
       }
      ]
     },
@@ -340,7 +583,8 @@ window.TANANYAG = {
      "cel": [
       "beállítod az igazítást, a behúzást, a sorközt és a térközt",
       "felsorolást és többszintű számozott listát készítesz",
-      "szegéllyel és háttérrel kiemelsz egy bekezdést"
+      "szegéllyel és háttérrel kiemelsz egy bekezdést",
+      "pontos méretekkel, Enter és szóköz nélkül építesz fel egy hivatalos iratot"
      ],
      "b": [
       {
@@ -395,6 +639,76 @@ window.TANANYAG = {
       {
        "t": "hiba",
        "s": "A kézzel begépelt „1.” és szóköz nem lista. Ha beszúrsz egy új lépést, mindent újra kell számoznod."
+      },
+      {
+       "t": "h",
+       "s": "Kilépési engedély lépésről lépésre"
+      },
+      {
+       "t": "p",
+       "s": "Három lépésben haladj, mindig ebben a sorrendben: **igazítás → behúzás → térköz**."
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Rész",
+         "Igazítás",
+         "Behúzás",
+         "Térköz"
+        ],
+        [
+         "cégjelzés alatti két adat",
+         "balra",
+         "bal: 11 cm",
+         "0"
+        ],
+        [
+         "cím (16 pont)",
+         "középre",
+         "nincs",
+         "előtte és utána 24 pt"
+        ],
+        [
+         "az engedély szövege (12 pont)",
+         "sorkizárt",
+         "első sor: 0,75 cm",
+         "sorköz: másfeles"
+        ],
+        [
+         "dátum",
+         "balra",
+         "nincs",
+         "előtte 12, utána 24 pt"
+        ],
+        [
+         "aláírás",
+         "középre",
+         "bal: 10 cm",
+         "0"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Kezdésként jelölj ki mindent, és állíts **0 térközt, szimpla sorközt**. A Word alapbeállítása ugyanis 8 pontos térköz és kb. 1,08-os sorköz, ami minden mérést elront."
+      },
+      {
+       "t": "tipp",
+       "s": "Mi történik, ha az egyik bekezdés után 12, a következő előtt 24 pont van? A Word a **nagyobbat** veszi (24), a LibreOffice Writer **összeadja** (36). Ezért biztosabb, ha mindig csak az egyik oldalon állítasz térközt."
+      },
+      {
+       "t": "h",
+       "s": "Listák finomhangolása"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "**Számozás újraindítása:** a második lista önként folytatja az elsőt (5., 6., …). Jobb gomb a számon > Újrakezdés 1-től.",
+        "**Listajel cseréje:** bármilyen szimbólum vagy kép lehet.",
+        "**Rendezés:** ha minden név külön bekezdés, a Kezdőlap A→Z gombja névsorba teszi őket. Számot és dátumot is tud, de meg kell adni a típust.",
+        "A Word a lista elemei közül kiveszi a térközt. Kikapcsolás: Bekezdés ablak, „Ne legyen térköz az azonos stílusú bekezdések között”."
+       ]
       }
      ],
      "gy": [
@@ -413,6 +727,24 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Az aláírás bekezdéseinek nagy bal behúzást (például 9 cm) adsz, és azon belül középre igazítod őket. Így mindkét sor pontosan egymás alatt középen lesz."
+        }
+       ]
+      },
+      {
+       "f": "Írj kérvényt az igazgatónak: hetente egyszer a második órára szeretnél jönni, mert edzésed van! Mik a kötelező részei?",
+       "m": [
+        {
+         "t": "p",
+         "s": "1) Címzett: név, beosztás, iskola. 2) Cím: **Kérvény**, középen. 3) Megszólítás: Tisztelt Igazgató Úr! 4) Ki vagy: név, osztály. 5) Mit kérsz, mettől meddig. 6) Miért. 7) Köszönet. 8) Hely, dátum. 9) Aláírás bal behúzással a jobb oldalon; kiskorúnál a szülőé is. A stílus tömör és udvarias, szleng nélkül."
+        }
+       ]
+      },
+      {
+       "f": "Gépelj be 8 osztálytársnevet, tedd névsorba, majd készíts belőlük kétszintű számozott listát fiú–lány csoporttal!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Nevek külön bekezdésben → kijelölés → Rendezés, Szöveg, Emelkedő. Írd be a két csoportnevet, alájuk húzd a neveket. Kapcsold be a többszintű listát, a neveken állva Tab: 1. Fiúk, 1.1. …, 2. Lányok, 2.1. …"
         }
        ]
       }
@@ -459,6 +791,28 @@ window.TANANYAG = {
         "sorkizárás"
        ],
        "m": "Az utolsó sor ilyenkor balra zárt marad."
+      },
+      {
+       "t": "v",
+       "k": "Egyik bekezdés után 6 pt, a következő előtt 10 pt a térköz. Mennyi lesz közöttük Wordben?",
+       "v": [
+        "10 pt",
+        "16 pt",
+        "6 pt",
+        "4 pt"
+       ],
+       "m": "Writerben 16 pont lenne, mert az összeadja."
+      },
+      {
+       "t": "v",
+       "k": "A második számozott lista 6-tal indul. Mit teszel?",
+       "v": [
+        "számozás újraindítása 1-től",
+        "kézzel átírom a számokat",
+        "törlöm az első listát",
+        "felsorolássá alakítom"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -473,6 +827,14 @@ window.TANANYAG = {
       {
        "f": "sorkizárt",
        "m": "mindkét szélén egyenes szöveg"
+      },
+      {
+       "f": "függő behúzás",
+       "m": "az első sor kijjebb kezdődik, mint a bekezdés többi sora"
+      },
+      {
+       "f": "többszintű lista",
+       "m": "olyan lista, amelynek elemei alárendelt elemeket tartalmaznak"
       }
      ]
     },
@@ -483,7 +845,8 @@ window.TANANYAG = {
      "cel": [
       "órarendet vagy adatlapot készítesz táblázattal",
       "cellákat egyesítesz, szegélyezel, igazítasz",
-      "tabulátorral oszlopokba rendezel egy rövid listát"
+      "tabulátorral oszlopokba rendezel egy rövid listát",
+      "körbefuttatsz egy táblázatot, és megérted a tabulátor eredetét"
      ],
      "b": [
       {
@@ -542,6 +905,44 @@ window.TANANYAG = {
       {
        "t": "tipp",
        "s": "Táblázaton belül a Tab cellát vált, ezért ott Ctrl + Tab írja be a tabulátort."
+      },
+      {
+       "t": "h",
+       "s": "Órarend: 8 óra, 5 nap"
+      },
+      {
+       "t": "p",
+       "s": "Hozz létre fejléccel együtt 6 oszlopos táblázatot. Az oszlop szélességét a vonal húzásával, vagy számmal állíthatod. Hasznos parancsok az Elrendezés fülön:"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "**Oszlopok egyenlő szélességűre** állítása.",
+        "**Cella felosztása:** egy cellából kettő, például A és B csoportnak.",
+        "**Cellamargó:** a szöveg ne érjen a vonalhoz.",
+        "**Szövegirány:** elforgatott fejléc keskeny oszlophoz.",
+        "A kész **táblázatstílusok** csíkozzák a sorokat, így a szem nem téved sort."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "A keskeny táblázat a képhez hasonlóan **körbefuttatható** szöveggel."
+      },
+      {
+       "t": "h",
+       "s": "Honnan jött a tabulátor?"
+      },
+      {
+       "t": "p",
+       "s": "Az írógépen kis fémütközőket lehetett beállítani, és a Tab billentyűre a kocsi a következő ütközőig szaladt. A neve is mutatja: táblázatot (tabulát) készítettek vele. A szövegszerkesztőben akkor is van megálló, ha nem állítasz be semmit: Wordben alapból 1,25 cm-enként."
+      },
+      {
+       "t": "ul",
+       "s": [
+        "Megálló létrehozása: kattints a vonalzóra. Törlés: húzd le róla.",
+        "A tabulátor a **bekezdés** tulajdonsága: Enterre a következő bekezdés örökli.",
+        "Kész tabulátoros szövegből táblázat: Beszúrás > Táblázat > **Szöveg táblázattá alakítása**."
+       ]
       }
      ],
      "gy": [
@@ -560,6 +961,24 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "9 sor (1 fejléc + 8 óra) és 6 oszlop (1 sorszám + 5 nap)."
+        }
+       ]
+      },
+      {
+       "f": "Készíts tépőzáras hirdetést („Kutyát sétáltatok”), alul nyolc letéphető telefonszámmal!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Egysoros, 8 oszlopos táblázat a lap alján, a szövegirány elforgatva 90°-kal, szaggatott függőleges szegéllyel. Írd meg az elsőt, másold a többibe. A sormagasság legyen pontosan 4 cm."
+        }
+       ]
+      },
+      {
+       "f": "Készíts feladatlap-fejlécet: Név, Osztály, Pontszám, kipontozott vonallal!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Balra zárt „Név:”, Tab, majd „Osztály:”, Tab, „Pont:”, Tab. A megállók 9, 13 és 16 cm-nél vannak, mindegyik előtt pontozott kitöltéssel. A kitöltő karakter rajzolja a vonalat, nem a pont billentyű."
         }
        ]
       }
@@ -606,6 +1025,28 @@ window.TANANYAG = {
         "ctrl tab"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Hogyan törölsz egy tabulátorpozíciót?",
+       "v": [
+        "lehúzom a vonalzóról",
+        "Backspace",
+        "dupla Enter",
+        "új bekezdést kezdek"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Sorokba írt, tabulátorral tagolt adatból gyorsan táblázat kell. Mi a megoldás?",
+       "v": [
+        "szöveg táblázattá alakítása",
+        "újragépelés",
+        "képernyőkép",
+        "hasábok"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -620,6 +1061,10 @@ window.TANANYAG = {
       {
        "f": "cellaegyesítés",
        "m": "szomszédos cellák összevonása egyetlen cellává"
+      },
+      {
+       "f": "cellamargó",
+       "m": "a cella szegélye és tartalma közötti hely"
       }
      ]
     },
@@ -630,7 +1075,9 @@ window.TANANYAG = {
      "cel": [
       "képet illesztesz be, és beállítod a körbefuttatást",
       "alakzatokat és feliratokat csoportosítasz",
-      "matematikai képletet írsz a képletszerkesztővel"
+      "matematikai képletet írsz a képletszerkesztővel",
+      "képaláírást szúrsz be automatikus számozással",
+      "magyarázó ábrát készítesz nyilakkal"
      ],
      "b": [
       {
@@ -660,6 +1107,57 @@ window.TANANYAG = {
       {
        "t": "hiba",
        "s": "Internetről letöltött képnél a „megtaláltam a keresőben” nem engedély. Keress szabadon felhasználható képet, és írd oda a forrást!"
+      },
+      {
+       "t": "h",
+       "s": "„Az idő pénz”: kép pontosan a helyén"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "Beszúrás > Kép.",
+        "Méret számmal, az **oldalarány rögzítésével**.",
+        "Körbefuttatás: négyzetes. A kép a szöveg **szélén** legyen: ha középre teszed, a szem elveszíti a sort.",
+        "Távolság a szövegtől: 0,3–0,5 cm.",
+        "Jobb gomb > **Felirat beszúrása**. A program számozza: 1. ábra, 2. ábra. Ha új képet szúrsz közéjük, frissítés után átszámoz.",
+        "Kép + felirat kijelölése, **csoportosítás**."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "A program vágni, színezni, keretezni is tud, sőt egyszerű **hátteret is eltávolít**. A szövegbe ágyazott kép egy nagy betű: emelni és süllyeszteni is lehet az alapvonalhoz képest."
+      },
+      {
+       "t": "h",
+       "s": "Magyarázó ábra: a rák testrészei"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "A képet fuss körbe négyzetesen, majd küldd hátra.",
+        "Rajzolj egy vonalat, a végén nyílheggyel, 2–3 pont vastagon.",
+        "Tegyél mellé téglalapot, kitöltés és körvonal nélkül. Ebbe írd: „fejtor”.",
+        "Jelöld ki a kettőt, és **másold** annyiszor, ahány felirat kell. Így minden nyíl egyforma lesz.",
+        "A két pár csáphoz kapcsos zárójel alakzatot használj.",
+        "A végén mindent csoportosíts."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Közepek képlete"
+      },
+      {
+       "t": "p",
+       "s": "Gyakorló az egyenletszerkesztőhöz: harmonikus ≤ mértani ≤ számtani ≤ négyzetes közép, pozitív számokra."
+      },
+      {
+       "t": "kod",
+       "ny": "keplet",
+       "s": "2/(1/a + 1/b) ≤ √(a·b) ≤ (a+b)/2 ≤ √((a²+b²)/2)"
+      },
+      {
+       "t": "p",
+       "s": "Ha a = 2 és b = 8: 3,2 ≤ 4 ≤ 5 ≤ 5,83."
       }
      ],
      "gy": [
@@ -678,6 +1176,24 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Mert különben a kép elmozdításakor a nyilak és feliratok a régi helyükön maradnak."
+        }
+       ]
+      },
+      {
+       "f": "Írj kétoldalas tanulmányt a golyóstollról! Milyen lépésekben haladsz?",
+       "m": [
+        {
+         "t": "p",
+         "s": "1) Vázlat: mi volt előtte, Bíró László ötlete, hogyan működik, ma. 2) Két-három független forrás, a címük és a letöltés napja feljegyezve. 3) Szöveg saját szavakkal, Címsor stílusokkal. 4) Minden kép azonos szélességű (6 cm), négyzetes körbefuttatás, felirattal. 5) A végén Források."
+        }
+       ]
+      },
+      {
+       "f": "Számold ki a négy közepet, ha a = 4 és b = 9!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Harmonikus: 2/(1/4 + 1/9) = 72/13 ≈ **5,54**. Mértani: √36 = **6**. Számtani: **6,5**. Négyzetes: √((16+81)/2) = √48,5 ≈ **6,96**. A sorrend valóban növekvő."
         }
        ]
       }
@@ -715,6 +1231,28 @@ window.TANANYAG = {
         "jobb lesz a felbontás"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Miért jobb a beszúrt felirat, mint a kézzel gépelt „3. ábra”?",
+       "v": [
+        "automatikusan átszámozódik",
+        "színesebb",
+        "kisebb a fájl",
+        "nem nyomtatódik ki"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Hová tedd a körbefuttatott képet?",
+       "v": [
+        "a szöveg bal vagy jobb szélére",
+        "a sorok közepére",
+        "mindegy",
+        "mindig a margón kívülre"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -725,6 +1263,10 @@ window.TANANYAG = {
       {
        "f": "csoportosítás",
        "m": "több objektum összekapcsolása, hogy egyként lehessen kezelni"
+      },
+      {
+       "f": "képaláírás",
+       "m": "a képhez tartozó, általában számozott magyarázó szöveg"
       }
      ]
     },
@@ -735,7 +1277,9 @@ window.TANANYAG = {
      "cel": [
       "a célnak megfelelő fájlformátumot választasz",
       "papírtakarékosan nyomtatsz",
-      "megosztasz egy dokumentumot a megfelelő jogosultsággal"
+      "megosztasz egy dokumentumot a megfelelő jogosultsággal",
+      "rendbe teszel egy elrontott dokumentumot cserével",
+      "beállítod a papírt, a tájolást és a vízjelet"
      ],
      "b": [
       {
@@ -786,6 +1330,71 @@ window.TANANYAG = {
       {
        "t": "tipp",
        "s": "Beadandót PDF-ben küldj, ha csak olvasni kell, és docx-ben, ha a tanár bele is javít."
+      },
+      {
+       "t": "h",
+       "s": "Oldalbeállítás"
+      },
+      {
+       "t": "p",
+       "s": "Papírméret (A4: 21 × 29,7 cm), **álló** vagy **fekvő** tájolás, margók, vízjel (halvány MINTA vagy TERVEZET felirat), oldalszegély. A margókon belüli rész a **szövegtükör**. Ezeket kezdéskor állítsd be, mert később minden kép elmozdul."
+      },
+      {
+       "t": "h",
+       "s": "Automatikus mentés"
+      },
+      {
+       "t": "p",
+       "s": "A program pár percenként háttérmentést készít, így áramszünetkor csak az utolsó percek vesznek el. Ettől még te is ments: **Ctrl + S**."
+      },
+      {
+       "t": "h",
+       "s": "Mit tud a PDF?"
+      },
+      {
+       "t": "p",
+       "s": "Minden eszközön, minden felbontásban ugyanúgy néz ki. Lehet benne kitölthető **űrlapmező**, kiemelés, megjegyzés, működő tartalomjegyzék. A Word meg is nyitja szerkesztésre, de a tördelés közben elcsúszhat."
+      },
+      {
+       "t": "h",
+       "s": "Mentsük meg a dokumentumot!"
+      },
+      {
+       "t": "p",
+       "s": "Valaki szóközzel és Enterrel tördelt húsz oldalt. Kézzel reménytelen, **cserével** két perc (Ctrl + H). Wordben a bekezdésjel kódja `^p`, minden cserét addig ismételj, amíg 0 találat nem marad:"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Mit?",
+         "Mire?"
+        ],
+        [
+         "két szóköz",
+         "egy szóköz"
+        ],
+        [
+         "`^p` + szóköz",
+         "`^p`"
+        ],
+        [
+         "szóköz + `^p`",
+         "`^p`"
+        ],
+        [
+         "`^p^p`",
+         "`^p`"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Végül jelölj ki mindent, és **Összes formázás eltávolítása**. Tiszta lappal indulsz."
+      },
+      {
+       "t": "hiba",
+       "s": "Ha a dupla bekezdésjelekkel kezded, a köztük bujkáló szóközök miatt nem mindet találja meg. Előbb a szóközök!"
       }
      ],
      "gy": [
@@ -804,6 +1413,24 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Oldalak: 3-8 (6 oldal), 2 oldal egy lapra, kétoldalas nyomtatás. Így 2 papírlap elég: az elsőre 4, a másodikra 2 oldal kerül."
+        }
+       ]
+      },
+      {
+       "f": "A „szóköz-szóköz → szóköz” cserét hányszor kell lefuttatni, ha a szövegben egy helyen 8 szóköz áll egymás után?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Minden futás megfelezi: 8 → 4 → 2 → 1, tehát **3 csere** javít, és a negyedik futás mutatja a 0 találatot."
+        }
+       ]
+      },
+      {
+       "f": "Tervezz emléklapot Julius Caesarnak a Rubicon átlépéséhez! Mit állítasz be az oldalon?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Fekvő A4, 2 cm margó, díszes oldalszegély, halvány háttérkép vízjelként. Cím 48 pont, név 36 pont kiskapitális, dátum: Kr. e. 49. január. Alul két aláíráshely rejtett szegélyű táblázattal."
         }
        ]
       }
@@ -850,6 +1477,28 @@ window.TANANYAG = {
         ".odt"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mi a helyes sorrend egy szóközökkel telezsúfolt szövegnél?",
+       "v": [
+        "előbb a szóközöket, aztán az üres bekezdéseket cseréled",
+        "előbb az üres bekezdéseket",
+        "mindegy",
+        "előbb a betűtípust"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Hol kell a fekvő tájolás?",
+       "v": [
+        "széles táblázatnál, emléklapnál",
+        "önéletrajznál",
+        "regénynél",
+        "kérvénynél"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -860,6 +1509,14 @@ window.TANANYAG = {
       {
        "f": "verzióelőzmények",
        "m": "a dokumentum korábbi mentett állapotai, amelyek visszaállíthatók"
+      },
+      {
+       "f": "szövegtükör",
+       "m": "az oldal margókon belüli, szöveggel kitölthető része"
+      },
+      {
+       "f": "vízjel",
+       "m": "a szöveg mögé kerülő halvány felirat vagy kép"
       }
      ]
     },
@@ -869,7 +1526,8 @@ window.TANANYAG = {
      "o": "31–32",
      "cel": [
       "elmagyarázod, mi a törzsdokumentum és az adatforrás",
-      "személyre szóló levelet készítesz sok címzettnek"
+      "személyre szóló levelet készítesz sok címzettnek",
+      "szűröd a címzetteket, és tudod, hol kell hibát javítani"
      ],
      "b": [
       {
@@ -901,6 +1559,24 @@ window.TANANYAG = {
       {
        "t": "hiba",
        "s": "Ha az adatforrás első sora üres vagy cím van benne, a program nem találja a mezőneveket."
+      },
+      {
+       "t": "h",
+       "s": "Mielőtt nyomtatsz"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "Az adatforrás lehet Excel-táblázat, Word-táblázat, csv fájl vagy adatbázis.",
+        "**Szűrés:** Levelezés > Címzettlista szerkesztése. Például csak azok, akiknél az Eredmény „felvéve”.",
+        "**Rendezés:** ugyanitt, például irányítószám szerint, mert úgy olcsóbb a postázás.",
+        "**Egyesítés új dokumentumba:** minden levél külön szakasz lesz, végiglapozhatod nyomtatás előtt.",
+        "**Ha…akkor…egyébként szabály:** a szöveg egy része függhet az adattól: „Gratulálunk!” vagy „Sajnáljuk”."
+       ]
+      },
+      {
+       "t": "hiba",
+       "s": "Hibát találtál az egyesített, 200 leveles dokumentumban? Ne ott javítsd! A **törzsdokumentumban** egyszer kell kijavítani, majd újra egyesíteni."
       }
      ],
      "gy": [
@@ -910,6 +1586,15 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Például: Név, Osztály, Helyezés. A törzsdokumentum mondata: «Név» («Osztály») a versenyen «Helyezés». helyezést ért el."
+        }
+       ]
+      },
+      {
+       "f": "Papírgyűjtésről készül emléklap. Írd meg az adatforrást és a törzs mondatát!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Adatforrás: `Osztály | Mennyiség | Helyezés`, például 9.a | 412 | 2. A törzs: „A(z) «Osztály» osztály «Mennyiség» kg papírt gyűjtött, és ezzel a(z) «Helyezés». helyen végzett.” Szűrés: Mennyiség > 0."
         }
        ]
       }
@@ -947,6 +1632,28 @@ window.TANANYAG = {
         "50"
        ],
        "m": "Minden rekordból egy."
+      },
+      {
+       "t": "v",
+       "k": "180 egyesített levélben ugyanaz az elírás van. Hol javítod?",
+       "v": [
+        "a törzsdokumentumban, majd újra egyesítek",
+        "mind a 180 levélben",
+        "az adatforrásban",
+        "a nyomtatón"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Csak a felvetteknek szeretnél levelet küldeni. Mit használsz?",
+       "v": [
+        "a címzettek szűrését",
+        "törlöm a többieket a forrásból",
+        "két nyomtatót",
+        "hasábokat"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -961,6 +1668,10 @@ window.TANANYAG = {
       {
        "f": "adatforrás",
        "m": "a körlevél változó adatait tartalmazó táblázat"
+      },
+      {
+       "f": "egyesítés",
+       "m": "az adatforrás és a törzsdokumentum összeolvasztása kész levelekké"
       }
      ]
     },
@@ -970,7 +1681,9 @@ window.TANANYAG = {
      "o": "33–40",
      "cel": [
       "stílusokkal egységesen formázol, és automatikus tartalomjegyzéket készítesz",
-      "élőfejet, oldalszámot, lábjegyzetet és hasábot használsz"
+      "élőfejet, oldalszámot, lábjegyzetet és hasábot használsz",
+      "saját stílust hozol létre, és elkerülöd a lap alján maradó címet",
+      "szakaszokkal keversz álló és fekvő, egy- és többhasábos részt"
      ],
      "b": [
       {
@@ -1027,6 +1740,80 @@ window.TANANYAG = {
       {
        "t": "hiba",
        "s": "A nagybetűs, vastagra állított sor még nem címsor. A tartalomjegyzék csak a stílust látja, a kinézetet nem."
+      },
+      {
+       "t": "h",
+       "s": "Stílus módosítása mintáról"
+      },
+      {
+       "t": "p",
+       "s": "Formázz meg egyetlen Címsor 2 bekezdést (például 16 pont, sötétkék, előtte 18, utána 12 pont térköz), majd jobb gomb a Címsor 2 stíluson: **Frissítés a kijelölés formátumára**. Az összes ilyen cím átveszi."
+      },
+      {
+       "t": "p",
+       "s": "Saját stílus ugyanígy születik: formázd meg a bekezdést (dőlt, 3 cm bal behúzás, utána 18 pont), majd Stílus létrehozása, név: bevezető. Ezután bárhol egy kattintás."
+      },
+      {
+       "t": "hiba",
+       "s": "Ha a Normál stílusnak 0,8 cm első sor behúzást adsz, a **címsoraid is behúzódnak**, mert a Normálra épülnek. Tiszta megoldás: hozz létre főszöveg stílust, és a Normált hagyd békén."
+      },
+      {
+       "t": "h",
+       "s": "Lap alján, lap tetején"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Beállítás",
+         "Mire jó?"
+        ],
+        [
+         "együtt a következővel",
+         "a cím nem marad egyedül a lap alján"
+        ],
+        [
+         "egy oldalra",
+         "a bekezdést nem vágja ketté"
+        ],
+        [
+         "új oldalra",
+         "minden fejezet új lapon kezdődik"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Árvasor:** a bekezdés első sora egyedül marad a lap alján. **Fattyúsor:** az utolsó sora egyedül kerül a következő lap tetejére."
+      },
+      {
+       "t": "h",
+       "s": "Szakasz"
+      },
+      {
+       "t": "p",
+       "s": "A **szakasz** a dokumentum olyan része, amelynek saját oldalbeállítása van: margó, tájolás, oldalszámozás, hasábok. Egy fekvő táblázathoz a hosszú, álló dokumentumban szakasztörés kell előtte és utána. Hasábolásnál a program ezt magától megteszi: egy középső kéthasábos résszel **három szakasz** lesz."
+      },
+      {
+       "t": "h",
+       "s": "Elválasztás és az „utcák”"
+      },
+      {
+       "t": "p",
+       "s": "Keskeny, sorkizárt hasábban a széles szóközök fehér csíkokká, **utcákká** állnak össze. Gyógymód: Elrendezés > Elválasztás > Automatikus. Ha rossz helyen választ el, feltételes kötőjellel javítsd."
+      },
+      {
+       "t": "h",
+       "s": "További elemek"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "**Iniciálé:** a bekezdés díszes, több soros kezdőbetűje.",
+        "**Szövegdoboz:** szabadon elhelyezhető szöveg, például fogalomgyűjtemény a lap szélén.",
+        "**Végjegyzet:** mint a lábjegyzet, de a dokumentum végén.",
+        "**Tartalomjegyzék:** megadható, hány szintet mutasson, és PDF-ben is kattintható marad."
+       ]
       }
      ],
      "gy": [
@@ -1090,6 +1877,39 @@ window.TANANYAG = {
         "F9"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mi a fattyúsor?",
+       "v": [
+        "a bekezdés utolsó sora egyedül a következő oldal tetején",
+        "a cím az oldal alján",
+        "üres sor a szöveg végén",
+        "dupla szóköz"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Egyetlen oldalt fekvőre állítanál egy álló dokumentumban. Mi kell hozzá?",
+       "v": [
+        "szakasztörés előtte és utána",
+        "oldaltörés",
+        "tabulátor",
+        "új betűtípus"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Hány szakasz lesz, ha a szöveg közepét kéthasábossá teszed?",
+       "v": [
+        "3",
+        "2",
+        "1",
+        "4"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -1104,6 +1924,345 @@ window.TANANYAG = {
       {
        "f": "lábjegyzet",
        "m": "az oldal alján elhelyezett, számmal jelölt megjegyzés"
+      },
+      {
+       "f": "szakasz",
+       "m": "a dokumentum önálló oldalbeállítású része"
+      },
+      {
+       "f": "iniciálé",
+       "m": "a bekezdés megnagyobbított, díszes kezdőbetűje"
+      },
+      {
+       "f": "árvasor",
+       "m": "a bekezdés első sora, ha egyedül marad a lap alján"
+      }
+     ]
+    },
+    {
+     "id": "nagymunkaabudapestdokume33-40",
+     "cim": "Nagy munka: a Budapest-dokumentum",
+     "o": "33–40",
+     "cel": [
+      "végigviszel egy teljes, többoldalas formázást",
+      "jó sorrendben dolgozol: stílus, oldal, elemek, tartalomjegyzék"
+     ],
+     "b": [
+      {
+       "t": "p",
+       "s": "Ez a fejezet záró feladata. Amit eddig külön tanultál, itt egyetlen dokumentumban találkozik. Forrás: Budapest_nyers.txt és az Övezetek kép a tankönyv fájljai közül. Szánj rá legalább egy órát!"
+      },
+      {
+       "t": "h",
+       "s": "Miért fontos a sorrend?"
+      },
+      {
+       "t": "p",
+       "s": "Először a **stílusok**, mert ezek mindent mozgatnak. Utána az **oldal** (margó, élőfej). Csak ezután a képek, táblázatok, végül a tartalomjegyzék. Fordítva minden lépés elrontaná az előzőt."
+      },
+      {
+       "t": "h",
+       "s": "A lépések"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "Címsor 1, 2, 3 stílus a címekre, a Normál vagy főszöveg beállítása.",
+        "Margó: felül 2,5 cm, máshol 3 cm.",
+        "Élőfej: az első oldalon semmi, a páros oldalakon Világvárosok balra zárva, a páratlanokon Budapest jobbra zárva. Az élőlábban oldalszám, ugyanígy tükrözve.",
+        "Lábjegyzet egyéni jellel (`*`) Soroksár önállósodásához.",
+        "A tabulátorral tagolt adatokból táblázat.",
+        "Iniciálé a Két évezred… rész elején, utána két szó kiskapitálissal.",
+        "Övezetek kép: 5 cm magas, négyzetes körbefuttatás, felirattal csoportosítva.",
+        "Felsorolás saját, városra utaló listajellel.",
+        "Az összefoglaló kérdések számozott listában.",
+        "A fogalmak 5 cm széles szövegdobozban, 10 pontos talpatlan betűvel.",
+        "Az Élhető főváros szövege két hasábban, elválasztó vonallal.",
+        "Automatikus elválasztás.",
+        "Tartalomjegyzék frissítése.",
+        "Mentés docx vagy odt formátumban, majd PDF-be."
+       ]
+      },
+      {
+       "t": "tipp",
+       "s": "A páros oldal a könyvben a **bal** oldal. Ezért kerül ott az oldalszám és az élőfej balra: így mindig a lap külső szélén van, ahol lapozás közben látod."
+      },
+      {
+       "t": "hiba",
+       "s": "Hasáboláskor ne jelöld ki a szöveg utáni üres bekezdést, különben a szakasztörés rossz helyre kerül, és egyetlen hosszú hasáb lesz."
+      }
+     ],
+     "gy": [
+      {
+       "f": "Hogyan ellenőrzöd két perc alatt, hogy valóban stílusokkal dolgoztál?",
+       "m": [
+        {
+         "t": "p",
+         "s": "1) Nézet > Navigációs ablak: ha itt minden cím látszik a jó szinten, a címsorok rendben vannak. 2) ¶ bekapcsolása: nincs üres bekezdés és dupla szóköz. 3) Írd át a Címsor 2 színét: ha minden alcím változik, jó. 4) Frissítsd a tartalomjegyzéket: nem kerülhet bele folyó szöveg."
+        }
+       ]
+      },
+      {
+       "f": "A tartalomjegyzékbe bekerült egy teljes bekezdés. Mi történt?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Az a bekezdés tévedésből címsorstílust kapott, valószínűleg mert a cím és a szöveg között nem Enter, hanem Shift + Enter volt. Tedd be az Entert, állítsd a szöveget Normálra, majd F9."
+        }
+       ]
+      },
+      {
+       "f": "Miért írunk az első oldalra eltérő élőfejet?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Mert ott maga a cím áll, fölötte az ismétlése fölösleges. Az iskolai dolgozatok címlapján sincs oldalszám."
+        }
+       ]
+      }
+     ],
+     "k": [
+      {
+       "t": "v",
+       "k": "Mi legyen az első lépés egy hosszú dokumentum formázásánál?",
+       "v": [
+        "a stílusok beállítása",
+        "a képek beszúrása",
+        "a tartalomjegyzék",
+        "az oldalszámozás"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Hol áll egy könyvben a páros oldalak oldalszáma?",
+       "v": [
+        "bal szélen",
+        "jobb szélen",
+        "mindig középen",
+        "a gerincnél"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Hol látod egyszerre az összes címet?",
+       "v": [
+        "a Navigációs ablakban",
+        "a nyomtatóban",
+        "a vonalzón",
+        "a vágólapon"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mi utal arra, hogy üres Enterekkel tagolták a szöveget?",
+       "v": [
+        "egymás alatti ¶ jelek",
+        "piros hullám",
+        "kék aláhúzás",
+        "szürke háttér"
+       ],
+       "m": ""
+      }
+     ],
+     "sz": [
+      {
+       "f": "navigációs ablak",
+       "m": "a dokumentum címsorait fa szerkezetben mutató ablaktábla"
+      },
+      {
+       "f": "szövegdoboz",
+       "m": "a szövegtől független, szabadon elhelyezhető szövegtároló"
+      }
+     ]
+    },
+    {
+     "id": "hivatalosiratoklevlnletr15-30",
+     "cim": "Hivatalos iratok: levél, önéletrajz, űrlap",
+     "o": "15–30",
+     "cel": [
+      "hivatalos levelet és önéletrajzot írsz a szokásos szerkezetben",
+      "kitölthető űrlapot készítesz, és megjelölöd a forrásaidat"
+     ],
+     "b": [
+      {
+       "t": "p",
+       "s": "Egy jól szerkesztett irat akkor is érvel melletted, amikor nem vagy ott. A szabályok azért jók, mert a másik fél fél perc alatt megtalálja, amit keres."
+      },
+      {
+       "t": "h",
+       "s": "A hivatalos levél részei"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Rész",
+         "Hol?"
+        ],
+        [
+         "feladó neve, címe, elérhetősége",
+         "bal felül"
+        ],
+        [
+         "címzett neve, beosztása, címe",
+         "alatta"
+        ],
+        [
+         "tárgy, hivatkozási szám",
+         "jobb oldalt"
+        ],
+        [
+         "megszólítás: Tisztelt …!",
+         "felkiáltójel, utána új bekezdés nagybetűvel"
+        ],
+        [
+         "mit szeretnék, miért, meddig",
+         "2–3 rövid bekezdés"
+        ],
+        [
+         "Üdvözlettel / Tisztelettel",
+         "a szöveg alatt"
+        ],
+        [
+         "hely, dátum, aláírás",
+         "alul"
+        ],
+        [
+         "mellékletek felsorolása",
+         "legalul"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Önéletrajz (Europass)"
+      },
+      {
+       "t": "p",
+       "s": "Az **Europass** az Európai Unió ingyenes, webes önéletrajz-készítője: kitöltöd a mezőket, és PDF-ben letöltöd. Részei: személyes adatok, tanulmányok, munkatapasztalat (a **legfrissebb elöl**), nyelvtudás, digitális készségek. Középiskolásként ide írható a szakkör, verseny, önkéntes munka is."
+      },
+      {
+       "t": "ul",
+       "s": [
+        "Terjedelem: 1, legfeljebb 2 oldal.",
+        "E-mail-cím: név alapú, ne `cukikutyus2010`.",
+        "Csak igaz állítás legyen benne: az interjún rákérdeznek."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Kitölthető űrlap"
+      },
+      {
+       "t": "p",
+       "s": "Wordben a Fejlesztőeszközök lapon szúrsz be **szövegmezőt, jelölőnégyzetet, legördülő listát, dátumválasztót**, majd korlátozod a szerkesztést: a kitöltő csak a mezőkbe írhat. Ezután mentsd PDF-be vagy sablonként (.dotx)."
+      },
+      {
+       "t": "h",
+       "s": "Forrás megjelölése"
+      },
+      {
+       "t": "p",
+       "s": "Idézetnél idézőjel **és** forrás kell, saját szavas összefoglalónál is kell forrás."
+      },
+      {
+       "t": "kod",
+       "ny": "leiras",
+       "s": "Könyv:    Szerző: Cím. Kiadó, hely, évszám, oldalszám.\nWeboldal: Szerző: A cikk címe. A webhely neve, URL (letöltés: 2026. 10. 12.)"
+      },
+      {
+       "t": "hiba",
+       "s": "„Forrás: internet” vagy „Forrás: Google” nem forrás. A Google csak odavezetett: az oldal címét kell megadni."
+      }
+     ],
+     "gy": [
+      {
+       "f": "Írd meg Mátyás király önéletrajzának két bejegyzését Europass-sorrendben!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Munkatapasztalat: 1469–1490 cseh király (Morvaország, Szilézia), majd 1458–1490 magyar király (Buda): a fekete sereg megszervezése, a Corvina könyvtár alapítása. Nyelvek: magyar, latin, cseh. A legkésőbb kezdődött tisztség kerül előre."
+        }
+       ]
+      },
+      {
+       "f": "Melyik beviteli elem illik ezekhez: osztály, születési dátum, „Hozzájárulok a fényképezéshez”, megjegyzés?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Osztály: legördülő lista. Dátum: dátumválasztó. Hozzájárulás: jelölőnégyzet. Megjegyzés: szövegmező. A cél, hogy minél kevesebbet kelljen gépelni, és ne lehessen elrontani."
+        }
+       ]
+      },
+      {
+       "f": "Javítsd ki: „Hali Igazgató! Holnap nem jövök, mert dolgom van. Peti”",
+       "m": [
+        {
+         "t": "p",
+         "s": "Tárgy: Hiányzási kérelem – Kiss Péter, 9.b. Tisztelt Igazgató Úr! Kérem, engedélyezze, hogy 2026. október 13-án családi okból távol maradjak az iskolából. A tananyagot pótolom. Köszönettel: Kiss Péter, 9.b"
+        }
+       ]
+      }
+     ],
+     "k": [
+      {
+       "t": "v",
+       "k": "Milyen sorrendben áll a munkatapasztalat az önéletrajzban?",
+       "v": [
+        "a legfrissebb elöl",
+        "a legrégebbi elöl",
+        "ábécérendben",
+        "fontosság szerint véletlenül"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Melyik jó forrásmegjelölés?",
+       "v": [
+        "Szerző, cím, webhely, URL, letöltés dátuma",
+        "Google",
+        "internet",
+        "Wikipédia, tavaly"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Miért korlátozod az űrlap szerkesztését?",
+       "v": [
+        "hogy csak a mezőket lehessen kitölteni",
+        "hogy kisebb legyen",
+        "hogy ne lehessen nyomtatni",
+        "hogy színes legyen"
+       ],
+       "m": ""
+      },
+      {
+       "t": "be",
+       "k": "Mi a neve az EU egységes önéletrajzformátumának?",
+       "v": [
+        "Europass",
+        "Europass önéletrajz"
+       ],
+       "m": ""
+      }
+     ],
+     "sz": [
+      {
+       "f": "Europass",
+       "m": "az Európai Unió egységes, online szerkeszthető önéletrajza"
+      },
+      {
+       "f": "űrlapmező",
+       "m": "a dokumentum kitölthető eleme, például jelölőnégyzet vagy legördülő lista"
+      },
+      {
+       "f": "forráshivatkozás",
+       "m": "a felhasznált mű pontos, visszakereshető megadása"
       }
      ]
     }
@@ -1119,7 +2278,8 @@ window.TANANYAG = {
      "cel": [
       "kiszámolod egy kép tárigényét",
       "tudod, mi a felbontás, a színmélység és az RGB",
-      "jpg, png és gif közül a megfelelőt választod"
+      "jpg, png és gif közül a megfelelőt választod",
+      "megkülönbözteted a ppi-t és a dpi-t, és értelmezed a képarányt"
      ],
      "b": [
       {
@@ -1179,6 +2339,62 @@ window.TANANYAG = {
       {
        "t": "abra",
        "s": "nagyitas"
+      },
+      {
+       "t": "h",
+       "s": "Megapixel és képarány"
+      },
+      {
+       "t": "p",
+       "s": "12 megapixel például 4000 × 3000 képpont: 12 millió. A **képarány** itt 4 : 3. A videó 16 : 9, a klasszikus fotópapír 3 : 2. Ha más arányú helyre teszed a képet, vagy levágsz belőle, vagy üres sáv marad."
+      },
+      {
+       "t": "h",
+       "s": "A 32 bites szín"
+      },
+      {
+       "t": "p",
+       "s": "24 bit a színnek (3 · 8), és 8 bit az **alfának**, vagyis az átlátszóságnak. Az alfa 0–255 közötti szám: 0 teljesen átlátszó, 255 teljesen takar."
+      },
+      {
+       "t": "h",
+       "s": "ppi vagy dpi?"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Rövidítés",
+         "Mit számol?",
+         "Hol?"
+        ],
+        [
+         "ppi (pixel per inch)",
+         "képpontok 1 hüvelyken",
+         "kijelző, digitális kép"
+        ],
+        [
+         "dpi (dot per inch)",
+         "festékpontok 1 hüvelyken",
+         "nyomtató, lapolvasó"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Szép fotónyomathoz kb. 300 képpont kell hüvelykenként. A 4000 képpont széles kép így 4000 : 300 ≈ 13,3 hüvelyk, azaz kb. **34 cm** széles lehet."
+      },
+      {
+       "t": "h",
+       "s": "Mekkora fájl lesz?"
+      },
+      {
+       "t": "p",
+       "s": "A bmp egy 54 bájtos fejlécből és a nyers képpontokból áll. Egy 36 megapixeles kép három formátumban nagyjából: bmp 103, png 41,5, jpg 20,4 MB. A jpg arányát mentéskor a **minőség** csúszka szabja meg."
+      },
+      {
+       "t": "tipp",
+       "s": "Ismert képszerkesztők: GIMP (ingyenes), Photoshop, Lightroom, PaintShop Pro, böngészőben a Pixlr vagy a Photopea."
       }
      ],
      "gy": [
@@ -1197,6 +2413,33 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "PNG. A jpg nem tud átlátszóságot, és az éles szélek mellett foltos lesz."
+        }
+       ]
+      },
+      {
+       "f": "Mekkora a tárigénye egy 16 megapixeles, 24 bites bmp képnek?",
+       "m": [
+        {
+         "t": "p",
+         "s": "16 000 000 · 3 = 48 000 000 bájt, a fejléc 54 bájtja elhanyagolható. 48 000 000 : 1 048 576 ≈ **45,8 MiB**."
+        }
+       ]
+      },
+      {
+       "f": "Egy 1200 × 800 képpontos képet 300 dpi-vel nyomtatsz. Mekkora lesz papíron?",
+       "m": [
+        {
+         "t": "p",
+         "s": "1200 : 300 = 4 hüvelyk = 10,16 cm széles, 800 : 300 ≈ 2,67 hüvelyk ≈ **6,8 cm** magas. Plakátra tehát kevés."
+        }
+       ]
+      },
+      {
+       "f": "Rajzolj „20%-os lejtő” közlekedési táblát 400 × 400 képpontos vászonra!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Piros keretes, fehér háromszög; benne fekete, lejtős háromszög és a 20% felirat. Ments png-be: éles szélek, kevés szín. Jpg-nél a piros szélek mellett elmosódott foltok lennének."
         }
        ]
       }
@@ -1244,6 +2487,27 @@ window.TANANYAG = {
         "30000 bájt"
        ],
        "m": "100 · 100 · 3."
+      },
+      {
+       "t": "v",
+       "k": "Mit jelent a 0 érték az alfa-csatornán?",
+       "v": [
+        "teljesen átlátszó",
+        "fekete",
+        "teljesen takar",
+        "hibás képpont"
+       ],
+       "m": ""
+      },
+      {
+       "t": "be",
+       "k": "Hány megapixeles a 4000 × 3000 képpontos kép?",
+       "v": [
+        "12",
+        "12 MP",
+        "12 megapixel"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -1258,6 +2522,14 @@ window.TANANYAG = {
       {
        "f": "veszteséges tömörítés",
        "m": "kisebb fájl részletek végleges elhagyásával"
+      },
+      {
+       "f": "képarány",
+       "m": "a kép szélességének és magasságának aránya"
+      },
+      {
+       "f": "dpi",
+       "m": "a nyomtató vagy lapolvasó pontjainak száma hüvelykenként"
       }
      ]
     },
@@ -1268,7 +2540,8 @@ window.TANANYAG = {
      "cel": [
       "kiválasztod a feladathoz illő kijelölőeszközt",
       "rétegekkel és maszkkal dolgozol, az eredeti kép épségben marad",
-      "érted az átlátszóságot és az alfa-csatornát"
+      "érted az átlátszóságot és az alfa-csatornát",
+      "kijelöléseket kombinálsz, és alakzatot rajzolsz kijelölésből"
      ],
      "b": [
       {
@@ -1323,6 +2596,90 @@ window.TANANYAG = {
       {
        "t": "tipp",
        "s": "Dolgozz a program saját formátumában (GIMP: xcf), mert az megőrzi a rétegeket. A jpg egyetlen réteggé lapítja a képet."
+      },
+      {
+       "t": "h",
+       "s": "Kijelölések kombinálása (GIMP)"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Művelet",
+         "Billentyű"
+        ],
+        [
+         "hozzáadás",
+         "Shift nyomva a kijelölés megkezdésekor"
+        ],
+        [
+         "kivonás",
+         "Ctrl"
+        ],
+        [
+         "metszet",
+         "Ctrl + Shift"
+        ],
+        [
+         "megfordítás (invertálás)",
+         "Ctrl + I"
+        ],
+        [
+         "kijelölés megszüntetése",
+         "Ctrl + Shift + A"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Négyzethez, körhöz **kijelölés közben** nyomd le a Shiftet. A Kijelölés menüben szűkíthetsz, bővíthetsz, sőt **keretet** is csinálhatsz: így lesz a körből gyűrű."
+      },
+      {
+       "t": "p",
+       "s": "A lasszóval húzhatsz szabadon, vagy kattintgathatsz: ilyenkor egyenes szakaszok kötik össze a pontokat. Pontos munkához kapcsold be a **rácsot** és húzz **segédvonalat** a vonalzóról."
+      },
+      {
+       "t": "tipp",
+       "s": "A pixelgrafikában nincs „kör objektum”. Alakzatot így rajzolsz: **kijelölés → kitöltés a festékesvödörrel**, vagy a kijelölés körberajzolása."
+      },
+      {
+       "t": "h",
+       "s": "Réteggel dolgozni"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "Beillesztéskor **lebegő réteg** keletkezik: döntsd el, új réteg lesz belőle, vagy lehorgonyzod az aktívra.",
+        "Szem ikon: réteg elrejtése. Húzással változik a sorrend.",
+        "Kettős kattintás a néven: **nevezd el** a rétegeket! „Réteg 7 másolata” nem segít.",
+        "Kockás (pepita) háttér = ott nincs képpont, átlátszó."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Miért lett fehér, amit töröltem?"
+      },
+      {
+       "t": "p",
+       "s": "A jpg képnek nincs alfa-csatornája, ezért a törlés helyére a háttérszín kerül. Jobb gomb a rétegen > **Alfa-csatorna hozzáadása**, és máris átlátszó lesz. Mentésnél ügyelj: az átlátszóságot png tudja, jpg nem."
+      },
+      {
+       "t": "h",
+       "s": "Háttércsere maszkkal"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "erdo.jpg alul, par.jpg felül, külön rétegen.",
+        "A pár rétegre fehér maszk: egyelőre minden látszik.",
+        "Kattints **a maszkra**, lasszóval jelöld körbe az embereket.",
+        "Ctrl + I: most a háttér van kijelölve.",
+        "Töltsd ki feketével: eltűnik a régi háttér. Átmenetes kitöltéssel fokozatosan olvad át."
+       ]
+      },
+      {
+       "t": "hiba",
+       "s": "Ha a maszk helyett magára a képre festesz, tényleg fekete lesz a kép. Nézd meg, melyik kis ikon körül van keret!"
       }
      ],
      "gy": [
@@ -1350,6 +2707,33 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "A pár külön rétegre kerül, a hátterét lágy peremű kijelöléssel törlöd, kicsinyíted, a pupilla fölé viszed, és az átlátszatlanságát kb. 55%-ra állítod."
+        }
+       ]
+      },
+      {
+       "f": "Rajzolj 400 × 400-as képkeretet, 40 képpont széles kerettel!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Új kép 400 × 400. Mindent kijelölsz, kitöltöd barnával. Téglalap-kijelölés a (40; 40) ponttól, 320 × 320 méretben, majd Delete (alfa-csatornával). A közepe átlátszó, png-be mentve bármilyen képre rátehető."
+        }
+       ]
+      },
+      {
+       "f": "Rajzolj kulcslyukat két kijelölésből!",
+       "m": [
+        {
+         "t": "p",
+         "s": "160 képpont átmérőjű kör, majd Shifttel hozzáadva egy lefelé szélesedő trapéz (lasszó, kattintgatva). A kettő egyetlen kijelölés. Töltsd ki feketével. A pontos középhez húzz függőleges segédvonalat 50%-ra."
+        }
+       ]
+      },
+      {
+       "f": "Egy fekete-fehér 1956-os fotón legyen színes a zászló, úgy, hogy a gyűrődések látszódjanak!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Új réteg, mód: **Szorzás** vagy Szín. A zászló sávjait lasszóval kijelölve kitöltöd pirossal, zölddel; a fehér sáv marad. A szorzás miatt a fotó árnyékai átütnek a színen, ezért látszik a gyűrődés."
         }
        ]
       }
@@ -1396,6 +2780,28 @@ window.TANANYAG = {
         ".xcf"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Töröltél egy jpg kép hátteréből, és fehér lett. Mi hiányzik?",
+       "v": [
+        "az alfa-csatorna",
+        "a lasszó",
+        "a vágólap",
+        "a felbontás"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit jelöl a pepita (kockás) terület?",
+       "v": [
+        "átlátszó részt",
+        "hibás képet",
+        "rácsot",
+        "kijelölést"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -1410,6 +2816,14 @@ window.TANANYAG = {
       {
        "f": "rétegmaszk",
        "m": "a réteg láthatóságát fekete-fehér árnyalatokkal szabályozó segédkép"
+      },
+      {
+       "f": "invertálás",
+       "m": "a kijelölés megfordítása: ami kint volt, bent lesz"
+      },
+      {
+       "f": "lebegő réteg",
+       "m": "beillesztett, még véglegesen el nem helyezett réteg"
       }
      ]
     },
@@ -1420,7 +2834,8 @@ window.TANANYAG = {
      "cel": [
       "feliratot helyezel képre, körvonallal vagy képpel kitöltve",
       "szöveget futtatsz útvonalra",
-      "telefonon is megoldod az alapvető javításokat"
+      "telefonon is megoldod az alapvető javításokat",
+      "képpel kitöltött és ívelt feliratot készítesz lépésről lépésre"
      ],
      "b": [
       {
@@ -1446,6 +2861,56 @@ window.TANANYAG = {
       {
        "t": "hiba",
        "s": "Más arcát a tudta nélkül viccből átszerkeszteni és megosztani nem vicc: a képmás személyes adat, és a másiknak árthatsz vele."
+      },
+      {
+       "t": "h",
+       "s": "Képpel kitöltött felirat"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "Alul a kép (például erdő), fölötte vastag, nagy szöveg.",
+        "A szövegrétegen jobb gomb: **Alfa a kijelöléshez** – most a betűk vannak kijelölve.",
+        "Kattints a képrétegre. A kijelölés megmarad!",
+        "Ctrl + I, majd Delete: a betűkön kívüli rész eltűnik.",
+        "Rejtsd el a szövegréteget. A betűkben az erdő látszik."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Szöveg hullámon"
+      },
+      {
+       "t": "p",
+       "s": "Rajzolj görbét az **Útvonal** eszközzel: kattintás és húzás. Jobb gomb a szövegrétegen: Szöveg az útvonal mentén. A keletkezett útvonalat jelöld ki, és egy **új rétegen** töltsd ki. Torzítani a Szűrők > Torzítás menüben tudsz."
+      },
+      {
+       "t": "hiba",
+       "s": "Ha a szövegréteget egyesíted egy másikkal, képponttá válik: elírást már nem tudsz javítani benne. Egyesítés előtt ments másolatot xcf-ben."
+      },
+      {
+       "t": "h",
+       "s": "Klónozás: ami nincs, azt pótold"
+      },
+      {
+       "t": "p",
+       "s": "A **klónozó** (Clone) a kép egyik részét másolja a másikra. Ctrl + kattintás a mintára, majd festés a javítandó helyre. A **gyógyító** ecset ugyanez, de a fényerőt is hozzáigazítja a környezethez, ezért bőrhibára, karcra ez a jobb."
+      },
+      {
+       "t": "ul",
+       "s": [
+        "Kis, puha szélű ecsettel, sok rövid mozdulattal dolgozz.",
+        "Gyakran vegyél új mintát, különben ismétlődő mintázat árulkodik.",
+        "Új rétegen dolgozz: így az eredeti megmarad."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Képernyőkép és telefon"
+      },
+      {
+       "t": "p",
+       "s": "A képernyőkép (Windows: Win + Shift + S) hibabejelentéshez, útmutatóhoz aranyat ér: egy piros nyíl többet mond három mondatnál. Előtte takard ki rajta a neveket, címeket, jelszavakat!"
       }
      ],
      "gy": [
@@ -1464,6 +2929,33 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Az ujjat körbevágással. A szemetest retusálással (klónozó, javítóecset vagy „objektum eltávolítása”), amely a környező mintát másolja rá."
+        }
+       ]
+      },
+      {
+       "f": "Készíts 1600 × 800-as „nyitott ajtó” képet: bal fele zárt, jobb fele nyitott, mögötte erdő!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Vászon 1600 × 800, segédvonal 800-nál. Bal félre az ajtó képe. Jobb félre az erdő, fölé az ajtólap Perspektíva eszközzel keskenyebbre nyomva. Mentés: xcf és png."
+        }
+       ]
+      },
+      {
+       "f": "Szülinapi meghívó telefonon: milyen rétegek kellenek?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Alul a háttérkép (halványítva), fölötte félig átlátszó világos téglalap az olvashatóságért, ezen a szöveg: ki, mikor, hol, meddig válaszolj. Legfelül egy-két díszítés átlátszó png-ből."
+        }
+       ]
+      },
+      {
+       "f": "Egy régi fotót hosszú karc szel ketté. Hogyan javítod?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Beolvasás legalább 300 dpi-vel, új réteg, gyógyító ecset a karcnál kicsit szélesebb mérettel. A minta mindig a karc **közvetlen közeléből** jöjjön. Szemnél, szájnál a klónozó a pontosabb, kis ecsettel."
         }
        ]
       }
@@ -1501,6 +2993,28 @@ window.TANANYAG = {
         "varázspálcát"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mi a különbség a klónozó és a gyógyító ecset között?",
+       "v": [
+        "a gyógyító a környezet fényéhez igazít",
+        "a klónozó csak szöveget másol",
+        "nincs különbség",
+        "a gyógyító csak fekete-fehér képen működik"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mire figyelj képernyőkép megosztása előtt?",
+       "v": [
+        "ne látszódjon rajta személyes adat",
+        "legyen jpg",
+        "legyen rajta dátum",
+        "legyen színes"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -1511,6 +3025,14 @@ window.TANANYAG = {
       {
        "f": "retusálás",
        "m": "a kép hibáinak, zavaró részleteinek javítása"
+      },
+      {
+       "f": "klónozás",
+       "m": "a kép egy részletének átfestése a kép másik helyére"
+      },
+      {
+       "f": "képernyőkép",
+       "m": "a képernyő pillanatnyi tartalmáról készült kép"
       }
      ]
     }
@@ -1525,7 +3047,8 @@ window.TANANYAG = {
      "o": "63–65",
      "cel": [
       "tudod, mikor kell engedélyt kérni a felvételhez",
-      "érted a képkockaszám, a felbontás és a zoom jelentését"
+      "érted a képkockaszám, a felbontás és a zoom jelentését",
+      "megindokolod, miért elég a változásokat tárolni"
      ],
      "b": [
       {
@@ -1572,6 +3095,39 @@ window.TANANYAG = {
       {
        "t": "tipp",
        "s": "A videó nagyrészt egymáshoz hasonló képekből áll. A tömörítés ezért főleg a **változásokat** tárolja. Ismert fájltípusok: MP4, MOV, AVI."
+      },
+      {
+       "t": "h",
+       "s": "Ráutaló magatartás"
+      },
+      {
+       "t": "p",
+       "s": "Hozzájárulást szóban, írásban és **ráutaló magatartással** is lehet adni: valaki a kamera elé áll és integet. Ez azonban bizonytalan. Iskolai rendezvénynél írásos hozzájárulás a biztos, kiskorúnál a szülőtől. A hozzájárulás **visszavonható**, és joga van kérni a kép törlését."
+      },
+      {
+       "t": "h",
+       "s": "Hány kocka kell?"
+      },
+      {
+       "t": "p",
+       "s": "24 FPS már folyamatos mozgás, de ha lelassítod felére, másodpercenként csak 12 kocka jut, és szaggat. Lassításhoz ezért 60, 120, 240 FPS-sel vegyél fel. A régi némafilmeket 16–20 körüli, nem is egyenletes sebességgel tekerték, ezért sietősek ma az alakok."
+      },
+      {
+       "t": "h",
+       "s": "Számoljunk!"
+      },
+      {
+       "t": "p",
+       "s": "Nyers Full HD, 24 bit, 30 FPS, 1 másodperc:"
+      },
+      {
+       "t": "kod",
+       "ny": "keplet",
+       "s": "1920 · 1080 · 3 bájt · 30 = 186 624 000 bájt ≈ 178 MiB"
+      },
+      {
+       "t": "p",
+       "s": "Egy perc több mint 10 GB lenne! A telefon mégis kb. 100–150 MB-ot ment, mert a tömörítés **teljes képet csak ritkán** tárol, a kettő között csak azt írja le, mi mozdult el."
       }
      ],
      "gy": [
@@ -1590,6 +3146,24 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Csak ha minden felismerhető szereplő beleegyezett a közzétételbe (kiskorúnál a szülő is). Az, hogy belemosolygott a kamerába, a felvételre vonatkozik, nem az internetre."
+        }
+       ]
+      },
+      {
+       "f": "Mennyi hely kell 10 perc videóhoz, ha a beállítás 16 megabit/másodperc?",
+       "m": [
+        {
+         "t": "p",
+         "s": "16 Mb/s = 2 MB/s. 10 perc = 600 s. 600 · 2 = **1200 MB**, azaz 1,2 GB."
+        }
+       ]
+      },
+      {
+       "f": "240 FPS-sel felvett 2 másodperces ugrást 30 FPS-sel játszol le. Meddig tart?",
+       "m": [
+        {
+         "t": "p",
+         "s": "480 kocka : 30 = **16 másodperc**, vagyis nyolcszoros lassítás, szaggatás nélkül."
         }
        ]
       }
@@ -1635,6 +3209,17 @@ window.TANANYAG = {
         "240"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Miért kell 60 vagy több FPS lassításhoz?",
+       "v": [
+        "így lassítva is jut elég kocka egy másodpercre",
+        "mert szebb a színe",
+        "mert kisebb a fájl",
+        "mert halkabb"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -1649,6 +3234,10 @@ window.TANANYAG = {
       {
        "f": "optikai zoom",
        "m": "lencsével végzett, minőségvesztés nélküli nagyítás"
+      },
+      {
+       "f": "ráutaló magatartás",
+       "m": "viselkedéssel kifejezett hozzájárulás"
       }
      ]
     },
@@ -1659,7 +3248,8 @@ window.TANANYAG = {
      "cel": [
       "megtervezel egy rövid videót",
       "vágsz, feliratot és hangot adsz hozzá",
-      "ellenőrzöd a kész munkát"
+      "ellenőrzöd a kész munkát",
+      "rendszerezed az anyagot, és kollázst, feliratot, hangot kezelsz"
      ],
      "b": [
       {
@@ -1684,6 +3274,36 @@ window.TANANYAG = {
       {
        "t": "hiba",
        "s": "Slágert a videó alá tenni szerzői jogi gond, akkor is, ha megvetted a zenét. Keress szabadon használható zenét, vagy vedd fel a sajátodat!"
+      },
+      {
+       "t": "h",
+       "s": "A gesztenyefa virága lépésről lépésre"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "**Album:** minden kép, videó, hang egyetlen mappában legyen, mielőtt elkezded.",
+        "**Vászon:** képarány 16 : 9 (telefonos megosztáshoz 9 : 16).",
+        "**Kollázs** az elejére: 3 kép egyben, vékony kerettel.",
+        "Képek hozzáadása, sorrend, 3–4 másodperc darabonként.",
+        "**Üres sávok** kitöltése: a kép elmosott, nagyított mása vagy egy szín.",
+        "**Felirat:** be- és kiúszó animáció, de olvasás közben ne mozogjon.",
+        "**Hang:** zene, effekt vagy saját narráció, külön sávon. A narráció alatt vidd le a zenét kb. 20%-ra.",
+        "**Vágás:** a két végéről nyírsz, középről kivágsz, vagy kettéosztasz.",
+        "Mutasd meg valakinek közzététel előtt: érti-e magyarázat nélkül?"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Vágás előtt nézd végig a **teljes** nyersanyagot, és jegyezd fel a jó részek idejét!"
+      },
+      {
+       "t": "h",
+       "s": "Sablonok"
+      },
+      {
+       "t": "p",
+       "s": "Az online szerkesztők kész videósablonokat adnak: kicseréled a képet, szöveget, színt, logót. Gyors, de nézd meg, tesz-e vízjelet a videóra, és mire használhatod."
       }
      ],
      "gy": [
@@ -1702,6 +3322,24 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Lassú folyamat ritkán felvett képekből, gyorsítva lejátszva. Ha percenként 1 képet készítesz 5 órán át, 300 kép lesz, ami 30 FPS-sel 10 másodperc."
+        }
+       ]
+      },
+      {
+       "f": "Tervezz 60 másodperces, háromfős csoportmunkát az egészséges életmódról! Oszd be az időt!",
+       "m": [
+        {
+         "t": "p",
+         "s": "0–5 s: kérdés a kamerába. 5–20 s: mozgás, 3 vágás. 20–35 s: étkezés. 35–50 s: alvás, lelki egészség. 50–60 s: üzenet és stáblista. Szerepek: operatőr, szereplő, vágó. Közös mappa: `nyersanyag`, `zene`, `kesz`."
+        }
+       ]
+      },
+      {
+       "f": "Miért kell a feliratnak legalább 3 másodperc?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Az olvasóknak meg kell találni és végig kell olvasni. Jó próba: olvasd fel hangosan kétszer, annyi ideig maradjon kint."
         }
        ]
       }
@@ -1739,6 +3377,17 @@ window.TANANYAG = {
         "átnevezi a program"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit teszel narráció alatt a háttérzenével?",
+       "v": [
+        "halkítom",
+        "hangosítom",
+        "törlöm a narrációt",
+        "gyorsítom"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -1753,6 +3402,239 @@ window.TANANYAG = {
       {
        "f": "exportálás",
        "m": "a kész munka lejátszható fájlba írása"
+      },
+      {
+       "f": "narráció",
+       "m": "a képek alatt elhangzó, magyarázó beszéd"
+      },
+      {
+       "f": "kollázs",
+       "m": "több képből összeállított egyetlen kép"
+      }
+     ]
+    },
+    {
+     "id": "hangfelvtelshangszerkeszkerettanterv",
+     "cim": "Hangfelvétel és hangszerkesztés",
+     "o": "kerettanterv",
+     "cel": [
+      "tiszta hangot rögzítesz, és megvágod",
+      "kiszámolod egy hangfelvétel tárigényét",
+      "megfelelő fájlformátumot választasz"
+     ],
+     "b": [
+      {
+       "t": "p",
+       "s": "Podcast, narráció, idegen nyelvi gyakorlás: mindegyikhez hang kell. A rossz képet elnézi a néző, a rossz hangot nem."
+      },
+      {
+       "t": "h",
+       "s": "Hogyan lesz a hangból szám?"
+      },
+      {
+       "t": "p",
+       "s": "A mikrofon a levegő rezgését elektromos jellé alakítja. A gép másodpercenként sokszor megméri: ez a **mintavétel**."
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Fogalom",
+         "Jelentése",
+         "Szokásos érték"
+        ],
+        [
+         "mintavételi frekvencia",
+         "hány mérés 1 másodpercben",
+         "44 100 Hz (CD), 48 000 Hz (videó)"
+        ],
+        [
+         "bitmélység",
+         "hány bit egy mérés",
+         "16 bit"
+        ],
+        [
+         "csatorna",
+         "mono 1, sztereó 2",
+         "beszédhez mono is elég"
+        ]
+       ]
+      },
+      {
+       "t": "kod",
+       "ny": "keplet",
+       "s": "méret = frekvencia · bitmélység · csatorna · idő : 8"
+      },
+      {
+       "t": "p",
+       "s": "1 perc CD-minőségű sztereó: 44 100 · 16 · 2 · 60 : 8 = **10 584 000 bájt**, kb. 10 MB."
+      },
+      {
+       "t": "h",
+       "s": "Formátumok"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Formátum",
+         "Tömörítés",
+         "Mire?"
+        ],
+        [
+         "wav",
+         "nincs",
+         "szerkesztéshez"
+        ],
+        [
+         "flac",
+         "veszteségmentes",
+         "archiváláshoz"
+        ],
+        [
+         "mp3, aac (m4a), ogg",
+         "veszteséges",
+         "megosztáshoz"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Az mp3 elhagyja azt, amit a fül egy hangosabb hang mellett úgysem hall. 128 kbit/s mellett 1 perc kb. 1 MB: tizedannyi."
+      },
+      {
+       "t": "h",
+       "s": "Felvétel"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "Csendes, **puha** szoba: függöny, szőnyeg. A csempés fürdő visszhangzik.",
+        "A telefon 15–20 cm-re, kicsit a száj mellett, hogy a „p” ne durranjon.",
+        "Repülőgép mód, hogy ne szóljon bele hívás.",
+        "Az elején 3 másodperc csend: ebből tanulja meg a program a háttérzajt.",
+        "Próbafelvétel, visszahallgatás fülhallgatóval."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Szerkesztés (például Audacity)"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "**Vágás:** jelöld ki a hibát, Delete.",
+        "**Zajcsökkentés:** a csendes rész a minta, utána az egész felvételre alkalmazod.",
+        "**Normalizálás:** a leghangosabb részt a megengedett szintre emeli.",
+        "**Beúszás, kiúszás** (fade in, fade out): nincs kattanás a végeken.",
+        "**Sávok:** a beszéd és a zene külön sávon, külön hangerővel."
+       ]
+      },
+      {
+       "t": "hiba",
+       "s": "Ha a hullám teteje levágott, lapos, a felvétel **túlvezérelt**: recseg, és utólag nem javítható. Vedd fel halkabban!"
+      },
+      {
+       "t": "tipp",
+       "s": "Zenéhez keress Creative Commons vagy jogdíjmentes gyűjteményt, és írd oda a szerzőt. Osztálytársad hangja személyes adat: kérj engedélyt!"
+      }
+     ],
+     "gy": [
+      {
+       "f": "Számold ki egy 5 perces, mono, 44 100 Hz-es, 16 bites felvétel méretét!",
+       "m": [
+        {
+         "t": "p",
+         "s": "44 100 · 16 · 1 · 300 : 8 = 26 460 000 bájt ≈ **26,5 MB**."
+        }
+       ]
+      },
+      {
+       "f": "Készíts 1 perces hanganyagot a kedvenc könyvedről! Írd le a munkamenetet!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Vázlat (3 mondat: miről szól, miért jó, kinek ajánlom) → próba → felvétel wav-ba → bakik kivágása → zajcsökkentés → halk zene 15%-on, elején beúszás, végén kiúszás → exportálás mp3-ba → forrás: a zene szerzője."
+        }
+       ]
+      },
+      {
+       "f": "Miért wav-ban szerkesztünk, és miért csak a végén mentünk mp3-ba?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Az mp3 minden mentéskor újra eldob részleteket. Ha tízszer mented, tízszer romlik, ugyanúgy, mint a jpg. A wav-ot akárhányszor mentheted."
+        }
+       ]
+      }
+     ],
+     "k": [
+      {
+       "t": "v",
+       "k": "Mit jelent a 44 100 Hz?",
+       "v": [
+        "másodpercenként ennyi mintát vesznek a hangból",
+        "ennyi a leghangosabb hang",
+        "ennyi bájt a fájl",
+        "ennyi hangot ismer a gép"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Lapos tetejű a hullámforma. Mi a baj?",
+       "v": [
+        "túl hangos volt a felvétel, torzít",
+        "túl halk",
+        "mono",
+        "rossz a formátum"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Melyik formátum való szerkesztéshez?",
+       "v": [
+        "wav",
+        "mp3",
+        "jpg",
+        "aac"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mire kell az elején pár másodperc csend?",
+       "v": [
+        "zajmintának",
+        "udvariasságból",
+        "hogy nagyobb legyen a fájl",
+        "a szinkronhoz"
+       ],
+       "m": ""
+      },
+      {
+       "t": "be",
+       "k": "Hány csatornája van a sztereó hangnak?",
+       "v": [
+        "2",
+        "kettő"
+       ],
+       "m": ""
+      }
+     ],
+     "sz": [
+      {
+       "f": "mintavétel",
+       "m": "a folytonos jel egyenletes időközönkénti megmérése"
+      },
+      {
+       "f": "túlvezérlés",
+       "m": "a megengedettnél hangosabb jel levágása, amely torzítást okoz"
+      },
+      {
+       "f": "normalizálás",
+       "m": "a felvétel hangerejének egységes szintre emelése"
       }
      ]
     }
@@ -1767,7 +3649,8 @@ window.TANANYAG = {
      "o": "71–80",
      "cel": [
       "elmondod, miben más a vektorgrafika, mint a pixelgrafika",
-      "alakzatokat rajzolsz, igazítasz, sorba rendezel"
+      "alakzatokat rajzolsz, igazítasz, sorba rendezel",
+      "kezeled az Inkscape felületét, és takarékosan, másolással rajzolsz"
      ],
      "b": [
       {
@@ -1823,6 +3706,76 @@ window.TANANYAG = {
       {
        "t": "p",
        "s": "Az **igazítás** közös vonalra viszi az objektumokat (balra, középre), az **elosztás** egyforma távolságra. Szemre ne igazíts, kattints!"
+      },
+      {
+       "t": "h",
+       "s": "Az ablak részei"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Rész",
+         "Mire jó?"
+        ],
+        [
+         "eszköztár",
+         "kijelölő nyíl, csomópont, téglalap, ellipszis, csillag, spirál, görbe, szöveg"
+        ],
+        [
+         "eszközvezérlő sáv",
+         "a kiválasztott eszköz pontos adatai, például a csillag csúcsainak száma"
+        ],
+        [
+         "paletta",
+         "kattintás: kitöltés, **Shift + kattintás: körvonal**, × jel: nincs szín"
+        ],
+        [
+         "állapotsor",
+         "megmondja, mit tesz éppen a Ctrl, a Shift, az Alt"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Forgatás és méretezés"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "Még egy kattintás a kijelölt alakzatra: a méretezőnyilakból **forgatónyilak** lesznek.",
+        "Ctrl + forgatás: 15°-onként ugrik, így a 45° pontos.",
+        "**Ctrl + Shift** + méretezés: arányosan, a középpontból."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Négyzetek a négyzetben"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "Négyzet Ctrl-lal, körvonal nélkül.",
+        "Ctrl + D, a másolat elforgatva 45°-kal, átszínezve, kicsinyítve.",
+        "Ctrl + G: a kettő egy csoport.",
+        "A csoport kettőzése, Ctrl + Shift-tel kicsinyítve, új színekkel."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Az elv: **rajzolj keveset, másolj sokat**."
+      },
+      {
+       "t": "h",
+       "s": "Elosztás számolással"
+      },
+      {
+       "t": "p",
+       "s": "Ha a legnagyobb kör 640 képpont, és benne 2, 4, 8 egyforma kör fér el egymás mellett, az átmérők: 320, 160, 80. A 8 kört középre igazítod, a két szélsőt a nagy kör széleihez, majd **elosztás: egyenlő távolság** – a többit a program helyezi el."
+      },
+      {
+       "t": "tipp",
+       "s": "A vektoros képet a monitor és a nyomtató is képpontokból rakja ki, vagyis megjelenítéskor mindig raszterkép lesz belőle. Csak éppen **minden méretben újraszámolva**."
       }
      ],
      "gy": [
@@ -1859,6 +3812,33 @@ window.TANANYAG = {
          ]
         ]
        }
+      },
+      {
+       "f": "Rajzolj 24 ágú csillagot, majd írd át 6 ágúra! Hol állítod?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Csillag eszköz, az eszközvezérlő sávon Sarkok: 24, majd 6. A **küllőarány** azt szabja meg, milyen hegyes: közel 1-hez szinte sokszög. Ugyanitt váltasz csillag és szabályos sokszög között."
+        }
+       ]
+      },
+      {
+       "f": "Készíts gyufarejtvényt: rajzolj egy hibás egyenletet, amely egyetlen szál áthelyezésével igaz lesz!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Egy gyufaszál: hosszú, keskeny téglalap és egy barna ellipszis, csoportosítva. Ezt kettőzöd, forgatod. Példa: 6 + 4 = 4 hibás; a 6-osból egy szálat áttéve 0 lesz (0 + 4 = 4). Az áttett szál a megoldásban más színű."
+        }
+       ]
+      },
+      {
+       "f": "Mentsd ugyanazt az ábrát svg-be és png-be, és nagyítsd mindkettőt tízszeresre! Mit látsz?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Az svg éle tűéles marad, a png kockás. Az svg-t Jegyzettömbbel is megnyithatod: benne a `<rect` és `<circle` elemeket, a színeket olvasod."
+        }
+       ]
       }
      ],
      "k": [
@@ -1903,6 +3883,28 @@ window.TANANYAG = {
         ".svg"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Inkscape-ben Shift + kattintás a paletta egy színére mit állít?",
+       "v": [
+        "a körvonal színét",
+        "a kitöltést",
+        "a hátteret",
+        "az átlátszóságot"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Hogyan forgatsz pontosan 45°-ra?",
+       "v": [
+        "Ctrl lenyomásával",
+        "Alt-tal",
+        "duplakattintással",
+        "csak szemre"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -1917,6 +3919,10 @@ window.TANANYAG = {
       {
        "f": "igazítás",
        "m": "objektumok közös vonalhoz vagy középhez rendezése"
+      },
+      {
+       "f": "eszközvezérlő sáv",
+       "m": "a kiválasztott rajzeszköz pontos beállításait tartalmazó sáv"
       }
      ]
     },
@@ -1927,7 +3933,8 @@ window.TANANYAG = {
      "cel": [
       "színátmenetet állítasz be, térhatású golyót rajzolsz",
       "alakzatokat egyesítesz, metszel, kivonsz",
-      "Bézier-görbét szerkesztesz csomópontokkal"
+      "Bézier-görbét szerkesztesz csomópontokkal",
+      "átlátszóságot és elmosást használsz, képet vektorrá alakítasz"
      ],
      "b": [
       {
@@ -1987,6 +3994,84 @@ window.TANANYAG = {
       {
        "t": "p",
        "s": "Jelöld ki a szöveget és a kört, majd Szöveg > Útvonalra illesztés. Pecséthez, logóhoz tökéletes."
+      },
+      {
+       "t": "h",
+       "s": "Megállótábla halmazműveletekkel"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "Lekerekített téglalap és fölötte egy kör: **unió** → a tábla alakja.",
+        "Két különböző sugarú, közös középpontú kör: **különbség** → fehér gyűrű.",
+        "A tábla kicsit nagyobb, fehér másolata mögé: keret.",
+        "Félkövér, talpatlan felirat, középre igazítva. Végül a lila szín: RGB(88, 39, 94)."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Munka közben legyen az alakzat félig átlátszó, hogy lásd, mi van alatta. Az igazítást **az unió előtt** végezd el, mert utána már egyetlen alakzat."
+      },
+      {
+       "t": "h",
+       "s": "Árnyék, tükröződés"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "**Elmosás** (blur): a golyó alá tett szürke ellipszis elmosva árnyék lesz.",
+        "**Átlátszatlanság** + függőleges tükrözés: vízben tükröződő kép.",
+        "A golyó fényfoltja: a sugaras átmenet közepét a Csomópont eszközzel húzd a fény felé."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Csomópontok"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Típus",
+         "Alak"
+        ],
+        [
+         "sarkos (csúcs)",
+         "éles törés"
+        ],
+        [
+         "sima (íves)",
+         "görbe átmenet"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Almához előbb **sarkos vázlatot** rajzolj pár pontból, utána alakítsd ívessé. Szabadkézi vonalnál túl sok pont keletkezik: Útvonal > **Egyszerűsítés** (Ctrl + L)."
+      },
+      {
+       "t": "h",
+       "s": "Két szöveg egy körön"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "Kör és szöveg kijelölve: Szöveg > Útvonalra illesztés.",
+        "A másik szövegnél a körnek kicsit nagyobb mása kell, és a **H** billentyű (tükrözés), hogy belülre forduljon.",
+        "A végén Útvonal > **Objektum átalakítása útvonallá**: ezután a kör törölhető, a felirat megmarad, viszont szövegként már nem írható át."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Az **alávágás** (kerning) két betű távolsága: az „AV” pár közelebb tolva szebb."
+      },
+      {
+       "t": "h",
+       "s": "Raszterből vektor"
+      },
+      {
+       "t": "p",
+       "s": "Beolvasott logóból vektor készíthető: Útvonal > **Bitkép vektorizálása**. A program a hasonló színű foltok körvonalát számolja ki. Kevés színű, éles képnél remek, fényképnél ezernyi apró folt lesz. Visszafelé: Fájl > Exportálás png-be, megadott felbontással."
       }
      ],
      "gy": [
@@ -2005,6 +4090,33 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Nyisd meg, dolgozz új rétegen, 2–3 színnel. A mintát a végén foglald csoportba, és igazítsd a póló közepéhez."
+        }
+       ]
+      },
+      {
+       "f": "Rajzolj felhőt és szirmos virágot csak körökből!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Felhő: 5 különböző méretű kör egymásba csúsztatva, alul téglalap, **unió**. Virág: egy szirom két kör **metszete**, kettőzés és 60°-os forgatás hatszor, középre sárga kör."
+        }
+       ]
+      },
+      {
+       "f": "Egy téglalap három sarka lekerekített, a negyedik nem. Hogyan csinálod?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Lekerekített téglalapot **átalakítod útvonallá**, a negyedik sarok két csomópontjából egyet törölsz, a másikat sarkossá teszed és a sarokba húzod. Másik út: unió egy kis négyzettel a sarokban."
+        }
+       ]
+      },
+      {
+       "f": "Melyiket érdemes vektorizálni: iskolai címer, naplemente, kézi aláírás?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Címer: igen. Aláírás: igen, fekete-fehér. Naplemente: nem, a finom átmenetek miatt óriási és csúnya lenne."
         }
        ]
       }
@@ -2042,6 +4154,28 @@ window.TANANYAG = {
         "a nagyítás"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Miért alakítod a szöveget útvonallá?",
+       "v": [
+        "más gépen is ugyanúgy néz ki, betűtípus nélkül is",
+        "hogy javítani lehessen",
+        "hogy kisebb legyen",
+        "hogy eltűnjön"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Melyik kép alkalmas vektorizálásra?",
+       "v": [
+        "kevés színű logó",
+        "tájkép",
+        "portré",
+        "röntgenfelvétel"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -2056,6 +4190,14 @@ window.TANANYAG = {
       {
        "f": "színátmenet",
        "m": "két vagy több szín fokozatos keveredése egy kitöltésben"
+      },
+      {
+       "f": "vektorizálás",
+       "m": "képpontos képből alakzatok körvonalának kiszámítása"
+      },
+      {
+       "f": "alávágás",
+       "m": "két szomszédos betű távolságának finom igazítása"
       }
      ]
     },
@@ -2065,7 +4207,8 @@ window.TANANYAG = {
      "o": "90–92",
      "cel": [
       "megszerkeszted a háromszög nevezetes pontjait",
-      "tudod, mi a szabad és a függő objektum"
+      "tudod, mi a szabad és a függő objektum",
+      "feliratozod és lépésenként lejátszod a szerkesztést"
      ],
      "b": [
       {
@@ -2107,6 +4250,20 @@ window.TANANYAG = {
       {
        "t": "tipp",
        "s": "Húzd el a csúcsot, hogy tompaszögű legyen a háromszög! A magasságpont és a körülírt kör középpontja kívülre kerül, a súlypont és a beírt kör középpontja sosem."
+      },
+      {
+       "t": "h",
+       "s": "Hasznos fogások"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "**Átnevezés:** jobb gomb a ponton. A metszéspontból így lesz O vagy M.",
+        "**Tulajdonságok:** szín, vastagság, szaggatott vonal, felirat (név vagy érték).",
+        "**Segédvonal elrejtése:** ne töröld, mert ami ráépül, az is eltűnik!",
+        "**A szerkesztés lépései** (Nézet menü): táblázatban látod és visszajátszhatod az egészet. Töréspontokkal csak a fontos állomásoknál áll meg: így mutass be bizonyítást.",
+        "Saját formátuma a **.ggb**, de exportál png-be, svg-be, és weben is közzéteheted."
+       ]
       }
      ],
      "gy": [
@@ -2125,6 +4282,24 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Mozgasd meg a csúcsokat. A jó szerkesztés megőrzi a tulajdonságát, a szemre tett rajz szétesik."
+        }
+       ]
+      },
+      {
+       "f": "Szerkeszd meg a magasságpontot, piros szaggatott magasságvonalakkal!",
+       "m": [
+        {
+         "t": "p",
+         "s": "1) Sokszög: ABC, kék, 5-ös vonal. 2) Merőleges eszköz: A-ból a BC egyenesére, és így tovább. 3) Metszéspont: M. 4) Metszéspont az oldallal, majd szög felvétele: a 90° jel. 5) A vonalak pirosak, szaggatottak. Tompaszögű háromszögben az oldal **meghosszabbítása** kell, ezért egyenest vegyél fel, ne szakaszt."
+        }
+       ]
+      },
+      {
+       "f": "Hová kerül a magasságpont derékszögű háromszögben? Miért?",
+       "m": [
+        {
+         "t": "p",
+         "s": "A derékszögű **csúcsba**. A két befogó egymásra merőleges, vagyis maguk is magasságvonalak, és épp ott metszik egymást."
         }
        ]
       }
@@ -2162,12 +4337,27 @@ window.TANANYAG = {
         "a szöveg"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mi történik, ha törölsz egy segédvonalat, amelyre más elem épül?",
+       "v": [
+        "a ráépülő elemek is törlődnek",
+        "semmi",
+        "átszíneződik",
+        "számmá alakul"
+       ],
+       "m": ""
       }
      ],
      "sz": [
       {
        "f": "függő objektum",
        "m": "más objektumokból meghatározott, velük együtt mozgó elem"
+      },
+      {
+       "f": "magasságvonal",
+       "m": "a csúcsból a szemközti oldal egyenesére állított merőleges"
       }
      ]
     }
@@ -2183,7 +4373,8 @@ window.TANANYAG = {
      "cel": [
       "tudod, mi az algoritmus, a forráskód és a fordító",
       "kiírsz szöveget és számot, változót használsz",
-      "adatot kérsz a felhasználótól"
+      "adatot kérsz a felhasználótól",
+      "parancssorból is elindítasz egy programot, és értelmezed a hibaüzenetet"
      ],
      "b": [
       {
@@ -2236,6 +4427,118 @@ window.TANANYAG = {
       {
        "t": "hiba",
        "s": "`print(Szia)` idézőjel nélkül: a gép egy Szia nevű változót keres, és NameError hibát ad."
+      },
+      {
+       "t": "h",
+       "s": "Hol van a program?"
+      },
+      {
+       "t": "p",
+       "s": "Amíg nem fut, **fájl** a háttértáron. Indításkor betöltődik a **memóriába**, és a processzor elkezdi végrehajtani. A Feladatkezelőben (Ctrl + Shift + Esc) látod a futókat: a legtöbb a háttérben dolgozik, ablak nélkül. A mosógépben, kenyérsütőben is program fut, csak ott egyetlen egy."
+      },
+      {
+       "t": "h",
+       "s": "Parancssor"
+      },
+      {
+       "t": "p",
+       "s": "Egér nélkül is indíthatsz programot. Megnyitod a Parancssort (Windows) vagy a terminált (Linux, macOS), belépsz a mappába, és beírod a nevet:"
+      },
+      {
+       "t": "kod",
+       "ny": "leiras",
+       "s": "cd programjaim        belépés a mappába\ndir   vagy   ls       mi van itt? (Windows, illetve Linux)\nelso.py               indítás Windowson\npython3 elso.py       indítás Linuxon, macOS-en"
+      },
+      {
+       "t": "p",
+       "s": "Linuxon és macOS-en a közvetlen indításhoz az első sor `#!/usr/bin/env python3`, és egyszer futtathatóvá kell tenni a fájlt: `chmod +x elso.py`."
+      },
+      {
+       "t": "h",
+       "s": "Mivel írjunk programot?"
+      },
+      {
+       "t": "p",
+       "s": "**Egyszerű szövegszerkesztővel**, mert a Word a betűk mellé formázást is ment. Kényelmesebb egy **IDE** (integrált fejlesztői környezet): színez, kiegészít, futtat, hibát keres. A Pythonnal együtt az **IDLE** települ. A nyelvet Guido van Rossum alkotta, és a Monty Python angol komikusokról nevezte el; az IDLE név Eric Idle-re kacsint."
+      },
+      {
+       "t": "h",
+       "s": "Olvasd el a hibaüzenetet!"
+      },
+      {
+       "t": "kod",
+       "ny": "leiras",
+       "s": "  File \"elso.py\", line 1\n    print('Szia.)\n          ^\nSyntaxError: unterminated string literal"
+      },
+      {
+       "t": "p",
+       "s": "Három dolgot mond: **melyik sorban** van a hiba (line 1), **hol** (^ jel, néha kicsit téved), és **mi** a baj. Itt hiányzik a záró aposztróf."
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Üzenet",
+         "Magyarul"
+        ],
+        [
+         "SyntaxError",
+         "rosszul írtad le: hiányzó jel, zárójel, kettőspont"
+        ],
+        [
+         "IndentationError",
+         "rossz behúzás"
+        ],
+        [
+         "NameError",
+         "ilyen nevű változó nincs, talán elgépelted"
+        ],
+        [
+         "TypeError",
+         "nem illő típusok, például szöveg + szám"
+        ],
+        [
+         "ValueError",
+         "a típus jó, az érték nem: `int('alma')`"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Fordító vagy értelmező?"
+      },
+      {
+       "t": "p",
+       "s": "A **fordító** (például C++) előre gépi kódot készít, az eredmény önállóan fut és gyors. Az **értelmező** (Python) futás közben, utasításonként dolgozza fel a kódot: könnyebb kísérletezni vele, de lassabb."
+      },
+      {
+       "t": "h",
+       "s": "A programozó nem csak kódol"
+      },
+      {
+       "t": "p",
+       "s": "Van, aki meglévő programot frissít, más gépre ültet át, gyorsít, **tesztel**, rendszert tervez, vagy biztonsági réseket keres. Dolgozik velük grafikus, dokumentációíró és ügyfélkapcsolati ember is."
+      },
+      {
+       "t": "h",
+       "s": "A változó értéke"
+      },
+      {
+       "t": "p",
+       "s": "Értékadáskor a régi érték végleg elveszik:"
+      },
+      {
+       "t": "kod",
+       "ny": "py",
+       "s": "gyümölcs = 'alma'\ngyümölcs = 'körte'\nalma = 'dinnye'\ngyümölcs = alma\nprint(gyümölcs)"
+      },
+      {
+       "t": "p",
+       "s": "Az utolsó előtti sorban `alma` **nem** a szöveg, hanem a változó, ezért `dinnye` lesz az eredmény."
+      },
+      {
+       "t": "p",
+       "s": "Nem lehet változónév a nyelv foglalt szava: `if`, `for`, `while`, `in`, `not`. A kis- és nagybetű különbözik: `Majom` és `majom` két doboz."
       }
      ],
      "gy": [
@@ -2299,6 +4602,80 @@ window.TANANYAG = {
         ],
         "n": "Legyen benne / és \\ is, több sorban."
        }
+      },
+      {
+       "f": "Kérd be a vezeték- és a keresztnevet, és köszönj így: Üdvözlöm, Kiss Anna!",
+       "m": [
+        {
+         "t": "p",
+         "s": "A felkiáltójel elé nem kerülhet szóköz, ezért `sep=''` kell, és magunk írjuk a szóközöket."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "vezeték = input('Vezetéknév: ')\nkereszt = input('Keresztnév: ')\nprint('Üdvözlöm, ', vezeték, ' ', kereszt, '!', sep='')"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "be": [
+           "Kiss",
+           "Anna"
+          ],
+          "ki": [
+           "Üdvözlöm, Kiss Anna!"
+          ]
+         },
+         {
+          "be": [
+           "Nagy",
+           "Áron"
+          ],
+          "ki": [
+           "Üdvözlöm, Nagy Áron!"
+          ]
+         }
+        ],
+        "n": "Pontosan így: Üdvözlöm, Kiss Anna!"
+       }
+      },
+      {
+       "f": "Ez a C++ kódrészlet mit csinál, és miben más, mint a Python? `int kor; cin >> kor; if (kor < 14) { cout << \"Gyerek\"; }`",
+       "m": [
+        {
+         "t": "p",
+         "s": "Bekér egy egész számot, és ha 14-nél kisebb, kiírja: Gyerek. Különbségek: a változó **típusát előre meg kell adni** (int), minden utasítás végén pontosvessző áll, a feltétel zárójelben van, az ágat pedig kapcsos zárójel fogja közre, nem a behúzás."
+        }
+       ]
+      },
+      {
+       "f": "Cseréld fel két változó értékét!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Kell egy harmadik „doboz”, különben az egyik érték elveszik. Pythonban rövidebben: `a, b = b, a`."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "a = 'tea'\nb = 'kakaó'\nsegéd = a\na = b\nb = segéd\nprint(a, b)"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "a = 'tea'\nb = 'kakaó'\n# ide jön a csere\n\nprint(a, b)\n",
+        "t": [
+         {
+          "ki": [
+           "kakaó tea"
+          ]
+         }
+        ],
+        "n": "A végén ez jelenjen meg: kakaó tea"
+       }
       }
      ],
      "k": [
@@ -2343,6 +4720,39 @@ window.TANANYAG = {
         "input()"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "„NameError: name 'nev' is not defined”. Mi a legvalószínűbb ok?",
+       "v": [
+        "elgépelt vagy még nem létező változónév",
+        "hiányzó kettőspont",
+        "rossz behúzás",
+        "nincs internet"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit ír ki? `állat = 'ló'` majd `print('állat')`",
+       "v": [
+        "állat",
+        "ló",
+        "hibát",
+        "semmit"
+       ],
+       "m": "Az aposztrófok között nem változó van, hanem szöveg."
+      },
+      {
+       "t": "v",
+       "k": "Miért nem jó a Word programíráshoz?",
+       "v": [
+        "formázást is ment a fájlba",
+        "nem ismer betűket",
+        "túl gyors",
+        "nem ment"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -2357,6 +4767,18 @@ window.TANANYAG = {
       {
        "f": "változó",
        "m": "névvel ellátott tárolóhely, amelynek értéke változhat"
+      },
+      {
+       "f": "IDE",
+       "m": "szerkesztőt, futtatót és hibakeresőt egyesítő fejlesztői környezet"
+      },
+      {
+       "f": "értelmező (interpreter)",
+       "m": "a forráskódot futás közben feldolgozó program"
+      },
+      {
+       "f": "szintaktikai hiba",
+       "m": "a nyelv szabályait sértő írásmód, a program el sem indul"
       }
      ]
     },
@@ -2366,7 +4788,8 @@ window.TANANYAG = {
      "o": "103–107",
      "cel": [
       "számmá alakítod a bekért adatot",
-      "használod a +, -, *, /, //, %, ** műveleteket"
+      "használod a +, -, *, /, //, %, ** műveleteket",
+      "konstanst használsz, és számot is összefűzöl szöveggel"
      ],
      "b": [
       {
@@ -2429,6 +4852,69 @@ window.TANANYAG = {
       {
        "t": "hiba",
        "s": "`int('3.5')` hibát ad, mert ez nem egész szám szövege. Ilyenkor `float('3.5')` kell."
+      },
+      {
+       "t": "h",
+       "s": "Konstans"
+      },
+      {
+       "t": "p",
+       "s": "Ami a program futása alatt nem változik, azt a program elejére írjuk, csupa nagybetűvel: `ÁFA = 0.27`. A Python nem tiltja a módosítását, ez a programozók közötti megállapodás."
+      },
+      {
+       "t": "h",
+       "s": "Mit jelent a típus?"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Kifejezés",
+         "Eredmény",
+         "Miért?"
+        ],
+        [
+         "`10 + 3`",
+         "13",
+         "két szám"
+        ],
+        [
+         "`'10' + '3'`",
+         "'103'",
+         "két szöveg"
+        ],
+        [
+         "`10 * '3'`",
+         "'3333333333'",
+         "tízszer ismétli"
+        ],
+        [
+         "`'10' + 3`",
+         "TypeError",
+         "szöveg és szám nem adható össze"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "A `+` és a `*` jelentése tehát az adatok **típusától** függ. Számból szöveget az `str()` készít:"
+      },
+      {
+       "t": "kod",
+       "ny": "py",
+       "s": "IDEI_ÉV = 2026\nkor = int(input('Hány éves vagy? '))\nprint('Ekkor születtél: ' + str(IDEI_ÉV - kor))\nkérdés = 'Milyen ' + str(kor) + ' évesnek lenni? '\nválasz = input(kérdés)\nprint('Szóval', válasz)"
+      },
+      {
+       "t": "p",
+       "s": "Az `input()` csak **egyetlen** szöveget fogad, a vesszős felsorolást nem, ezért kell az összefűzés. (Ha idén még nem volt születésnapod, eggyel korábbi évben születtél.)"
+      },
+      {
+       "t": "h",
+       "s": "Az értékadás jobbról balra olvas"
+      },
+      {
+       "t": "p",
+       "s": "A `kor = int(kor)` három lépés: kiveszi a doboz tartalmát, egész számmá alakítja, visszateszi ugyanoda. Ezért nem ellentmondás a `szám = szám + 2` sem."
       }
      ],
      "gy": [
@@ -2490,6 +4976,179 @@ window.TANANYAG = {
          }
         ]
        }
+      },
+      {
+       "f": "Válts át kilométert tengeri mérföldre! Egy tengeri mérföld 1852 méter.",
+       "m": [
+        {
+         "t": "p",
+         "s": "A kilométert előbb méterre váltjuk, és ezt osztjuk 1852-vel."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "km = float(input('Kilométer: '))\nprint(round(km * 1000 / 1852, 2), 'tengeri mérföld')"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "be": [
+           "1.852"
+          ],
+          "ki": [
+           1
+          ]
+         },
+         {
+          "be": [
+           "100"
+          ],
+          "ki": [
+           54.0
+          ]
+         }
+        ],
+        "n": "Két tizedesre kerekíts!"
+       }
+      },
+      {
+       "f": "Add meg másodpercben: óra, perc, másodperc!",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "ó = int(input('Óra: '))\np = int(input('Perc: '))\nmp = int(input('Másodperc: '))\nprint(ó * 3600 + p * 60 + mp)"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "be": [
+           "1",
+           "2",
+           "3"
+          ],
+          "ki": [
+           3723
+          ]
+         },
+         {
+          "be": [
+           "0",
+           "10",
+           "0"
+          ],
+          "ki": [
+           600
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "f": "És visszafelé: másodpercből óra, perc, másodperc!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Kétszer használjuk a maradékot: az órák után maradó másodpercekből lesznek a percek."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "össz = int(input('Másodperc: '))\nó = össz // 3600\np = össz % 3600 // 60\nmp = össz % 60\nprint(ó, 'óra', p, 'perc', mp, 'másodperc')"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "be": [
+           "3723"
+          ],
+          "ki": [
+           1,
+           2,
+           3
+          ],
+          "sor": 1
+         },
+         {
+          "be": [
+           "600"
+          ],
+          "ki": [
+           0,
+           10,
+           0
+          ],
+          "sor": 1
+         }
+        ],
+        "n": "Például: 1 óra 2 perc 3 másodperc"
+       }
+      },
+      {
+       "f": "Mekkora szöget zár be a kis- és a nagymutató? (Kihívás)",
+       "m": [
+        {
+         "t": "p",
+         "s": "A nagymutató percenként 6°-ot, a kismutató percenként 0,5°-ot, óránként 30°-ot halad. A két szög közül a kisebbet kérjük, ezért ha 180-nál több, kivonjuk 360-ból."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "ó = int(input('Óra (0–12): '))\np = int(input('Perc: '))\nkis = (ó % 12) * 30 + p * 0.5\nnagy = p * 6\nszög = abs(kis - nagy)\nif szög > 180:\n    szög = 360 - szög\nprint(szög)"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "be": [
+           "3",
+           "0"
+          ],
+          "ki": [
+           90
+          ]
+         },
+         {
+          "be": [
+           "9",
+           "0"
+          ],
+          "ki": [
+           90
+          ]
+         },
+         {
+          "be": [
+           "12",
+           "30"
+          ],
+          "ki": [
+           165
+          ]
+         },
+         {
+          "be": [
+           "1",
+           "0"
+          ],
+          "ki": [
+           30
+          ]
+         }
+        ],
+        "n": "Előbb az órát, aztán a percet kérd be! A kisebb szöget írd ki."
+       }
       }
      ],
      "k": [
@@ -2533,6 +5192,37 @@ window.TANANYAG = {
         "32"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mi a típusa ennek: `int(input('?'))`?",
+       "v": [
+        "int",
+        "str",
+        "float",
+        "bool"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit ír ki? `e = 'bögre'` után `print('sárga ' + e + ' görbe ' + e)`",
+       "v": [
+        "sárga bögre görbe bögre",
+        "sárga e görbe e",
+        "hibát",
+        "bögre bögre"
+       ],
+       "m": ""
+      },
+      {
+       "t": "be",
+       "k": "Melyik függvény alakít számot szöveggé Pythonban?",
+       "v": [
+        "str",
+        "str()"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -2547,6 +5237,14 @@ window.TANANYAG = {
       {
        "f": "float",
        "m": "tizedes tört, más néven lebegőpontos szám"
+      },
+      {
+       "f": "konstans",
+       "m": "futás közben nem változó érték, Pythonban csupa nagybetűvel jelöljük"
+      },
+      {
+       "f": "típuskonverzió",
+       "m": "adat átalakítása más típussá: int(), float(), str()"
       }
      ]
     },
@@ -2557,7 +5255,9 @@ window.TANANYAG = {
      "cel": [
       "if, elif, else ágakat írsz",
       "összetett feltételt használsz: and, or, not",
-      "véletlen számot állítasz elő"
+      "véletlen számot állítasz elő",
+      "folyamatábrát és mondatszerű leírást készítesz",
+      "zárójelezed az összetett feltételt"
      ],
      "b": [
       {
@@ -2602,6 +5302,44 @@ window.TANANYAG = {
        "t": "kod",
        "ny": "py",
        "s": "import random\ndobás = random.randint(1, 6)\nprint('Dobtál:', dobás)\nif dobás == 6:\n    print('Jöhetsz újra!')"
+      },
+      {
+       "t": "h",
+       "s": "Előbb terv, aztán kód"
+      },
+      {
+       "t": "p",
+       "s": "A **folyamatábra** alakzatai: lekerekített = eleje és vége, téglalap = utasítás, paralelogramma = be- vagy kivitel, rombusz = kérdés két kilépő nyíllal. Hosszabb programhoz praktikusabb a **mondatszerű leírás**:"
+      },
+      {
+       "t": "kod",
+       "ny": "leiras",
+       "s": "gondolt := 4\nbe: tipp\nelágazás\n  ha tipp = gondolt:\n    ki: dicséret\n  különbenha tipp = gondolt+1 vagy tipp = gondolt-1:\n    ki: csak eggyel tévedtél\n  különben:\n    ki: ugratás\nelágazás vége\nki: búcsú"
+      },
+      {
+       "t": "p",
+       "s": "A `:=` jelentése „legyen egyenlő”, ez Pythonban az `=`. A sima `=` itt kérdés, Pythonban `==`."
+      },
+      {
+       "t": "hiba",
+       "s": "`tipp == gondolt + 1 or gondolt - 1` nem hibaüzenetet ad, hanem **mindig igaz**! A gép az `or` utáni részt önállóan nézi, és minden nullától különböző szám igaznak számít. Helyesen: `tipp == gondolt + 1 or tipp == gondolt - 1`."
+      },
+      {
+       "t": "h",
+       "s": "and, or és a zárójel"
+      },
+      {
+       "t": "p",
+       "s": "Rajzolni akkor tudunk, ha van tollunk **vagy** ceruzánk, **és** van papírunk. Az `and` erősebb, mint az `or`, ezért itt zárójel kell:"
+      },
+      {
+       "t": "kod",
+       "ny": "py",
+       "s": "toll = True\nceruza = False\npapír = False\nprint(toll or ceruza and papír)\nprint((toll or ceruza) and papír)"
+      },
+      {
+       "t": "p",
+       "s": "Az első True, pedig nincs papírunk! A második a helyes."
       }
      ],
      "gy": [
@@ -2762,6 +5500,293 @@ window.TANANYAG = {
         ],
         "n": "Csak a jegyet írd ki, számmal!"
        }
+      },
+      {
+       "f": "Kérj be két számot, és írd ki a nagyobbat! Ha egyenlők, azt írd ki!",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "a = int(input('Első: '))\nb = int(input('Második: '))\nif a > b:\n    print(a)\nelif b > a:\n    print(b)\nelse:\n    print('Egyenlők')"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "be": [
+           "3",
+           "8"
+          ],
+          "ki": [
+           8
+          ]
+         },
+         {
+          "be": [
+           "12",
+           "5"
+          ],
+          "ki": [
+           12
+          ]
+         },
+         {
+          "be": [
+           "4",
+           "4"
+          ],
+          "ki": [
+           "egyenlők"
+          ]
+         }
+        ],
+        "n": "Egyenlőségnél ezt írd ki: Egyenlők"
+       }
+      },
+      {
+       "f": "Összeadást gyakoroltató program: két véletlen szám, kérdezd meg az összegüket!",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "import random\negyik = random.randint(1, 10)\nmásik = random.randint(1, 10)\ntipp = int(input('Mennyi ' + str(egyik) + ' + ' + str(másik) + '? '))\nif tipp == egyik + másik:\n    print('Helyes!')\nelse:\n    print('Nem, a jó válasz:', egyik + másik)"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "be": [
+           "99"
+          ],
+          "ki": [
+           {
+            "koz": [
+             2,
+             20
+            ]
+           }
+          ],
+          "nem": [
+           "helyes!"
+          ]
+         }
+        ],
+        "n": "Rossz válasznál írd ki a jót is! (A próba olyan számot ad be, amely biztosan rossz.)"
+       }
+      },
+      {
+       "f": "Meccseredmény: két csapat neve és pontja. Írd ki, ki nyert, vagy hogy döntetlen!",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "egyik = input('Egyik csapat: ')\npont1 = int(input('Pontja: '))\nmásik = input('Másik csapat: ')\npont2 = int(input('Pontja: '))\nprint(egyik, '-', másik)\nprint(pont1, ':', pont2)\nif pont1 > pont2:\n    print(egyik, 'nyert.')\nelif pont2 > pont1:\n    print(másik, 'nyert.')\nelse:\n    print('Döntetlen.')"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "be": [
+           "Királyok",
+           "78",
+           "Csodatévők",
+           "54"
+          ],
+          "ki": [
+           "Királyok nyert"
+          ],
+          "nem": [
+           "Csodatévők nyert",
+           "döntetlen"
+          ]
+         },
+         {
+          "be": [
+           "A",
+           "1",
+           "B",
+           "3"
+          ],
+          "ki": [
+           "B nyert"
+          ]
+         },
+         {
+          "be": [
+           "A",
+           "2",
+           "B",
+           "2"
+          ],
+          "ki": [
+           "döntetlen"
+          ],
+          "nem": [
+           "nyert"
+          ]
+         }
+        ],
+        "n": "A sorrend: név, pont, név, pont. „nyert” vagy „Döntetlen”."
+       }
+      },
+      {
+       "f": "Ajánlj olvasnivalót életkor szerint! 0–3: lapozó, 4–6: mesekönyv, 7–14: ifjúsági regény, 15–18: krimi, fölötte: bármi.",
+       "m": [
+        {
+         "t": "p",
+         "s": "Növekvő sorrendben elég mindig a felső határt nézni, mert az előző ágak már kiszűrték a kisebbeket."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "kor = int(input('Kor: '))\nif kor <= 3:\n    print('lapozó')\nelif kor <= 6:\n    print('mesekönyv')\nelif kor <= 14:\n    print('ifjúsági regény')\nelif kor <= 18:\n    print('krimi')\nelse:\n    print('bármi')"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "be": [
+           "3"
+          ],
+          "ki": [
+           "lapozó"
+          ]
+         },
+         {
+          "be": [
+           "4"
+          ],
+          "ki": [
+           "mesekönyv"
+          ]
+         },
+         {
+          "be": [
+           "6"
+          ],
+          "ki": [
+           "mesekönyv"
+          ]
+         },
+         {
+          "be": [
+           "7"
+          ],
+          "ki": [
+           "ifjúsági"
+          ]
+         },
+         {
+          "be": [
+           "14"
+          ],
+          "ki": [
+           "ifjúsági"
+          ]
+         },
+         {
+          "be": [
+           "18"
+          ],
+          "ki": [
+           "krimi"
+          ]
+         },
+         {
+          "be": [
+           "40"
+          ],
+          "ki": [
+           "bármi"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "f": "Jó-e a banános nyaflaty? Vaníliás cukor és tortareszelék egyszerre nem lehet benne; tejszínhab pontosan akkor kell rá, ha fahéj is van. (Kihívás)",
+       "m": [
+        {
+         "t": "p",
+         "s": "A „pontosan akkor” azt jelenti: mindkettő igaz vagy mindkettő hamis, tehát a két logikai érték **egyenlő**."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "vanília = input('Vaníliás cukor? (i/n) ') == 'i'\nreszelék = input('Tortareszelék? (i/n) ') == 'i'\nfahéj = input('Fahéj? (i/n) ') == 'i'\nhab = input('Tejszínhab? (i/n) ') == 'i'\nif not (vanília and reszelék) and fahéj == hab:\n    print('Finom!')\nelse:\n    print('Pfuj!')"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "be": [
+           "i",
+           "i",
+           "n",
+           "n"
+          ],
+          "ki": [
+           "pfuj"
+          ],
+          "nem": [
+           "finom"
+          ]
+         },
+         {
+          "be": [
+           "i",
+           "n",
+           "i",
+           "i"
+          ],
+          "ki": [
+           "finom"
+          ],
+          "nem": [
+           "pfuj"
+          ]
+         },
+         {
+          "be": [
+           "n",
+           "i",
+           "i",
+           "n"
+          ],
+          "ki": [
+           "pfuj"
+          ],
+          "nem": [
+           "finom"
+          ]
+         },
+         {
+          "be": [
+           "n",
+           "n",
+           "n",
+           "n"
+          ],
+          "ki": [
+           "finom"
+          ],
+          "nem": [
+           "pfuj"
+          ]
+         }
+        ],
+        "n": "Sorrend: vaníliás cukor, tortareszelék, fahéj, tejszínhab; a válasz i vagy n. Kiírás: Finom! vagy Pfuj!"
+       }
       }
      ],
      "k": [
@@ -2806,6 +5831,39 @@ window.TANANYAG = {
         "import random"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "`x = 7` esetén mi igaz? `x == 3 or 5`",
+       "v": [
+        "igaznak számít, mert az 5 nem nulla",
+        "hamis",
+        "hibát ad",
+        "5"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Melyik erősebb: `True or False and False`?",
+       "v": [
+        "az and, ezért True",
+        "az or, ezért False",
+        "egyenrangúak, balról jobbra",
+        "hibát ad"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "A folyamatábrában mit jelöl a rombusz?",
+       "v": [
+        "kérdést, elágazást",
+        "utasítást",
+        "a program végét",
+        "kiírást"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -2820,6 +5878,14 @@ window.TANANYAG = {
       {
        "f": "bool",
        "m": "logikai típus: True vagy False"
+      },
+      {
+       "f": "folyamatábra",
+       "m": "az algoritmus rajza alakzatokkal és nyilakkal"
+      },
+      {
+       "f": "mondatszerű leírás",
+       "m": "az algoritmus megadása kötött szavakkal, programnyelvtől függetlenül"
       }
      ]
     },
@@ -2830,7 +5896,9 @@ window.TANANYAG = {
      "cel": [
       "while ciklussal ismételsz",
       "kijavítod a végtelen ciklust",
-      "ciklust ágyazol ciklusba"
+      "ciklust ágyazol ciklusba",
+      "összetett ciklusfeltétellel korlátozod a próbálkozásokat",
+      "megjegyzéssel látod el a kódot"
      ],
      "b": [
       {
@@ -2880,6 +5948,48 @@ window.TANANYAG = {
        "t": "kod",
        "ny": "py",
        "s": "sor = 1\nwhile sor <= 5:\n    oszlop = 1\n    while oszlop <= sor:\n        print('*', end=' ')\n        oszlop = oszlop + 1\n    print()\n    sor = sor + 1"
+      },
+      {
+       "t": "h",
+       "s": "Legfeljebb három próbálkozás"
+      },
+      {
+       "t": "p",
+       "s": "Két okból állhat meg: eltalálta, vagy elfogyott a lehetőség. A ciklus addig megy, amíg **egyik sem** teljesült:"
+      },
+      {
+       "t": "kod",
+       "ny": "py",
+       "s": "import random\ngondolt = random.randint(1, 6)\nkitalálta = False\nszámláló = 0\nwhile not kitalálta and számláló < 3:\n    tipp = int(input('Tipp (1–6): '))\n    számláló += 1\n    if tipp == gondolt:\n        kitalálta = True\nif kitalálta:\n    print('Ügyes,', számláló, 'próbából!')\nelse:\n    print('Elfogyott. A szám:', gondolt)"
+      },
+      {
+       "t": "p",
+       "s": "A `számláló += 1` rövidítés: `számláló = számláló + 1`. Van `-=`, `*=` is."
+      },
+      {
+       "t": "h",
+       "s": "Megjegyzés"
+      },
+      {
+       "t": "p",
+       "s": "A `#` utáni rész a sor végéig **megjegyzés**, a gép átugorja. Magyarázni jó, vagy egy sort átmenetileg kikapcsolni."
+      },
+      {
+       "t": "h",
+       "s": "Egyenlet végtelen ciklus nélkül"
+      },
+      {
+       "t": "p",
+       "s": "Ha nincs egész megoldás, a próbálgatás sosem áll le. Adj felső határt!"
+      },
+      {
+       "t": "kod",
+       "ny": "py",
+       "s": "x = 0\nwhile 6*x**2 + 3*x + 8 != 768 and x < 1000:\n    x += 1\nif x < 1000:\n    print('Megoldás:', x)\nelse:\n    print('1000-ig nincs egész megoldás')"
+      },
+      {
+       "t": "tipp",
+       "s": "A `while` előtti kezdőértékkel döntöd el, belép-e a gép legalább egyszer. A `kitalálta = False` pontosan ezt biztosítja."
       }
      ],
      "gy": [
@@ -2985,6 +6095,205 @@ window.TANANYAG = {
          }
         ]
        }
+      },
+      {
+       "f": "Oldd meg a pozitív egészek között: 6x² + 3x + 8 = 767!",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "x = 1\nwhile 6 * x**2 + 3 * x + 8 != 767:\n    x += 1\nprint(x)"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "ki": [
+           11
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "f": "Hány évig élt Diofantosz? Élete hatodáig gyerek, tizenketted részéig ifjú volt, egy heted múlva megnősült, 5 év múlva fia született, aki fele annyit élt, mint az apja, és 4 évvel előtte halt meg.",
+       "m": [
+        {
+         "t": "p",
+         "s": "Az egyenlet: x/6 + x/12 + x/7 + 5 + x/2 + 4 = x. Tizedes törtekkel az egyenlőség kerekítés miatt bizonytalan, ezért 84-gyel szorozva egészekkel számolunk."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "x = 1\nwhile 14*x + 7*x + 12*x + 420 + 42*x + 336 != 84*x:\n    x += 1\nprint(x)"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "ki": [
+           84
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "f": "Dobj fel egy érmét 10 000-szer! Hány fej és hány írás lett?",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "import random\nfej = 0\ni = 0\nwhile i < 10000:\n    if random.choice(['fej', 'írás']) == 'fej':\n        fej += 1\n    i += 1\nprint('Fej:', fej, 'Írás:', 10000 - fej)"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "ki": [
+           "fej",
+           "írás",
+           {
+            "koz": [
+             4600,
+             5400
+            ]
+           }
+          ]
+         }
+        ],
+        "n": "Mindkét számot írd ki, a „Fej” és az „Írás” szóval!"
+       }
+      },
+      {
+       "f": "Készíts cinkelt kockát: a hatos kétszer akkora eséllyel jöjjön, mint a többi! Dobj vele 7000-et, és írd ki a hatosok számát!",
+       "m": [
+        {
+         "t": "p",
+         "s": "A listában a 6-os kétszer szerepel, így 7 egyforma esélyű elemből 2 hatos: kb. 2000 lesz."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "import random\nkocka = [1, 2, 3, 4, 5, 6, 6]\nhatos = 0\ni = 0\nwhile i < 7000:\n    if random.choice(kocka) == 6:\n        hatos += 1\n    i += 1\nprint(hatos)"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "ki": [
+           {
+            "koz": [
+             1700,
+             2300
+            ]
+           }
+          ]
+         }
+        ],
+        "n": "A program csak a hatosok számát írja ki! 1700 és 2300 között fogadom el."
+       }
+      },
+      {
+       "f": "Írd ki egy sorba: 12345678987654321!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Az első ciklus 8-ig megy föl, a második 9-től jön le, így a 9 csak egyszer szerepel."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "szám = 1\nwhile szám < 9:\n    print(szám, end='')\n    szám += 1\nwhile szám > 0:\n    print(szám, end='')\n    szám -= 1\nprint()"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "ki": [
+           "12345678987654321"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "f": "Rajzolj 5 soros, 10 oszlopos keretet csillagból, üres belsővel!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Csillag kell az első és az utolsó sorban mindenhová, a többiben csak a két szélre."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "sor = 1\nwhile sor <= 5:\n    oszlop = 1\n    while oszlop <= 10:\n        if sor == 1 or sor == 5 or oszlop == 1 or oszlop == 10:\n            print('*', end='')\n        else:\n            print(' ', end='')\n        oszlop += 1\n    print()\n    sor += 1"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "ki": [
+           "**********",
+           "*        *"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "f": "Randiszimulátor: „Szeretsz?” Addig kérdez, amíg azt nem írod: Nagyon! De legfeljebb háromszor, utána megsértődik.",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "válasz = ''\ndb = 0\nwhile válasz != 'Nagyon!' and db < 3:\n    válasz = input('Szeretsz? ')\n    db += 1\nif válasz == 'Nagyon!':\n    print('Én is téged!')\nelse:\n    print('Akkor ennyi volt.')"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "be": [
+           "Nem",
+           "Nagyon!"
+          ],
+          "ki": [
+           "én is téged"
+          ],
+          "nem": [
+           "ennyi volt"
+          ]
+         },
+         {
+          "be": [
+           "Nem",
+           "Kicsit",
+           "Talán"
+          ],
+          "ki": [
+           "ennyi volt"
+          ],
+          "nem": [
+           "én is"
+          ]
+         }
+        ],
+        "n": "Sértődéskor ezt írd ki: Akkor ennyi volt. Különben: Én is téged!"
+       }
       }
      ],
      "k": [
@@ -3028,6 +6337,39 @@ window.TANANYAG = {
         "5050"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mikor lép ki? `while not kész and db < 3:`",
+       "v": [
+        "ha kész igaz lesz vagy db eléri a 3-at",
+        "csak ha mindkettő teljesül",
+        "sosem",
+        "ha db kisebb 3-nál"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit tesz a gép a # utáni résszel?",
+       "v": [
+        "figyelmen kívül hagyja",
+        "kiírja",
+        "hibát jelez",
+        "megismétli"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Miért nem jó tizedes törtekkel az == a ciklusfeltételben?",
+       "v": [
+        "a kerekítés miatt lehet, hogy sosem lesz pontosan egyenlő",
+        "mert lassú",
+        "mert tilos",
+        "mert szöveget ad"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -3042,6 +6384,14 @@ window.TANANYAG = {
       {
        "f": "végtelen ciklus",
        "m": "olyan ciklus, amelynek feltétele sosem lesz hamis"
+      },
+      {
+       "f": "megjegyzés (komment)",
+       "m": "az embernek szóló, a gép által átugrott szöveg a kódban"
+      },
+      {
+       "f": "egymásba ágyazott ciklus",
+       "m": "ciklus egy másik ciklus magjában"
       }
      ]
     },
@@ -3052,7 +6402,8 @@ window.TANANYAG = {
      "cel": [
       "listában tárolsz sok adatot",
       "for ciklussal végigmész rajtuk",
-      "megszámolsz és keresel egy listában"
+      "megszámolsz és keresel egy listában",
+      "szeletelsz, összefűzöl és törölsz listából"
      ],
      "b": [
       {
@@ -3110,6 +6461,90 @@ window.TANANYAG = {
       {
        "t": "hiba",
        "s": "4 elemű listában `lista[4]` nincs! Az utolsó a `lista[3]`. A hiba neve: IndexError."
+      },
+      {
+       "t": "h",
+       "s": "Szeletelés"
+      },
+      {
+       "t": "p",
+       "s": "Indexeld képzeletben az elemek **közötti** helyeket. A kezdő benne van, a záró nincs."
+      },
+      {
+       "t": "kod",
+       "ny": "py",
+       "s": "csata = ['Isaszeg', 1849, 'április', 6, 'magyarok']\nprint(csata[2:])\nprint(csata[:2])\nprint(csata[2:4])\nprint(csata[-1])"
+      },
+      {
+       "t": "p",
+       "s": "Egy listában többféle típus is lehet. A lista nevének **többes számú** főnevet válassz: `folyók`, az elemnek egyes számút: `folyó`."
+      },
+      {
+       "t": "h",
+       "s": "Szép kiírás: join"
+      },
+      {
+       "t": "kod",
+       "ny": "py",
+       "s": "kacatok = ['csat', 'gombolyag', 'vonatjegy']\nprint('A kacatjaim: ' + ', '.join(kacatok) + '.')"
+      },
+      {
+       "t": "p",
+       "s": "A pont előtt az elválasztó áll. Csak **szövegek** listáját fűzi össze, számokét nem."
+      },
+      {
+       "t": "h",
+       "s": "Benne van? Vedd ki!"
+      },
+      {
+       "t": "p",
+       "s": "Az `in` megmondja, benne van-e, a `remove()` az első ilyen elemet kiveszi. Ha nincs benne, a program ValueErrorral leáll, ezért előbb kérdezz:"
+      },
+      {
+       "t": "kod",
+       "ny": "py",
+       "s": "autók = ['Trabant', 'T-Modell', 'Rolls-Royce']\nwhile len(autók) > 0:\n    print('Kölcsönözhető:', ', '.join(autók))\n    mit = input('Melyiket viszi? ')\n    if mit in autók:\n        autók.remove(mit)\n    else:\n        print('Ilyenünk nincs.')\n        break\nprint('Zárunk.')"
+      },
+      {
+       "t": "p",
+       "s": "A `break` azonnal kilép a ciklusból. Itt csak azért van, hogy ne kelljen végigkölcsönözni mindent."
+      },
+      {
+       "t": "h",
+       "s": "A range három alakja"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Hívás",
+         "Számok"
+        ],
+        [
+         "`range(5)`",
+         "0, 1, 2, 3, 4"
+        ],
+        [
+         "`range(2, 5)`",
+         "2, 3, 4"
+        ],
+        [
+         "`range(5, 15, 3)`",
+         "5, 8, 11, 14"
+        ],
+        [
+         "`range(5, 0, -1)`",
+         "5, 4, 3, 2, 1"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "s": "A nagy semmi: None"
+      },
+      {
+       "t": "p",
+       "s": "`kacat = None`: van változó, de még nincs benne érték. Kezdőértéknek jó, mert semmivel sem egyenlő, amit a felhasználó beírhat."
       }
      ],
      "gy": [
@@ -3169,6 +6604,111 @@ window.TANANYAG = {
          }
         ]
        }
+      },
+      {
+       "f": "Kérj be 3 levest és 3 főételt két listába, és írd ki a három menüt!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Az azonos indexű elemek tartoznak össze."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "levesek = []\nfőételek = []\nfor i in range(3):\n    levesek.append(input('Leves: '))\nfor i in range(3):\n    főételek.append(input('Főétel: '))\nfor i in range(3):\n    print(i + 1, 'menü:', levesek[i], '+', főételek[i])"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "be": [
+           "húsleves",
+           "gulyás",
+           "halászlé",
+           "rizs",
+           "tészta",
+           "rakott krumpli"
+          ],
+          "ki": [
+           "húsleves + rizs",
+           "gulyás + tészta",
+           "halászlé + rakott krumpli"
+          ]
+         }
+        ],
+        "n": "Előbb a három levest, aztán a három főételt kérd be! Így írd ki: 1 menü: húsleves + rizs"
+       }
+      },
+      {
+       "f": "Írd ki 1-től 10-ig a számokat és a négyzetüket!",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "for szám in range(1, 11):\n    print(szám, szám**2)"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "ki": [
+           1,
+           1,
+           2,
+           4,
+           3,
+           9,
+           4,
+           16,
+           5,
+           25,
+           6,
+           36,
+           7,
+           49,
+           8,
+           64,
+           9,
+           81,
+           10,
+           100
+          ],
+          "sor": 1
+         }
+        ]
+       }
+      },
+      {
+       "f": "Rajzolj „o” betűkből 4 soros háromszöget for ciklusokkal!",
+       "m": [
+        {
+         "t": "p",
+         "s": "A belső ciklus lépésszáma a külső változójától függ. Rövidebben: `print('o' * sor)`."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "for sor in range(1, 5):\n    for oszlop in range(sor):\n        print('o', end='')\n    print()"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "# Ide írd a programodat!\n",
+        "t": [
+         {
+          "ki": [
+           "oooo",
+           "ooo",
+           "oo",
+           "o"
+          ]
+         }
+        ]
+       }
       }
      ],
      "k": [
@@ -3212,6 +6752,39 @@ window.TANANYAG = {
         "3"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit ad: `[1, 2, 3, 4, 5][1:3]`?",
+       "v": [
+        "[2, 3]",
+        "[1, 2, 3]",
+        "[2, 3, 4]",
+        "[1, 2]"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit ad a `range(2, 10, 3)`?",
+       "v": [
+        "2, 5, 8",
+        "2, 3, 10",
+        "2, 5, 8, 11",
+        "3, 6, 9"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit ír ki? `'-'.join(['a', 'b', 'c'])`",
+       "v": [
+        "a-b-c",
+        "-a-b-c",
+        "abc-",
+        "hibát"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -3226,6 +6799,261 @@ window.TANANYAG = {
       {
        "f": "bejárós ciklus",
        "m": "for ciklus, amely sorban veszi a gyűjtemény elemeit"
+      },
+      {
+       "f": "szeletelés",
+       "m": "lista egy részének kivétele, például lista[2:4]"
+      },
+      {
+       "f": "None",
+       "m": "az „itt még nincs érték” jele Pythonban"
+      }
+     ]
+    },
+    {
+     "id": "listkhaladknakszomszdokp126-128",
+     "cim": "Listák haladóknak: szomszédok, párok, rekordok",
+     "o": "126–128",
+     "cel": [
+      "az elemet az előzővel hasonlítod össze",
+      "két összetartozó listát kezelsz",
+      "megkeresed a leghosszabb sorozatot"
+     ],
+     "b": [
+      {
+       "t": "p",
+       "s": "Sok feladatban nem az elem értéke a kérdés, hanem a **viszonya az előzőhöz**: hányszor emelkedett, hol jött két fej egymás után? Ehhez index kell."
+      },
+      {
+       "t": "h",
+       "s": "Az előző elem"
+      },
+      {
+       "t": "p",
+       "s": "Az `i`-edik elem előtt az `i - 1`-edik áll. A 0. elemnek nincs előzője, ezért **1-től** indulunk:"
+      },
+      {
+       "t": "kod",
+       "ny": "py",
+       "s": "dobások = ['f', 'f', 'í', 'f', 'f', 'f']\ndb = 0\nfor i in range(1, len(dobások)):\n    if dobások[i] == 'f' and dobások[i-1] == 'f':\n        db += 1\nprint(db)"
+      },
+      {
+       "t": "hiba",
+       "s": "Ha 0-tól indulsz, az `i - 1` értéke -1 lesz, ami Pythonban az **utolsó** elem. Hiba nincs, az eredmény mégis rossz lehet."
+      },
+      {
+       "t": "h",
+       "s": "Két lista, egy történet"
+      },
+      {
+       "t": "kod",
+       "ny": "py",
+       "s": "filmek = ['Jégkirályság-paródia', 'Űrkaland', 'Kutyás film']\nszereplők = ['Lina', 'Orion', 'Bodri']\nfor i, film in enumerate(filmek):\n    print(film, '→', szereplők[i])"
+      },
+      {
+       "t": "p",
+       "s": "Az azonos index a kapocs. Ha az egyik listát rendezed, a másikat nem, a kapocs elszakad!"
+      },
+      {
+       "t": "h",
+       "s": "Leghosszabb sorozat"
+      },
+      {
+       "t": "p",
+       "s": "Két változó kell: a mostani hossz és az eddigi legnagyobb. Ha megszakad a sorozat, a mostani visszaáll 0-ra."
+      },
+      {
+       "t": "kod",
+       "ny": "py",
+       "s": "magasság = [-3, -1, 1, 2, 1, -2, 1, 3, 2, 1, -1]\nmost = 0\nlegjobb = 0\nfor m in magasság:\n    if m > 0:\n        most += 1\n        if most > legjobb:\n            legjobb = most\n    else:\n        most = 0\nprint('A leghosszabb ugrás:', legjobb)"
+      }
+     ],
+     "gy": [
+      {
+       "f": "Magassági adatok: 3, 5, 6, 9, 8, 4, 4, 7. Meredek a szakasz, ha legalább 2-vel magasabb, mint az előző pont. Hány meredek szakasz van? És visszafelé haladva?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Visszafelé az számít, ahol az előző legalább 2-vel nagyobb."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "út = [3, 5, 6, 9, 8, 4, 4, 7]\noda = 0\nvissza = 0\nfor i in range(1, len(út)):\n    if út[i] - út[i-1] >= 2:\n        oda += 1\n    if út[i-1] - út[i] >= 2:\n        vissza += 1\nprint(oda, vissza)"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "út = [3, 5, 6, 9, 8, 4, 4, 7]\n",
+        "t": [
+         {
+          "ki": [
+           3,
+           1
+          ],
+          "sor": 1
+         }
+        ]
+       }
+      },
+      {
+       "f": "Dobások: 5, 6, 6, 2, 5, 6, 1, 6, 6, 6. Hány hatos előtt volt ötös, és hány helyen áll egymás mellett két hatos?",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "d = [5, 6, 6, 2, 5, 6, 1, 6, 6, 6]\nötös_után = 0\ndupla = 0\nfor i in range(1, len(d)):\n    if d[i] == 6 and d[i-1] == 5:\n        ötös_után += 1\n    if d[i] == 6 and d[i-1] == 6:\n        dupla += 1\nprint(ötös_után, dupla)"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "d = [5, 6, 6, 2, 5, 6, 1, 6, 6, 6]\n",
+        "t": [
+         {
+          "ki": [
+           2,
+           3
+          ],
+          "sor": 1
+         }
+        ]
+       }
+      },
+      {
+       "f": "Egy delfin magasságai: -4, -1, 2, 3, -1, -5, -4, 0, 1, -2. Hányszor törte át a vízfelszínt (előjelváltás közvetlenül egymás után)?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Két szomszédos szám szorzata pontosan akkor negatív, ha különböző az előjelük."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "m = [-4, -1, 2, 3, -1, -5, -4, 0, 1, -2]\ndb = 0\nfor i in range(1, len(m)):\n    if m[i] * m[i-1] < 0:\n        db += 1\nprint(db)"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "m = [-4, -1, 2, 3, -1, -5, -4, 0, 1, -2]\n",
+        "t": [
+         {
+          "ki": [
+           3
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "f": "Ugyanennek a delfinnek hányszor volt mély merülése (-4 vagy -5)? Az egymás utáni mély pontok egy merülésnek számítanak.",
+       "m": [
+        {
+         "t": "p",
+         "s": "Csak a merülés **kezdetét** számoljuk: most mély, az előző még nem volt az. A 0. elemet külön kell nézni."
+        },
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "m = [-4, -1, 2, 3, -1, -5, -4, 0, 1, -2]\ndb = 0\nfor i in range(len(m)):\n    if m[i] <= -4 and (i == 0 or m[i-1] > -4):\n        db += 1\nprint(db)"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "m = [-4, -1, 2, 3, -1, -5, -4, 0, 1, -2]\n",
+        "t": [
+         {
+          "ki": [
+           2
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "f": "Filmkvíz: véletlen szereplőt írj ki, és kérdezd meg, melyik film főszereplője!",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "py",
+         "s": "import random\nfilmek = ['Űrkaland', 'Kutyás film', 'Hegyi mese']\nszereplők = ['Orion', 'Bodri', 'Havas']\ni = random.randint(0, len(filmek) - 1)\nprint('Filmek:', ', '.join(filmek))\ntipp = input(szereplők[i] + ' melyik film szereplője? ')\nif tipp == filmek[i]:\n    print('Helyes!')\nelse:\n    print('Nem, a jó válasz:', filmek[i])"
+        }
+       ],
+       "e": {
+        "ny": "py",
+        "k": "filmek = ['Űrkaland', 'Kutyás film', 'Hegyi mese']\nszereplők = ['Orion', 'Bodri', 'Havas']\n",
+        "t": [
+         {
+          "be": [
+           "nincs ilyen"
+          ],
+          "ki": [
+           "Űrkaland",
+           "Kutyás film",
+           "Hegyi mese"
+          ],
+          "nem": [
+           "helyes!"
+          ]
+         }
+        ],
+        "n": "Előbb írd ki a filmek listáját, rossz válasznál pedig a jó filmet!"
+       }
+      }
+     ],
+     "k": [
+      {
+       "t": "v",
+       "k": "Szomszédos elemek összehasonlításánál honnan induljon az index?",
+       "v": [
+        "1-től",
+        "0-tól",
+        "-1-től",
+        "a lista hosszától"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Miért kell a „most” változót 0-ra állítani?",
+       "v": [
+        "mert megszakadt a sorozat",
+        "mert vége a listának",
+        "hogy gyorsabb legyen",
+        "mert a Python kéri"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "10 elemű listában hány szomszédos pár van?",
+       "v": [
+        "9",
+        "10",
+        "11",
+        "5"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit ad vissza az `enumerate(lista)` egy lépésben?",
+       "v": [
+        "indexet és elemet",
+        "csak elemet",
+        "csak indexet",
+        "a lista hosszát"
+       ],
+       "m": ""
+      }
+     ],
+     "sz": [
+      {
+       "f": "szomszédos elemek vizsgálata",
+       "m": "az aktuális elem összevetése az előzővel, lista[i] és lista[i-1]"
+      },
+      {
+       "f": "párhuzamos listák",
+       "m": "azonos indexszel összetartozó adatokat tároló listák"
       }
      ]
     }
@@ -3240,7 +7068,8 @@ window.TANANYAG = {
      "o": "129–133",
      "cel": [
       "megkülönbözteted a mobil eszközöket és rendszereiket",
-      "biztonságossá teszed a telefonodat"
+      "biztonságossá teszed a telefonodat",
+      "eszközt választasz a feladathoz, és tudatosan kezeled a képernyőidőt"
      ],
      "b": [
       {
@@ -3289,6 +7118,94 @@ window.TANANYAG = {
       {
        "t": "tipp",
        "s": "A PIN ne a születési éved legyen. A biometrikus azonosítás kényelmes, de PIN-kód mellette is kell."
+      },
+      {
+       "t": "h",
+       "s": "Melyiket mire?"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Eszköz",
+         "Erőssége",
+         "Gyengéje"
+        ],
+        [
+         "laptop",
+         "teljes értékű programok, billentyűzet",
+         "nehezebb, rövidebb üzemidő"
+        ],
+        [
+         "tablet",
+         "olvasás, rajzolás, videó, tollal jegyzetelés",
+         "hosszú gépeléshez kényelmetlen"
+        ],
+        [
+         "okostelefon",
+         "mindig nálad van, kamera, szenzorok",
+         "kicsi kijelző"
+        ],
+        [
+         "e-könyv-olvasó",
+         "szemkímélő, hetekig bírja, ezer könyv",
+         "lassú, többnyire szürke"
+        ],
+        [
+         "okosóra",
+         "pulzus, lépés, értesítés",
+         "telefonra támaszkodik"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Közös bennük: processzor, memória, kijelző, operációs rendszer, akkumulátor és vezeték nélküli kapcsolat."
+      },
+      {
+       "t": "h",
+       "s": "Frissítés: miért nem egyforma?"
+      },
+      {
+       "t": "p",
+       "s": "Az Apple a saját készülékeire ír rendszert, ezért egyszerre és sok évig frissít. Androidnál a Google kiadja az új verziót, de a **gyártó igazítja** a saját telefonjaihoz, így a frissítés később jön, vagy el is marad. Vásárláskor nézd meg, hány évig ígérnek biztonsági frissítést!"
+      },
+      {
+       "t": "h",
+       "s": "Mit tud rólad egy alkalmazás?"
+      },
+      {
+       "t": "p",
+       "s": "Szenzorokból és engedélyekből: merre jársz, mikor kelsz, kikkel beszélsz. Telepítés előtti ellenőrzés:"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "Hivatalos boltból jön?",
+        "Ki a fejlesztő, mikor frissült?",
+        "Mit írnak a **rossz** értékelésekben?",
+        "Milyen engedélyt kér, és arra tényleg szüksége van?"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Az „ingyenes” alkalmazásért gyakran figyelemmel (reklám) vagy adattal fizetsz."
+      },
+      {
+       "t": "h",
+       "s": "Jelszókezelő"
+      },
+      {
+       "t": "p",
+       "s": "Egyetlen erős mesterjelszót jegyzel meg, a többit titkosítva tárolja és kitölti. Így minden oldalon más, hosszú jelszavad lehet."
+      },
+      {
+       "t": "h",
+       "s": "Mennyi az elég?"
+      },
+      {
+       "t": "p",
+       "s": "Túl sok telefonozás rontja az alvást, a figyelmet, fájdíthatja a nyakat. Segít a képernyőidő mérése, az éjszakai némítás, az értesítések ritkítása, és hogy a telefon ne az ágy mellett töltsön."
       }
      ],
      "gy": [
@@ -3307,6 +7224,24 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "1) Másik eszközről készülékkeresés: megcsörgetés, zárolás, végső esetben törlés. 2) SIM-kártya letiltása a szolgáltatónál. 3) A fontos fiókok jelszavának cseréje."
+        }
+       ]
+      },
+      {
+       "f": "Hasonlítsd össze a papírkönyvet és az e-könyvet három szempontból!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Hely: egy e-olvasó egész könyvespolcot kivált. Kényelem: az e-könyv betűmérete állítható, kereshető; a papír nem merül le, kölcsönadható, lapozható. Ár: az olvasó drága, az egyes e-könyv olcsóbb, a régi klasszikusok ingyenesek (Magyar Elektronikus Könyvtár)."
+        }
+       ]
+      },
+      {
+       "f": "Egy barátod lefotózta az ujjlenyomatos zárat, és azt kérdezi, mikor nem elég az ujjlenyomat. Mit felelsz?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Újraindítás után, több sikertelen próbánál és bizonyos időnként a telefon a PIN-t kéri. A biometria kényelmi kulcs a PIN **mellett**. Hátránya, hogy ha kiszivárog, az ujjadat nem cserélheted le, a PIN-t viszont igen."
         }
        ]
       }
@@ -3344,6 +7279,28 @@ window.TANANYAG = {
         "rajzminta"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Miért kapnak ritkábban frissítést egyes androidos telefonok?",
+       "v": [
+        "a gyártónak is hozzá kell igazítania",
+        "mert nyílt forrású, tilos frissíteni",
+        "mert nincs rajtuk processzor",
+        "mert az Apple nem engedi"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mi a jelszókezelő fő előnye?",
+       "v": [
+        "mindenhol más, erős jelszavad lehet",
+        "nem kell többé jelszó",
+        "gyorsabb a net",
+        "megosztja a jelszavakat"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -3354,6 +7311,14 @@ window.TANANYAG = {
       {
        "f": "alkalmazásengedély",
        "m": "jogosultság, amellyel egy app elér egy funkciót vagy adatot"
+      },
+      {
+       "f": "szenzor",
+       "m": "érzékelő, amely fizikai mennyiséget mér, például gyorsulást, fényt"
+      },
+      {
+       "f": "gesztus",
+       "m": "az érintőképernyőn végzett mozdulat: koppintás, húzás, csippentés"
       }
      ]
     },
@@ -3363,7 +7328,8 @@ window.TANANYAG = {
      "o": "134–142",
      "cel": [
       "okosan használod a telefont tanuláshoz",
-      "megérted, hogyan épül fel egy egyszerű mobilalkalmazás"
+      "megérted, hogyan épül fel egy egyszerű mobilalkalmazás",
+      "lépésről lépésre megépítesz egy kvízt App Inventorban"
      ],
      "b": [
       {
@@ -3398,7 +7364,7 @@ window.TANANYAG = {
        "s": [
         "Három képernyő: kérdés, jó válasz, rossz válasz.",
         "Az első képernyőn kép, kérdés és három gomb.",
-        "Blokk: *amikor* a Gomb1-re kattintanak → *nyisd meg* a Jó képernyőt.",
+        "Blokk: amikor a Gomb1-re kattintanak → nyisd meg a Jó képernyőt.",
         "Kipróbálás a telefonon a kísérőalkalmazással (QR-kód)."
        ]
       },
@@ -3410,6 +7376,94 @@ window.TANANYAG = {
        "t": "kod",
        "ny": "py",
        "s": "válasz = input('Melyik a leghosszabb európai folyó? a) Duna b) Volga c) Tisza ')\nif válasz == 'b':\n    print('Jó képernyő: Ügyes vagy!')\nelse:\n    print('Rossz képernyő: Próbáld újra!')"
+      },
+      {
+       "t": "h",
+       "s": "Alkalmazások tanuláshoz"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Cél",
+         "Példák"
+        ],
+        [
+         "jegyzet, közös tábla",
+         "OneNote, Evernote, Apple Jegyzetek"
+        ],
+        [
+         "gondolattérkép, tervezés",
+         "XMind, Trello"
+        ],
+        [
+         "szókártya, kvíz",
+         "Quizlet, Kahoot, LearningApps"
+        ],
+        [
+         "matematika",
+         "GeoGebra"
+        ],
+        [
+         "mérés",
+         "Physics Toolbox, phyphox"
+        ],
+        [
+         "művészet, térkép",
+         "Google Arts & Culture, Seterra"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "A **marker alapú** AR egy kinyomtatott képet vagy kockát keres a kamerával, és arra rajzolja a modellt. A **helyalapú** a GPS szerint jelenít meg valamit, például egy városi sétán."
+      },
+      {
+       "t": "h",
+       "s": "Mérj a telefonoddal!"
+      },
+      {
+       "t": "p",
+       "s": "A gyorsulásmérő nyugalomban is kb. 9,81 m/s²-et mutat: ez a nehézségi gyorsulás. Ha a mérést táblázatba exportálod (csv), diagramot rajzolhatsz belőle a táblázatkezelőben. A kísérletet lassított videóval is elemezheted."
+      },
+      {
+       "t": "h",
+       "s": "„Kerdes” projekt az App Inventorban"
+      },
+      {
+       "t": "p",
+       "s": "**Designer nézet**"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "Projects > Start new project, név: `Kerdes` (ékezet és szóköz nélkül).",
+        "Screen1: igazítás középre (AlignHorizontal: Center), háttérszín.",
+        "Húzd be: **Image** (kép), **Label** (kérdés), négy **Button** (válaszok).",
+        "A képet a Media részen töltsd föl, majd a Picture tulajdonságnál válaszd ki. Szélesség: Fill parent, így nem lóg ki.",
+        "Add Screen: `Jo` és `Rossz` képernyő, mindkettőn felirat és Vége gomb."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Blocks nézet**"
+      },
+      {
+       "t": "kod",
+       "ny": "leiras",
+       "s": "amikor Button1.Click        (Hollandia – a jó válasz)\n   nyiss másik képernyőt: \"Jo\"\namikor Button2.Click\n   nyiss másik képernyőt: \"Rossz\"\n...\nJo és Rossz képernyőn:\namikor Button1.Click\n   zárd be az alkalmazást"
+      },
+      {
+       "t": "p",
+       "s": "A blokkok kirakósként illeszkednek. Ha sárga vagy piros jel látszik, valami hiányzik, például nem adtad meg a képernyő nevét."
+      },
+      {
+       "t": "p",
+       "s": "**Kipróbálás:** Build > QR-kód beolvasása. A telepítéshez engedélyezni kell az ismeretlen forrást."
+      },
+      {
+       "t": "hiba",
+       "s": "Az ismeretlen források engedélyezését **csak a saját programodhoz** kapcsold be, utána azonnal ki. Idegen telepítőfájllal ez a legrövidebb út a kártevőhöz."
       }
      ],
      "gy": [
@@ -3428,6 +7482,24 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Előny: kereshető, megosztható, képet tehetsz bele. Hátrány: lemerülhet, sok a zavaró értesítés, és kézírással sokan jobban megjegyzik az anyagot."
+        }
+       ]
+      },
+      {
+       "f": "Bővítsd a kvízt három kérdésre úgy, hogy a végén pontszámot írjon! Mi kell hozzá?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Egy **változó** (pont) és egy **lista** a kérdésekkel. Gombnyomáskor: ha a válasz jó, pont + 1; sorszám + 1; a Label a következő kérdést mutatja. Így egyetlen képernyő elég, nem kell kérdésenként új. Pythonban ugyanezt két listával és for ciklussal írnád."
+        }
+       ]
+      },
+      {
+       "f": "Mérd meg a lift gyorsulását! Mit vársz a grafikonon?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Álló liftben 9,81. Induláskor fölfelé rövid ideig több, egyenletes haladás közben **megint 9,81**, fékezéskor kevesebb. Lefelé fordítva. Exportáld csv-be, és rajzolj vonaldiagramot!"
         }
        ]
       }
@@ -3465,6 +7537,28 @@ window.TANANYAG = {
         "csak interneten működik"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Melyik nézetben húzod be a gombot a képernyőre?",
+       "v": [
+        "Designer",
+        "Blocks",
+        "Build",
+        "Media"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mi a marker a kiterjesztett valóságban?",
+       "v": [
+        "a kép vagy tárgy, amely előhívja a virtuális elemet",
+        "egy filctoll",
+        "a telefon kamerája",
+        "a GPS"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -3475,6 +7569,14 @@ window.TANANYAG = {
       {
        "f": "eseményvezérelt program",
        "m": "olyan program, amelynek részei eseményekre futnak le"
+      },
+      {
+       "f": "marker",
+       "m": "az AR-alkalmazás által felismert, a virtuális tartalmat előhívó kép"
+      },
+      {
+       "f": "M-learning (mobiltanulás)",
+       "m": "mobil eszközök funkcióira épülő tanulás"
       }
      ]
     }
@@ -3490,7 +7592,8 @@ window.TANANYAG = {
      "cel": [
       "megkülönbözteted az internetet és a webet",
       "részeire bontasz egy webcímet",
-      "elmondod, mi történik, amikor megnyitsz egy oldalt"
+      "elmondod, mi történik, amikor megnyitsz egy oldalt",
+      "értelmezed a lekérdezési paramétert, az oldalrészt és a tartományneveket"
      ],
      "b": [
       {
@@ -3547,6 +7650,64 @@ window.TANANYAG = {
       {
        "t": "hiba",
        "s": "Fájlnévben ne legyen ékezet, szóköz, nagybetű! `Kép 1.JPG` helyett `kep1.jpg`. Sok szerver megkülönbözteti a kis- és nagybetűt."
+      },
+      {
+       "t": "h",
+       "s": "Egy kis történelem"
+      },
+      {
+       "t": "p",
+       "s": "Az internet a hálózatok hálózata: minden csatlakozó gépnek **IP-címe** van, például `84.206.104.74`. Más szolgáltatásai is vannak: levelezés, fájlátvitel (FTP, SFTP), csevegés. A webet Tim Berners-Lee és Robert Cailliau a kutatók együttműködéséhez tervezte. A CERN 1993. április 30-án tette mindenki számára szabaddá, és abban az évben indult az első magyar webkiszolgáló is, a Műegyetemen. A szabványokat a **W3C** (World Wide Web Consortium) gondozza."
+      },
+      {
+       "t": "h",
+       "s": "Egy URL darabokban"
+      },
+      {
+       "t": "kod",
+       "ny": "leiras",
+       "s": "https://hu.wikipedia.org/wiki/Budapest#Története\nséma    állomás és tartomány   útvonal   oldalrész\n\nhttps://www.google.com/search?q=Duna&num=5\n                              lekérdezési paraméterek"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "A **séma** a szabályrendszer: `http`, `https` (titkosított), `file` (saját gép).",
+        "A `?` után `kulcs=érték` párok jönnek, `&` jellel elválasztva.",
+        "A `#` az oldal egy elnevezett részéhez ugrik.",
+        "Ha nem adsz meg fájlt, a szerver az alapértelmezettet küldi, általában az `index.html`-t."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Tartománynevek hátulról előre"
+      },
+      {
+       "t": "p",
+       "s": "A `hirmagazin.sulinet.hu` címben a `hu` a **legfelső szint**, a `sulinet` a második szint (ezt bérelte ki valaki), a `hirmagazin` pedig aldomén, amelyet már a tulajdonos oszt ki. Szabad-e egy .hu név? A domain.hu oldalon megnézheted."
+      },
+      {
+       "t": "tipp",
+       "s": "Az adathalász erre játszik: `otpbank.hu.belepes.xyz` nem az OTP oldala! Mindig a **legutolsó két tag** számít: itt `belepes.xyz`."
+      },
+      {
+       "t": "h",
+       "s": "URL, URN, URI"
+      },
+      {
+       "t": "p",
+       "s": "Az **URL** azt mondja meg, hol van valami, az **URN** azt, mi a neve az egész világon egyedi módon, például `urn:isbn:9786155269813`. A kettőt együtt **URI**-nak hívjuk: minden URL URI, de nem minden URI URL."
+      },
+      {
+       "t": "h",
+       "s": "Kérés és válasz"
+      },
+      {
+       "t": "p",
+       "s": "A böngésző (kliens) kér, a szerver válaszol. Egyetlen oldal gyakran több tucat kérés: a HTML után külön jön minden kép, stílus, betűtípus. Nézd meg: **F12 > Hálózat** fül, majd frissítés."
+      },
+      {
+       "t": "p",
+       "s": "A **hivatkozás egyirányú**: te linkelhetsz bárkire, ettől ő még nem hivatkozik rád vissza."
       }
      ],
      "gy": [
@@ -3565,6 +7726,33 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "`../index.html`"
+        }
+       ]
+      },
+      {
+       "f": "Bontsd részeire: `https://www.mnm.hu/kiallitasok?ev=2026&nyelv=hu#nyitvatartas`!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Séma: https. Állomás és tartomány: www.mnm.hu (legfelső szint: hu, második: mnm). Útvonal: /kiallitasok. Paraméterek: ev = 2026, nyelv = hu. Oldalrész: nyitvatartas."
+        }
+       ]
+      },
+      {
+       "f": "Írj olyan Google-címet, amely a „Tisza-tó” kifejezésre keres!",
+       "m": [
+        {
+         "t": "p",
+         "s": "`https://www.google.com/search?q=Tisza-tó` – a böngésző az ékezetes betűket átkódolja, például az ó helyére `%C3%B3` kerül."
+        }
+       ]
+      },
+      {
+       "f": "Melyik cím gyanús: `posta.hu/csomag`, `csomag.posta.hu`, `posta.hu-csomag.info/fizetes`? Miért?",
+       "m": [
+        {
+         "t": "p",
+         "s": "A **harmadik**. A tartománya `hu-csomag.info`, nem a posta.hu. A másik kettő a posta.hu tartományán belül van: az első egy útvonal, a második aldomén."
         }
        ]
       }
@@ -3611,6 +7799,39 @@ window.TANANYAG = {
         "https://"
        ],
        "m": "Az s a titkosított kapcsolatot jelzi."
+      },
+      {
+       "t": "v",
+       "k": "Mi kerül az első lekérdezési paraméter elé?",
+       "v": [
+        "?",
+        "&",
+        "#",
+        "/"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mi a tartomány ebben: `mail.pelda.com/hu/belepes`?",
+       "v": [
+        "pelda.com",
+        "mail",
+        "hu",
+        "belepes"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Melyik állítás igaz?",
+       "v": [
+        "minden URL egyben URI",
+        "minden URI egyben URL",
+        "az ISBN egy URL",
+        "az URN megadja a fájl helyét"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -3625,6 +7846,22 @@ window.TANANYAG = {
       {
        "f": "DNS",
        "m": "a tartományneveket IP-címekké alakító rendszer"
+      },
+      {
+       "f": "IP-cím",
+       "m": "a hálózatra csatlakozó eszköz számokból álló azonosítója"
+      },
+      {
+       "f": "doménnév",
+       "m": "pontokkal tagolt, egyedi tartománynév, például sulinet.hu"
+      },
+      {
+       "f": "protokoll",
+       "m": "a kommunikáció szabályrendszere, például http"
+      },
+      {
+       "f": "URN",
+       "m": "egy objektum világszinten egyedi neve, például ISBN alapján"
       }
      ]
     },
@@ -3634,7 +7871,8 @@ window.TANANYAG = {
      "o": "155–166",
      "cel": [
       "saját weblapot írsz címekkel, bekezdésekkel, képekkel, linkekkel",
-      "listát és táblázatot készítesz"
+      "listát és táblázatot készítesz",
+      "oldalon belüli linket, ábrát, videót és hangot helyezel el"
      ],
      "b": [
       {
@@ -3706,6 +7944,99 @@ window.TANANYAG = {
       {
        "t": "hiba",
        "s": "A képnek csak a szélességét **vagy** csak a magasságát add meg! Ha mindkettőt rosszul adod meg, a kép eltorzul."
+      },
+      {
+       "t": "h",
+       "s": "Mivel szerkeszd?"
+      },
+      {
+       "t": "p",
+       "s": "Kódszerkesztővel: Visual Studio Code, Notepad++. Színezi a címkéket, számozza a sorokat, és kiegészíti, amit elkezdesz. Mentéskor UTF-8 kódolást használj, különben az ő helyén furcsa jelek lesznek."
+      },
+      {
+       "t": "h",
+       "s": "Hasonló kinézet, más jelentés"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Címke",
+         "Kinézet",
+         "Mikor?"
+        ],
+        [
+         "`<b>`",
+         "félkövér",
+         "kulcsszó, jelentéstöbblet nélkül"
+        ],
+        [
+         "`<strong>`",
+         "félkövér",
+         "fontos figyelmeztetés"
+        ],
+        [
+         "`<i>`",
+         "dőlt",
+         "latin név, idegen szó"
+        ],
+        [
+         "`<em>`",
+         "dőlt",
+         "hangsúly, amely a mondat értelmét is változtatja"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "A szemnek mindegy, a képernyőolvasónak és a keresőnek nem."
+      },
+      {
+       "t": "h",
+       "s": "Oldalon belüli ugrás"
+      },
+      {
+       "t": "kod",
+       "ny": "html",
+       "s": "<p><a href=\"#etetes\">Ugrás az etetéshez</a></p>\n<h2 id=\"eleje\">Bemutatkozás</h2>\n<p>Goldi kétéves golden retriever. Hosszú szöveg jönne itt.</p>\n<h2 id=\"etetes\">Etetés</h2>\n<p>Naponta kétszer.</p>\n<p><a href=\"#eleje\">Vissza a tetejére</a></p>"
+      },
+      {
+       "t": "p",
+       "s": "Az `id` az egész oldalon **egyedi**, és a kis- és nagybetű különbözik. Másik oldal részére is mutathatsz: `tipusok.html#angol`."
+      },
+      {
+       "t": "h",
+       "s": "Ábra felirattal"
+      },
+      {
+       "t": "kod",
+       "ny": "html",
+       "s": "<figure>\n  <img src=\"kepek/goldi.jpg\" alt=\"Golden retriever labdával a szájában\" width=\"240\">\n  <figcaption>1. ábra: Goldi az első labdájával</figcaption>\n</figure>"
+      },
+      {
+       "t": "p",
+       "s": "A `title` jellemző buboréksúgót ad, ha a kép fölé viszed az egeret, de telefonon nem látszik. Az `alt` a fontosabb."
+      },
+      {
+       "t": "h",
+       "s": "Videó és hang"
+      },
+      {
+       "t": "kod",
+       "ny": "leiras",
+       "s": "<video controls width=\"400\">\n  <source src=\"videok/goldiseta.mp4\" type=\"video/mp4\">\n  A böngésződ nem tudja lejátszani a videót.\n</video>\n\n<audio controls>\n  <source src=\"hang/ugatas.mp3\" type=\"audio/mpeg\">\n</audio>"
+      },
+      {
+       "t": "p",
+       "s": "A `controls` egyszerű kapcsoló: elég leírni, értéke nincs. A két legjobban támogatott formátum az mp4 és az mp3."
+      },
+      {
+       "t": "tipp",
+       "s": "A HTML-ben a sok szóköz és Enter egyetlen szóköznek látszik. Távolságot stíluslappal állíts, ne üres sorokkal!"
+      },
+      {
+       "t": "hiba",
+       "s": "A `<!-- megjegyzés -->` nem titok: a forráskódban (Ctrl + U) bárki elolvassa. Jelszót, telefonszámot soha ne írj bele!"
       }
      ],
      "gy": [
@@ -3769,6 +8100,91 @@ window.TANANYAG = {
          ]
         ]
        }
+      },
+      {
+       "f": "Készíts oldalmenüt három, oldalon belüli hivatkozással!",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "html",
+         "s": "<ul>\n  <li><a href=\"#rolam\">Rólam</a></li>\n  <li><a href=\"#hobbi\">Hobbim</a></li>\n  <li><a href=\"#kapcsolat\">Kapcsolat</a></li>\n</ul>\n<h2 id=\"rolam\">Rólam</h2>\n<p>Kilencedikes vagyok.</p>\n<h2 id=\"hobbi\">Hobbim</h2>\n<p>Tájfutás.</p>\n<h2 id=\"kapcsolat\">Kapcsolat</h2>\n<p>Az iskolai e-mail-címemen.</p>"
+        }
+       ],
+       "e": {
+        "ny": "html",
+        "k": "",
+        "t": [
+         [
+          "a[href^=\"#\"]",
+          "három # kezdetű hivatkozás",
+          3
+         ],
+         [
+          "h2[id]",
+          "három h2 címsor id jellemzővel",
+          3
+         ]
+        ]
+       }
+      },
+      {
+       "f": "Tegyél egy képet felirattal ellátott ábrába (figure)!",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "html",
+         "s": "<figure>\n  <img src=\"szeged.jpg\" alt=\"A szegedi Dóm este, kivilágítva\" width=\"260\">\n  <figcaption>A szegedi Dóm</figcaption>\n</figure>"
+        }
+       ],
+       "e": {
+        "ny": "html",
+        "k": "",
+        "t": [
+         [
+          "figure > img[src][alt]",
+          "kép src és alt jellemzővel a figure címkén belül"
+         ],
+         [
+          "figure > figcaption",
+          "felirat (figcaption)"
+         ]
+        ]
+       }
+      },
+      {
+       "f": "Készíts táblázatot két könyvről: cím és szerző, fejléccel és táblázatfelirattal!",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "html",
+         "s": "<table border=\"1\">\n  <caption>Kedvenc könyveim</caption>\n  <tr><th>Cím</th><th>Szerző</th></tr>\n  <tr><td>Egri csillagok</td><td>Gárdonyi Géza</td></tr>\n  <tr><td>Abigél</td><td>Szabó Magda</td></tr>\n</table>"
+        }
+       ],
+       "e": {
+        "ny": "html",
+        "k": "",
+        "t": [
+         [
+          "table caption",
+          "táblázatfelirat (caption)"
+         ],
+         [
+          "th",
+          "két fejléccella (th)",
+          2
+         ],
+         [
+          "tr",
+          "három sor (tr)",
+          3
+         ],
+         [
+          "td",
+          "négy adatcella (td)",
+          4
+         ]
+        ]
+       }
       }
      ],
      "k": [
@@ -3812,6 +8228,39 @@ window.TANANYAG = {
         "href"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Melyik ugrik az id=\"etetes\" részhez?",
+       "v": [
+        "`<a href=\"#etetes\">`",
+        "`<a href=\"etetes\">`",
+        "`<a id=\"#etetes\">`",
+        "`<a href=\"?etetes\">`"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Hova kerül a táblázat felirata?",
+       "v": [
+        "`<caption>`",
+        "`<figcaption>`",
+        "`<title>`",
+        "`<th>`"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Egy latin állatnevet melyik címkével jelölsz?",
+       "v": [
+        "`<i>`",
+        "`<strong>`",
+        "`<h1>`",
+        "`<br>`"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -3826,6 +8275,14 @@ window.TANANYAG = {
       {
        "f": "alt",
        "m": "a kép szöveges leírása"
+      },
+      {
+       "f": "figure",
+       "m": "önálló ábra, amelyhez figcaption felirat tartozhat"
+      },
+      {
+       "f": "statikus oldal",
+       "m": "mindig ugyanazzal a tartalommal elküldött, előre megírt weblap"
       }
      ]
     },
@@ -3836,7 +8293,8 @@ window.TANANYAG = {
      "cel": [
       "kiválasztod és megformázod az oldal elemeit",
       "érted a dobozmodellt",
-      "telefonon is jó, akadálymentes oldalt készítesz"
+      "telefonon is jó, akadálymentes oldalt készítesz",
+      "méretet, keretet, hátteret és körbefuttatást állítasz be"
      ],
      "b": [
       {
@@ -3896,6 +8354,118 @@ window.TANANYAG = {
       {
        "t": "tipp",
        "s": "Az osztálynév a szerepet írja le, ne a kinézetet: `kiemelt` jó, `piros` rossz, mert holnap talán kék lesz."
+      },
+      {
+       "t": "h",
+       "s": "Hol lehet a stílus?"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Hol?",
+         "Hogyan?",
+         "Mikor?"
+        ],
+        [
+         "külön fájl",
+         "`<link rel=\"stylesheet\" href=\"css/goldi.css\">`",
+         "több oldalnál mindig ez"
+        ],
+        [
+         "az oldal fejében",
+         "`<style> … </style>`",
+         "egyetlen oldalhoz"
+        ],
+        [
+         "a stíluson belül",
+         "`@import url(\"css/goldi.css\");`",
+         "más stíluslap behívása"
+        ],
+        [
+         "az elemben",
+         "`style=\"color: red\"`",
+         "csak kivételként"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "s": "A leggyakoribb tulajdonságok"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Tulajdonság",
+         "Példa"
+        ],
+        [
+         "betűtípus",
+         "`font-family: 'Times New Roman', Times, serif;`"
+        ],
+        [
+         "betűméret",
+         "`font-size: 16px;` `120%;` `1.5em;`"
+        ],
+        [
+         "félkövér, dőlt",
+         "`font-weight: bold;` `font-style: italic;`"
+        ],
+        [
+         "igazítás",
+         "`text-align: justify;`"
+        ],
+        [
+         "szegély",
+         "`border: 4px double #8b0000;`"
+        ],
+        [
+         "csak alul",
+         "`border-bottom: 1px dashed gray;`"
+        ],
+        [
+         "lekerekítés",
+         "`border-radius: 20px;`"
+        ],
+        [
+         "háttérkép",
+         "`background-image: url('kepek/mancs.png');`"
+        ],
+        [
+         "körbefuttatás",
+         "`float: left;`"
+        ],
+        [
+         "elem középre",
+         "`margin-left: auto; margin-right: auto;`"
+        ],
+        [
+         "szélesség",
+         "`width: 90%; max-width: 600px;`"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "A betűtípusoknál **listát** adsz meg: ha az első nincs a látogató gépén, a következő jön, a végén egy általános család. Ugyanaz a szín háromféleképpen: `darkred`, `#8b0000`, `rgb(139,0,0)`."
+      },
+      {
+       "t": "kod",
+       "ny": "html",
+       "s": "<style>\n  .kartya { max-width: 320px; margin-left: auto; margin-right: auto; padding: 16px;\n            border: 2px solid #8b0000; border-radius: 20px; background-color: seashell; }\n  .kartya img { float: left; margin-right: 12px; border-radius: 50%; background-color: tan; }\n  .kartya p { text-align: justify; }\n</style>\n<div class=\"kartya\">\n  <img alt=\"Goldi\" width=\"70\" height=\"70\">\n  <p>Goldi két éve él nálunk. A szöveg körbefolyja a képet, mert az balra lebeg. Szélesebb képernyőn sem lesz 320 képpontnál szélesebb a kártya.</p>\n</div>"
+      },
+      {
+       "t": "h",
+       "s": "Statikus vagy dinamikus?"
+      },
+      {
+       "t": "p",
+       "s": "**Statikus** oldalnál a kész HTML-fájl van a szerveren. **Dinamikusnál** egy program állítja elő kéréskor, adatbázisból: webáruház, híroldal. Ilyet kódolás nélkül **tartalomkezelővel** (CMS, például WordPress) is készíthetsz."
+      },
+      {
+       "t": "tipp",
+       "s": "Kettőzd meg a goldi.css fájlt, és a másolatot írd át: így bátran kísérletezhetsz, az eredeti megmarad."
       }
      ],
      "gy": [
@@ -3937,6 +8507,71 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "A CSS-ben kettőspont kell az egyenlőségjel helyett, a végére pontosvessző: `h1 { color: red; }`"
+        }
+       ]
+      },
+      {
+       "f": "Készíts lekerekített sarkú, középre igazított dobozt `doboz` osztálynévvel!",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "html",
+         "s": "<style>\n  .doboz {\n    width: 200px;\n    margin-left: auto;\n    margin-right: auto;\n    padding: 10px;\n    border: 2px solid navy;\n    border-radius: 12px;\n  }\n</style>\n<div class=\"doboz\">Hello!</div>"
+        }
+       ],
+       "e": {
+        "ny": "html",
+        "k": "",
+        "t": [
+         [
+          ".doboz",
+          "elem doboz osztállyal"
+         ],
+         [
+          "/\\.doboz\\{[^}]*border-radius:[1-9]",
+          "lekerekítés (border-radius)"
+         ],
+         [
+          "/\\.doboz\\{[^}]*margin(-left:auto[^}]*margin-right:auto|:[^;}]*auto)",
+          "középre igazítás (margin auto)"
+         ]
+        ]
+       }
+      },
+      {
+       "f": "Állíts be minden bekezdésnek sorkizárt igazítást és 18 képpontos betűt!",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "html",
+         "s": "<style>\n  p { text-align: justify; font-size: 18px; }\n</style>\n<p>Hosszabb szöveg kell ahhoz, hogy a sorkizárás látszódjon. Szűkítsd az ablakot, és figyeld a jobb oldalt!</p>"
+        }
+       ],
+       "e": {
+        "ny": "html",
+        "k": "",
+        "t": [
+         [
+          "p",
+          "bekezdés"
+         ],
+         [
+          "/p\\{[^}]*text-align:justify",
+          "sorkizárás a p-re"
+         ],
+         [
+          "/p\\{[^}]*font-size:18px",
+          "18px betűméret a p-re"
+         ]
+        ]
+       }
+      },
+      {
+       "f": "Ellenőrző lista: mi kell egy két oldalból álló csoportos honlaphoz?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Menü mindkét oldalon • kitöltött `<title>` • legalább 5 bekezdés, több címsorszint • ul és ol lista • kép alt szöveggel, videó leírással • táblázat caption-nel • közös css fájl • jogtiszta források, linkelve • kezdőlap neve index.html • kipróbálás telefonon."
         }
        ]
       }
@@ -3982,6 +8617,39 @@ window.TANANYAG = {
         "index.html"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit jelent a `font-size: 1.5em`?",
+       "v": [
+        "az aktuális betűméret másfélszerese",
+        "1,5 képpont",
+        "15%",
+        "másfél centi"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Miért több betűtípus áll a font-family után?",
+       "v": [
+        "ha az első nincs meg, a következőt használja",
+        "egyszerre mindet",
+        "véletlenül választ",
+        "nyomtatáshoz"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mikor dinamikus egy weboldal?",
+       "v": [
+        "ha program állítja elő kéréskor",
+        "ha mozog rajta kép",
+        "ha gyorsan töltődik",
+        "ha színes"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -3996,6 +8664,222 @@ window.TANANYAG = {
       {
        "f": "reszponzív weboldal",
        "m": "a képernyő méretéhez alkalmazkodó oldal"
+      },
+      {
+       "f": "CMS",
+       "m": "tartalomkezelő rendszer, amellyel kódolás nélkül szerkeszthető a honlap"
+      },
+      {
+       "f": "float",
+       "m": "az elem balra vagy jobbra lebegtetése, a szöveg körbefolyja"
+      }
+     ]
+    },
+    {
+     "id": "akadlymentesweblap153-154",
+     "cim": "Akadálymentes weblap",
+     "o": "153–154",
+     "cel": [
+      "felismered, kinek mi okoz nehézséget egy oldalon",
+      "kijavítasz egy rosszul használható weblapot"
+     ],
+     "b": [
+      {
+       "t": "p",
+       "s": "Magyarországon is százezrek élnek látás-, hallás- vagy mozgássérüléssel. De átmenetileg te is kerülhetsz ilyen helyzetbe: eltört a kezed, tűz a nap a kijelzőre, vagy a buszon nem hallgathatsz hangot. Ami akadálymentes, az **mindenkinek** jobb."
+      },
+      {
+       "t": "h",
+       "s": "Kinek mi segít?"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Helyzet",
+         "Segédeszköz",
+         "Mit tegyél az oldalon?"
+        ],
+        [
+         "vak",
+         "képernyőolvasó, Braille-kijelző",
+         "alt szöveg, valódi címsorok, beszédes link"
+        ],
+        [
+         "gyengénlátó",
+         "nagyító",
+         "nagy kontraszt, nagyítható betű"
+        ],
+        [
+         "színtévesztő",
+         "–",
+         "ne csak a szín jelentsen valamit: legyen ikon, felirat"
+        ],
+        [
+         "siket, nagyothalló",
+         "felirat, jelnyelvi tolmács",
+         "feliratozott videó, szöveges átirat"
+        ],
+        [
+         "mozgássérült",
+         "fejegér, speciális billentyűzet",
+         "nagy gomb, billentyűzettel is kezelhető, ne legyen időkorlát"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Mit hall a képernyőolvasó?"
+      },
+      {
+       "t": "p",
+       "s": "A **forráskódot** olvassa fel, nem a kinézetet. A nagy, vastag betűs bekezdésre azt mondja: „szöveg”. A `<h2>`-re azt: „kettes szintű címsor”, és a felhasználó címsorról címsorra ugorhat, ahogy te átfutod a szemeddel."
+      },
+      {
+       "t": "kod",
+       "ny": "html",
+       "s": "<p style=\"font-size:24px\"><b>Nyitvatartás</b></p>\n<p>Hétfő–péntek 8–16. További infó <a href=\"#\">itt</a>.</p>\n<img src=\"terkep.png\">\n<hr>\n<h2>Nyitvatartás</h2>\n<p>Hétfő–péntek 8–16. <a href=\"#\">Ünnepi nyitvatartás</a></p>\n<img src=\"terkep.png\" alt=\"Térkép: a könyvtár a főbejárattól balra, a földszinten van\">"
+      },
+      {
+       "t": "p",
+       "s": "A vonal fölött és alatt majdnem ugyanaz látszik. Hallani viszont óriási a különbség."
+      },
+      {
+       "t": "h",
+       "s": "Jó alt szöveg"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "Azt írja le, **ami a képből fontos**, egy mondatban: „Oszlopdiagram: 9.a 24 pont, 9.b 29 pont”.",
+        "Nem kell „kép erről:”, azt a program magától mondja.",
+        "Ha a kép csak dísz, `alt=\"\"`: ilyenkor átugorja."
+       ]
+      },
+      {
+       "t": "hiba",
+       "s": "Automatikusan induló háttérzene: a képernyőolvasó hangját is elnyomja. Hangot csak gombnyomásra indíts!"
+      },
+      {
+       "t": "h",
+       "s": "Próbáld ki magad!"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "Tedd félre az egeret: **Tab, Shift + Tab, Enter** – végig tudsz menni az oldalon? Látod, hol jársz?",
+        "Nagyíts 200%-ra (Ctrl + +): szétesik?",
+        "Nézd meg szürkében: eltűnik-e információ?",
+        "Kapcsold be a gép felolvasóját (Windows: Narrátor), és hallgasd végig csukott szemmel!"
+       ]
+      }
+     ],
+     "gy": [
+      {
+       "f": "Javítsd ki, hogy képernyőolvasóval is érthető legyen: legyen valódi címsor, alt szöveg és beszédes link!",
+       "m": [
+        {
+         "t": "kod",
+         "ny": "html",
+         "s": "<h1>Kirándulás a Mecsekbe</h1>\n<img src=\"kilato.jpg\" alt=\"Kilátó a Mecsekben, a háttérben Pécs látszik\">\n<p>Indulás szombaton 8 órakor. <a href=\"program.html\">A kirándulás részletes programja</a></p>"
+        }
+       ],
+       "e": {
+        "ny": "html",
+        "k": "",
+        "t": [
+         [
+          "h1,h2",
+          "valódi címsor"
+         ],
+         [
+          "img[alt]:not([alt=\"\"])",
+          "kép leíró alt szöveggel"
+         ],
+         [
+          "a[href]",
+          "hivatkozás"
+         ]
+        ]
+       }
+      },
+      {
+       "f": "Egy online teszt a jó választ zölddel, a rosszat pirossal jelzi. Kinek nem jó, és hogyan javítod?",
+       "m": [
+        {
+         "t": "p",
+         "s": "A férfiak kb. 8%-a valamilyen mértékben vörös–zöld színtévesztő, nekik a kettő egyforma. Tegyél mellé jelet és szót: ✓ Helyes, ✗ Hibás."
+        }
+       ]
+      },
+      {
+       "f": "Milyen hétköznapi helyzetben vagy átmenetileg „akadályozott”? Írj négyet!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Erős napfényben nem látod a kijelzőt (gyengénlátás). Hangos buszon vagy könyvtárban nem hallod a videót (siketség). Babával a karodon fél kézzel telefonozol (mozgáskorlátozottság). Pupillatágítás után nem tudsz olvasni (látássérülés)."
+        }
+       ]
+      }
+     ],
+     "k": [
+      {
+       "t": "v",
+       "k": "Miért nem elég egy címsort nagy betűvel írni?",
+       "v": [
+        "a képernyőolvasó nem ismeri fel címsornak",
+        "mert csúnya",
+        "mert lassabban tölt",
+        "mert a CSS tiltja"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mi kerüljön egy tisztán díszítő kép alt jellemzőjébe?",
+       "v": [
+        "üres szöveg",
+        "a fájl neve",
+        "„kép”",
+        "az egész cikk"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Melyik a jó linkszöveg?",
+       "v": [
+        "A verseny jelentkezési lapja",
+        "itt",
+        "kattints ide",
+        "tovább"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mivel ellenőrzöd a billentyűzetes kezelhetőséget?",
+       "v": [
+        "Tab-bal végigmész az oldalon",
+        "Alt + F4-gyel",
+        "nyomtatással",
+        "képernyőképpel"
+       ],
+       "m": ""
+      }
+     ],
+     "sz": [
+      {
+       "f": "képernyőolvasó",
+       "m": "a képernyő tartalmát felolvasó vagy Braille-kijelzőre küldő program"
+      },
+      {
+       "f": "Braille-kijelző",
+       "m": "a szöveget tapintható pontírással megjelenítő eszköz"
+      },
+      {
+       "f": "átirat",
+       "m": "a hang- vagy videóanyag szöveges leírása"
       }
      ]
     }
@@ -4011,7 +8895,8 @@ window.TANANYAG = {
      "cel": [
       "képletet írsz és másolsz",
       "tudod, mikor kell $ jel",
-      "összesítesz függvényekkel"
+      "összesítesz függvényekkel",
+      "kitöltéssel sorozatot készítesz, és ismered a munkafüzet részeit"
      ],
      "b": [
       {
@@ -4073,6 +8958,56 @@ window.TANANYAG = {
       },
       {
        "t": "h",
+       "s": "Honnan jött?"
+      },
+      {
+       "t": "p",
+       "s": "Az első elterjedt táblázatkezelő a **VisiCalc** volt 1979-ben: két egyetemista, Dan Bricklin és Bob Frankston írta. Az ötlet máig ugyanaz: a cellába nem az eredményt írod, hanem a **számítás módját**, és ha az adat változik, minden újraszámolódik."
+      },
+      {
+       "t": "h",
+       "s": "A felület"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "**Munkafüzet** = a fájl, benne egy vagy több **munkalap** (alul a fülek; dupla kattintás: átnevezés).",
+        "**Aktív cella:** ahová éppen írsz. Címe a névmezőben, tartalma a **szerkesztőlécen**.",
+        "Az oszlopok Z után: AA, AB, … Teljes oszlop: `B:B`.",
+        "F2: a cella szerkesztése. Ctrl + nyíl: ugrás az adatok széléig.",
+        "A **szám jobbra, a szöveg balra** zárva jelenik meg. Balra áll a 3.5? Akkor szövegként érti, mert pont van benne vessző helyett."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Kitöltés"
+      },
+      {
+       "t": "p",
+       "s": "Írj két cellába 1-et és 2-t, jelöld ki mindkettőt, és húzd le a jobb alsó sarok kis négyzetét: 3, 4, 5… Működik hónapnévvel, nappal, dátummal, 5-ösével is. **Képletet** ugyanígy másolsz."
+      },
+      {
+       "t": "h",
+       "s": "Sorok, oszlopok, cellák"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "Hosszú szöveg: oszlop szélesítése, vagy **sortöréssel több sorba**.",
+        "Cím a táblázat fölé: cellaegyesítés.",
+        "Beszúrás: a kijelölt sor **fölé**, a kijelölt oszlop **elé** kerül az új."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Hogyan gondolkodik a relatív cím?"
+      },
+      {
+       "t": "p",
+       "s": "A program nem azt jegyzi meg, hogy B5, hanem hogy „**egy cellával balra tőlem**”. Ezért ha az egységár egyetlen cellában van (C2), a `=B5*C2` lemásolva elromlik: `=B6*C3` lesz. A `$C$2` viszont azt jelenti: „pontosan ez a cella”. Gépelés közben **F4** váltogatja a $ jeleket."
+      },
+      {
+       "t": "h",
        "s": "Gyakorlótáblázat"
       },
       {
@@ -4100,6 +9035,42 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "`=B2*(1+$F$1)` – az F1 nem mozdulhat el másoláskor."
+        }
+       ]
+      },
+      {
+       "f": "Fagylalt: C2-ben egy gombóc ára, B5-től lefelé a gombócok száma 1–10. Hogyan készül az ártábla?",
+       "m": [
+        {
+         "t": "p",
+         "s": "B5: 1, B6: 2, a kettőt kijelölve lehúzom 10-ig. C5: `=B5*$C$2`, és lemásolom C14-ig."
+        }
+       ]
+      },
+      {
+       "f": "Fibonacci-sorozat: az első két tag 1, a többi az előző kettő összege. Milyen képlet kell az első 20 taghoz?",
+       "m": [
+        {
+         "t": "p",
+         "s": "A1: 1, A2: 1, A3: `=A1+A2`, lemásolva A20-ig. A relatív cím itt éppen jó: mindig a két fölötte álló cella kell. A 20. tag: **6765**."
+        }
+       ]
+      },
+      {
+       "f": "Osztálypénz: B a havi bevétel, C a kiadás, D az egyenleg, amely 0-ról indul. Mi kerül D2-be és D3-ba?",
+       "m": [
+        {
+         "t": "p",
+         "s": "D2: `=B2-C2`. D3: `=D2+B3-C3`, és ez már másolható. Az első sor azért más, mert fölötte nincs előző egyenleg."
+        }
+       ]
+      },
+      {
+       "f": "Ügynök útiköltsége: B1 a benzin ára, D1 a fogyasztás 100 km-en, B4-től a napi km. Mi a napi költség képlete?",
+       "m": [
+        {
+         "t": "p",
+         "s": "`=B4/100*$D$1*$B$1`, lemásolva. A két közös adatot rögzíteni kell."
         }
        ]
       }
@@ -4146,6 +9117,36 @@ window.TANANYAG = {
         "a kettőnél nagyobbakat"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit csinál a táblázatkezelő a balra zárt „12.5” értékkel?",
+       "v": [
+        "szövegnek veszi, nem számol vele",
+        "kerekíti",
+        "dátummá alakítja mindig",
+        "hibát ír"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Hová kerül a beszúrt új sor?",
+       "v": [
+        "a kijelölt sor fölé",
+        "a táblázat végére",
+        "új munkalapra",
+        "a kijelölt sor alá"
+       ],
+       "m": ""
+      },
+      {
+       "t": "be",
+       "k": "Melyik funkcióbillentyű váltogatja a $ jeleket a képletben?",
+       "v": [
+        "F4"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -4160,6 +9161,18 @@ window.TANANYAG = {
       {
        "f": "abszolút hivatkozás",
        "m": "$ jellel rögzített cím, például $F$1"
+      },
+      {
+       "f": "munkafüzet",
+       "m": "a táblázatkezelő fájlja, amely munkalapokból áll"
+      },
+      {
+       "f": "kitöltés",
+       "m": "sorozat vagy képlet továbbvitele a cella sarkának húzásával"
+      },
+      {
+       "f": "vegyes hivatkozás",
+       "m": "olyan cím, amelynek csak a sora vagy csak az oszlopa rögzített"
       }
      ]
     },
@@ -4170,7 +9183,8 @@ window.TANANYAG = {
      "cel": [
       "formázol számot, pénzt, százalékot, dátumot",
       "számolsz dátummal és idővel",
-      "HA, ÉS, VAGY függvényt írsz"
+      "HA, ÉS, VAGY függvényt írsz",
+      "egyéni formátumot adsz meg, és összehasonlító százalékot számolsz"
      ],
      "b": [
       {
@@ -4211,6 +9225,100 @@ window.TANANYAG = {
       },
       {
        "t": "h",
+       "s": "További statisztikai függvények"
+      },
+      {
+       "t": "p",
+       "s": "`=NAGY(B5:J5;2)` a második legnagyobb, `=KICSI(B5:J5;2)` a második legkisebb érték."
+      },
+      {
+       "t": "p",
+       "s": "A KEREKÍTÉS második paramétere negatív is lehet: `=KEREKÍTÉS(12345;-2)` → 12 300. Egy tizedesre: `=KEREKÍTÉS(12,357;1)` → 12,4."
+      },
+      {
+       "t": "h",
+       "s": "Százalékos változás"
+      },
+      {
+       "t": "kod",
+       "ny": "keplet",
+       "s": "változás = (új - régi) / régi"
+      },
+      {
+       "t": "p",
+       "s": "Az előző évhez: `=(C2-B2)/B2`. Mindig 2000-hez: `=(C2-$B$2)/$B$2`. Az eredményt százalék formátumban jelenítsd meg, **ne szorozd 100-zal**: a % formátum már megteszi."
+      },
+      {
+       "t": "h",
+       "s": "Számformátumok"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Formátum",
+         "12345,678 így látszik"
+        ],
+        [
+         "szám, ezres tagolás",
+         "12 345,68"
+        ],
+        [
+         "pénznem",
+         "12 346 Ft"
+        ],
+        [
+         "könyvelői",
+         "a vesszők pontosan egymás alatt"
+        ],
+        [
+         "tudományos",
+         "1,23E+04 (1,23 · 10⁴)"
+        ],
+        [
+         "tört",
+         "0,125 → 1/8"
+        ],
+        [
+         "egyéni: `0\" km/h\"`",
+         "12346 km/h"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Mértékegységet **soha ne gépelj a szám mellé**: a „45 km/h” szöveg, nem lehet vele számolni. Egyéni formátummal a cellában szám marad."
+      },
+      {
+       "t": "tipp",
+       "s": "Magyar beállításnál a tizedesjel **vessző**, az ezres tagoló szóköz. Angolnál pont, illetve vessző: az 1,234 ott ezerkétszázharmincnégy!"
+      },
+      {
+       "t": "h",
+       "s": "Dátum részletei"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "`=MA()` a mai nap. Ezért életkor napokban: `=MA()-A1`.",
+        "`=SZÖVEG(A1;\"nnnn\")` a nap neve: kedd. `\"hhhh\"` a hónapé.",
+        "1 óra = 1/24, 1 perc = 1/1440."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Szöveg és logika"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "A cellába írt `1.23` dátummá, január 23-ává válhat. Elé tett aposztróf (`'1.23`) szöveggé teszi.",
+        "Összefűzés: `=C1&\". helyezett: \"&C2`.",
+        "Az IGAZ, HAMIS középre igazodik. `=F2>80` önmagában is képlet!"
+       ]
+      },
+      {
+       "t": "h",
        "s": "Gyakorlótáblázat"
       },
       {
@@ -4220,6 +9328,14 @@ window.TANANYAG = {
       {
        "t": "racs",
        "s": "terem"
+      },
+      {
+       "t": "racs",
+       "s": "kereset"
+      },
+      {
+       "t": "racs",
+       "s": "kerekpar"
       }
      ],
      "gy": [
@@ -4247,6 +9363,33 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Az Összesen sorba `=SZUM(B2:B4)`, jobbra másolva. A maximum 29 pont: **9.b** (10 + 10 + 9)."
+        }
+       ]
+      },
+      {
+       "f": "Hány napja élsz, és az életed hány százalékát töltötted a mostani iskoládban?",
+       "m": [
+        {
+         "t": "p",
+         "s": "A1: születés, A2: beiratkozás napja. `=MA()-A1` és `=(MA()-A2)/(MA()-A1)`, utóbbi százalék formátumban. Ha a cellában dátum jelenik meg szám helyett, állítsd Általánosra."
+        }
+       ]
+      },
+      {
+       "f": "Írj képletet a különdíjhoz (valamelyik szempontnál 25 pont) VAGY függvény nélkül!",
+       "m": [
+        {
+         "t": "p",
+         "s": "`=HA(MAX(B2:E2)=25;\"különdíj\";\"\")` – ha a legnagyobb 25, akkor biztosan van köztük 25-ös. Másik út: `=DARABTELI(B2:E2;25)>0`."
+        }
+       ]
+      },
+      {
+       "f": "Egy termék ára 20%-kal nőtt, majd 20%-kal csökkent. Mennyi lett 1000 Ft-ból?",
+       "m": [
+        {
+         "t": "p",
+         "s": "1000 · 1,2 = 1200, 1200 · 0,8 = **960 Ft**. A csökkenés már a nagyobb összegből számolódik!"
         }
        ]
       }
@@ -4294,6 +9437,38 @@ window.TANANYAG = {
         "3,2-t ad"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit ír ki a `=KEREKÍTÉS(1267;-2)`?",
+       "v": [
+        "1300",
+        "1200",
+        "12,67",
+        "1270"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "250-ről 300-ra nőtt az ár. Hány százalékos a növekedés?",
+       "v": [
+        "20%",
+        "50%",
+        "16,7%",
+        "120%"
+       ],
+       "m": ""
+      },
+      {
+       "t": "be",
+       "k": "Melyik függvény adja a mai dátumot?",
+       "v": [
+        "=MA()",
+        "MA()",
+        "MA"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -4304,6 +9479,14 @@ window.TANANYAG = {
       {
        "f": "HA függvény",
        "m": "feltételtől függően két érték egyikét adó függvény"
+      },
+      {
+       "f": "normálalak (tudományos formátum)",
+       "m": "1 és 10 közötti szám szorozva 10 hatványával"
+      },
+      {
+       "f": "egyéni számformátum",
+       "m": "saját megjelenítési kód, például 0\" km\""
       }
      ]
     },
@@ -4313,7 +9496,8 @@ window.TANANYAG = {
      "o": "183–186",
      "cel": [
       "kiválasztod az adathoz illő diagramtípust",
-      "címet, tengelyfeliratot, jelmagyarázatot adsz"
+      "címet, tengelyfeliratot, jelmagyarázatot adsz",
+      "tengelyt, trendvonalat állítasz be, és kiszúrod a csalást"
      ],
      "b": [
       {
@@ -4352,6 +9536,71 @@ window.TANANYAG = {
       {
        "t": "hiba",
        "s": "Ha az oszlopdiagram tengelye nem 0-ról indul, a kis különbség óriásinak látszik. Az újságban is figyelj rá!"
+      },
+      {
+       "t": "h",
+       "s": "Az oszlopdiagram fajtái"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "**Csoportosított:** egymás mellett, összehasonlításhoz.",
+        "**Halmozott:** egymáson, ha az összeg is érdekes.",
+        "**Sáv:** fekvő oszlop, hosszú feliratokhoz."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Beállítható a **tengely** alsó és felső határa, lépésköze, az oszlopok közti **térköz** és az **átfedés**. Dupla kattintás az elemre, és megnyílik a panel."
+      },
+      {
+       "t": "h",
+       "s": "Pontdiagram vagy vonaldiagram?"
+      },
+      {
+       "t": "p",
+       "s": "A **vonaldiagram** vízszintes tengelyén feliratok vannak egyenlő távolságra: 1970, 1980, 2020 között is ugyanakkora a hely. A **pontdiagram** számként kezeli az x értékeket, ezért méréshez, függvényhez ez a helyes."
+      },
+      {
+       "t": "h",
+       "s": "Trendvonal"
+      },
+      {
+       "t": "p",
+       "s": "Jobb gomb a ponton > Trendvonal felvétele. A program megkeresi a pontokhoz legjobban illő egyenest vagy görbét, kiírja az egyenletét, és **előre is becsülhetsz** vele. Vigyázz: a jövő nem köteles a trendhez igazodni."
+      },
+      {
+       "t": "h",
+       "s": "Hogyan hazudik egy diagram?"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Trükk",
+         "Hatása"
+        ],
+        [
+         "a tengely nem 0-ról indul",
+         "a kis különbség óriási"
+        ],
+        [
+         "3D kör, döntve",
+         "az elöl lévő szelet nagyobbnak látszik"
+        ],
+        [
+         "csak a kedvező évek látszanak",
+         "hamis tendencia"
+        ],
+        [
+         "hiányzó mértékegység",
+         "nem tudni, miről szól"
+        ],
+        [
+         "kép nagyítása oszlop helyett",
+         "kétszeres érték négyszeres területnek látszik"
+        ]
+       ]
       }
      ],
      "gy": [
@@ -4370,6 +9619,24 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Mert a hőmérsékletek nem egy egész részei, az összegüknek nincs értelme. Vonaldiagram kell."
+        }
+       ]
+      },
+      {
+       "f": "Rajzolj diagramot az átlagkeresetről (kereset.xlsx, 2000–2018), és becsüld meg trendvonallal a következő évet!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Pontdiagram, tengelycím: év, illetve Ft. Lineáris trendvonal, előrejelzés 1 periódus. Az utolsó években a tényleges növekedés gyorsabb a lineárisnál, ezért a becslés a valóságnál **alacsonyabb** lesz."
+        }
+       ]
+      },
+      {
+       "f": "Egy plakáton: „Eladásaink az egekben!” Az oszlopok 98 és 100, a tengely 97-ről indul. Mit látsz, és mi az igazság?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Az első oszlop magassága 1, a másodiké 3 egység: háromszorosnak látszik. Valójában 100/98 ≈ 1,02, vagyis **2%** a növekedés."
         }
        ]
       }
@@ -4407,6 +9674,28 @@ window.TANANYAG = {
         "háttér"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mérési adatokhoz (idő–út) melyik a helyes?",
+       "v": [
+        "pontdiagram",
+        "kördiagram",
+        "halmozott oszlop",
+        "vonaldiagram feliratokkal"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mire való a trendvonal?",
+       "v": [
+        "a pontok általános irányát mutatja, becslésre",
+        "összeköti a cellákat",
+        "keretet ad",
+        "számozza a pontokat"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -4417,6 +9706,14 @@ window.TANANYAG = {
       {
        "f": "jelmagyarázat",
        "m": "megmutatja, melyik szín melyik adatsort jelöli"
+      },
+      {
+       "f": "trendvonal",
+       "m": "a mérési pontokhoz legjobban illeszkedő egyenes vagy görbe"
+      },
+      {
+       "f": "halmozott oszlopdiagram",
+       "m": "az adatsorok egymásra rakva, az összeg is leolvasható"
       }
      ]
     },
@@ -4427,7 +9724,8 @@ window.TANANYAG = {
      "cel": [
       "szövegrészt vágsz ki, összefűzöl",
       "adatot keresel FKERES vagy INDEX–HOL.VAN segítségével",
-      "DARABTELI, SZUMHA, ÁTLAGHA függvényt használsz"
+      "DARABTELI, SZUMHA, ÁTLAGHA függvényt használsz",
+      "több feltétellel számolsz, és képlettel formázol"
      ],
      "b": [
       {
@@ -4531,6 +9829,72 @@ window.TANANYAG = {
       },
       {
        "t": "h",
+       "s": "Több feltétel egyszerre"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Képlet",
+         "Jelentés"
+        ],
+        [
+         "`=DARABHATÖBB(C2:C26;\"angol\";B2:B26;\"fiú\")`",
+         "hány angolos fiú van"
+        ],
+        [
+         "`=SZUMHATÖBB(E2:E26;C2:C26;\"angol\";B2:B26;\"fiú\")`",
+         "az angolos fiúk összes hiányzása"
+        ],
+        [
+         "`=ÁTLAGHATÖBB(D2:D26;C2:C26;\"angol\";B2:B26;\"fiú\")`",
+         "az angolos fiúk jegyátlaga"
+        ]
+       ]
+      },
+      {
+       "t": "hiba",
+       "s": "A -HATÖBB függvényeknél **elöl** áll, amit összeadsz, a SZUMHA-nál **hátul**. Ha bizonytalan vagy, mindig a -HATÖBB változatot használd: egy feltétellel is működik."
+      },
+      {
+       "t": "h",
+       "s": "Feltétel egy másik cellából"
+      },
+      {
+       "t": "p",
+       "s": "A relációs jel idézőjelben, hozzá `&`-tel az érték: `=DARABTELI(E2:E26;\">\"&ÁTLAG(E2:E26))` – az átlagnál többet hiányzók száma."
+      },
+      {
+       "t": "h",
+       "s": "Feltételes formázás képlettel"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "Jelöld ki az **egész** táblát fejléc nélkül: A2:E26.",
+        "Új szabály > képlettel.",
+        "A képletet az **első sorra** írd: `=$C2=\"angol\"`.",
+        "Állítsd be a formátumot."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "A `$C` miatt minden oszlop a C-t nézi, a sorszám viszont lépked. Az első egyenlőségjel a képlet kezdete, a második a kérdés."
+      },
+      {
+       "t": "h",
+       "s": "Sávos keresés segédtáblával"
+      },
+      {
+       "t": "p",
+       "s": "Ponthatárok növekvő sorrendben: 0, 33, 50, 67, 85. A `=HOL.VAN(B2;$G$4:$G$8)` harmadik paraméter nélkül a **sáv sorszámát** adja: 84 pont → 4. Ez éppen a jegy!"
+      },
+      {
+       "t": "tipp",
+       "s": "A VÉLETLEN.KÖZÖTT minden számoláskor új számot ad. Ha a jelszót meg akarod tartani: másolás, majd **irányított beillesztés értékként**."
+      },
+      {
+       "t": "h",
        "s": "Gyakorlótáblázat"
       },
       {
@@ -4544,6 +9908,14 @@ window.TANANYAG = {
       {
        "t": "racs",
        "s": "dolgozat"
+      },
+      {
+       "t": "racs",
+       "s": "nyelvek"
+      },
+      {
+       "t": "racs",
+       "s": "sebesseg"
       }
      ],
      "gy": [
@@ -4562,6 +9934,33 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "`=ÁTLAGHA(B2:B26;\"lány\";D2:D26)` → kb. **3,85**."
+        }
+       ]
+      },
+      {
+       "f": "Állíts elő monogramot az A2 cellában lévő névből, a végén egy véletlen nagybetűvel!",
+       "m": [
+        {
+         "t": "p",
+         "s": "`=BAL(A2;1)&KÖZÉP(A2;SZÖVEG.KERES(\" \";A2)+1;1)&KARAKTER(VÉLETLEN.KÖZÖTT(65;90))`. A nagybetűk kódja 65 (A) és 90 (Z) között van."
+        }
+       ]
+      },
+      {
+       "f": "Írj egész mondatos választ képlettel: az angolosok vagy a németesek átlaga a jobb?",
+       "m": [
+        {
+         "t": "p",
+         "s": "H1: `=ÁTLAGHA(C2:C26;\"angol\";D2:D26)`, H2: ugyanez \"német\" feltétellel. H3: `=HA(H1>H2;\"Az angolosok\";\"A németesek\")&\" értek el jobb eredményt.\"`"
+        }
+       ]
+      },
+      {
+       "f": "Csak HA és ÁTLAG függvénnyel hogyan kapnád meg a fiúk átlagos hiányzását?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Segédoszlop: F2: `=HA(B2=\"fiú\";E2;\"\")`, lemásolva. Ezután `=ÁTLAG(F2:F26)`, mert az ÁTLAG a szöveget (az üreset is) kihagyja. Csapda: akinél a hiányzás cellája **üres**, annál a képlet 0-t ad, és ezt már beleszámolja!"
         }
        ]
       }
@@ -4607,6 +10006,28 @@ window.TANANYAG = {
         "rögzít"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Melyik képletet írod a teljes sorok színezéséhez?",
+       "v": [
+        "`=$C2=\"angol\"`",
+        "`=C2=\"angol\"`",
+        "`=C$2=\"angol\"`",
+        "`=\"angol\"`"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "A SZUMHATÖBB első paramétere…",
+       "v": [
+        "az összegzendő tartomány",
+        "az első feltétel",
+        "a feltételek száma",
+        "a cellaszín"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -4621,6 +10042,212 @@ window.TANANYAG = {
       {
        "f": "feltételes formázás",
        "m": "a cella kinézete az értékétől függ"
+      },
+      {
+       "f": "DARABHATÖBB",
+       "m": "több feltételnek egyszerre megfelelő sorok száma"
+      },
+      {
+       "f": "segédtábla",
+       "m": "a képlet által használt kiegészítő adatok, például ponthatárok"
+      }
+     ]
+    },
+    {
+     "id": "importlsnyomtatsmegoszts193-194",
+     "cim": "Importálás, nyomtatás, megosztás",
+     "o": "193–194",
+     "cel": [
+      "adatot hozol be szövegfájlból és weblapról",
+      "egy oldalra nyomtatsz egy nagy táblázatot",
+      "közös táblázatban dolgozol"
+     ],
+     "b": [
+      {
+       "t": "p",
+       "s": "Az adatot ritkán gépeljük: jön programból, mérőműszerből, weboldalról. Ilyenkor az a feladat, hogy **hibátlanul** kerüljön a cellákba."
+      },
+      {
+       "t": "h",
+       "s": "Szövegfájlok"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Kiterjesztés",
+         "Elválasztó"
+        ],
+        [
+         "txt",
+         "általában tabulátor"
+        ],
+        [
+         "csv",
+         "vessző, magyar gépen pontosvessző"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Ezek csak **értékeket** tárolnak: képlet, szín, több munkalap elvész bennük. Importálás után ments azonnal xlsx vagy ods formátumba!"
+      },
+      {
+       "t": "h",
+       "s": "Importálás lépései"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "Adatok > Szövegből/CSV-ből.",
+        "**Kódolás:** ha „Ã¡” látszik á helyett, válaszd az UTF-8-at (65001).",
+        "**Elválasztó:** nézd az előnézetet, minden adat külön oszlopban van-e.",
+        "**Oszloptípus:** a telefonszám és az irányítószám legyen szöveg, különben eltűnik a kezdő 0."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Weblapról vágólapon át"
+      },
+      {
+       "t": "p",
+       "s": "Beillesztés > Irányított beillesztés > **Szöveg**: így nem jönnek a színek, linkek. Utána két csere (Ctrl + H):"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "tizedes**pont** → vessző,",
+        "nem törhető szóköz (ezres tagoló) → semmi. Másolj ki egyet egy cellából, és azt illeszd a „Keresett szöveg” mezőbe."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Honnan tudod, hogy kész? A számok átugranak **jobbra**."
+      },
+      {
+       "t": "hiba",
+       "s": "Ha a pontot vesszőre cseréled, de az oszlopban dátum is van (2026.05.12.), azt is tönkreteszed. Előbb jelöld ki csak a számoszlopot!"
+      },
+      {
+       "t": "h",
+       "s": "Nyomtatás"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "**Tájolás:** széles táblázathoz fekvő.",
+        "**Méretezés:** „1 oldal széles, automatikus magas” – így minden oszlop elfér, de olvasható marad.",
+        "**Nyomtatási terület:** csak a kijelölt rész.",
+        "**Ismétlődő sorok:** a fejléc minden oldalon megjelenik (Lapelrendezés > Címek nyomtatása).",
+        "**Oldaltörés-előnézet:** a kék vonal egérrel arrébb húzható.",
+        "Rácsvonal, élőfejbe dátum, oldalszám külön kapcsolható."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Közös táblázat: osztálybuli"
+      },
+      {
+       "t": "p",
+       "s": "Oszlopok: Név | Jön? | Mit hoz? | Hány főre? Felhőbe mentve, hivatkozással megosztva egyszerre írjátok. Tegyél rá **legördülő listát** (Adatérvényesítés: igen, nem, talán), így később számolni is lehet: `=DARABTELI(B2:B31;\"igen\")`."
+      }
+     ],
+     "gy": [
+      {
+       "f": "Másold be a budapesti kerületek adatait egy weblapról, és nyomtasd egyetlen oldalas PDF-be! Mik a lépések?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Kijelölés, Ctrl + C → irányított beillesztés szövegként → ezres szóközök cseréje semmire → ellenőrzés: a lakosság jobbra zárt-e, `=SZUM()` reális-e (kb. 1,7 millió) → formázás → fekvő vagy álló, 1 × 1 oldalra méretezés → Mentés PDF-ként. A forrást írd a táblázat alá!"
+        }
+       ]
+      },
+      {
+       "f": "A csv-t megnyitva minden adat az A oszlopban van. Mi a baj?",
+       "m": [
+        {
+         "t": "p",
+         "s": "A program nem azt az elválasztót várta, ami a fájlban van (vessző–pontosvessző). Importálással adj meg jó elválasztót, vagy utólag: Adatok > **Szövegből oszlopok**."
+        }
+       ]
+      },
+      {
+       "f": "A 06201234567 telefonszámból 6201234567 lett. Miért, és hogyan előzöd meg?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Számként értelmezte, a kezdő nulla pedig számnál felesleges. Importáláskor az oszlop típusa legyen **Szöveg**, gépeléskor tegyél elé aposztrófot."
+        }
+       ]
+      }
+     ],
+     "k": [
+      {
+       "t": "v",
+       "k": "Mi vész el csv-be mentéskor?",
+       "v": [
+        "a képletek és a formázás",
+        "az adatok",
+        "az ékezetek mindig",
+        "az első sor"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Honnan látod, hogy a beillesztett szám tényleg szám?",
+       "v": [
+        "jobbra igazodik",
+        "pirosan villog",
+        "balra igazodik",
+        "félkövér"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit állítasz be, hogy a fejléc minden oldalon látszódjon?",
+       "v": [
+        "ismétlődő (cím)sorok nyomtatása",
+        "nyomtatási terület",
+        "cellaegyesítés",
+        "vízjel"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Miért jó a legördülő lista közös táblázatban?",
+       "v": [
+        "mindenki egyformán írja be az adatot",
+        "színesebb",
+        "gyorsabb a net",
+        "titkosít"
+       ],
+       "m": ""
+      },
+      {
+       "t": "be",
+       "k": "Melyik karakter választja el általában az adatokat a magyar csv-fájlban?",
+       "v": [
+        ";",
+        "pontosvessző"
+       ],
+       "m": "Mert a vessző nálunk a tizedesjel."
+      }
+     ],
+     "sz": [
+      {
+       "f": "csv",
+       "m": "elválasztójellel tagolt, formázatlan szöveges táblázat"
+      },
+      {
+       "f": "irányított beillesztés",
+       "m": "beillesztés megadott formában, például csak értékként vagy szövegként"
+      },
+      {
+       "f": "adatérvényesítés",
+       "m": "a cellába írható értékek korlátozása, például legördülő listával"
       }
      ]
     }
@@ -4635,7 +10262,8 @@ window.TANANYAG = {
      "o": "195–198",
      "cel": [
       "elmagyarázod, mi a felhő, és mi az előnye, kockázata",
-      "közös munkát szervezel online"
+      "közös munkát szervezel online",
+      "megosztási szintet választasz, és megoldod az ütközést"
      ],
      "b": [
       {
@@ -4683,6 +10311,59 @@ window.TANANYAG = {
       {
        "t": "tipp",
        "s": "Kapcsold be a **kétlépcsős azonosítást**: a jelszó mellé a telefonodra érkező kód vagy jóváhagyás is kell."
+      },
+      {
+       "t": "h",
+       "s": "Mit ad a felhő a tárhelyen túl?"
+      },
+      {
+       "t": "p",
+       "s": "Szervert, virtuális gépet, és **böngészőben futó programokat** is: szövegszerkesztő, táblázat, bemutató, űrlap. A programok nem a te gépeden futnak, ezért gyenge laptopon is használhatók. Cserébe kevesebbet tudnak, mint a telepített változat."
+      },
+      {
+       "t": "h",
+       "s": "Szinkronizálás"
+      },
+      {
+       "t": "p",
+       "s": "Az asztali alkalmazás a felhőt **mappaként** mutatja. Offline is dolgozhatsz, a változás később megy föl. Ha közben más is módosította ugyanazt a fájlt, **ütköző másolat** keletkezik: hasonlítsd össze a kettőt, mielőtt bármelyiket törlöd!"
+      },
+      {
+       "t": "h",
+       "s": "Kinek adsz hozzáférést?"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Megosztás",
+         "Mikor?"
+        ],
+        [
+         "megadott személyek, név szerint",
+         "személyes adat, közös beadandó"
+        ],
+        [
+         "akinek megvan a link, megtekintésre",
+         "meghívó, tájékoztató"
+        ],
+        [
+         "akinek megvan a link, szerkesztésre",
+         "csak rövid ideig, zárt csoportnak"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "A linket bárki továbbküldheti! A munka végén vond vissza a hozzáférést."
+      },
+      {
+       "t": "h",
+       "s": "Mennyire biztonságos?"
+      },
+      {
+       "t": "p",
+       "s": "A szolgáltató több példányban, több helyen tárolja az adatot, és figyelmeztet szokatlan belépésnél. A leggyengébb láncszem szinte mindig a **jelszó**. Fontos adatból a felhő mellett is legyen saját másolat: ha tévedésből törölsz, a törlés is szinkronizálódik."
       }
      ],
      "gy": [
@@ -4692,6 +10373,24 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "Dolgozat: igen. Képek: igen, szűk körnek megosztva. Jelszólista nyíltan: soha, erre jelszókezelő való. Igazolvány fotója: lehetőleg ne."
+        }
+       ]
+      },
+      {
+       "f": "Tervezd meg négyfős csoportnak egy bemutató elkészítését online eszközzel!",
+       "m": [
+        {
+         "t": "p",
+         "s": "1) Megosztott mappa, benne `forrasok`, `kepek`, `bemuto`. 2) Vázlat közösen: 10 dia, fejenként 2–3. 3) A mesterdiát (szín, betű) egy ember állítja be **előre**. 4) Kérdés megjegyzésben, @névvel. 5) Határidő előtt 2 nappal próba. 6) A tanár megtekintő vagy megjegyzést író jogot kap."
+        }
+       ]
+      },
+      {
+       "f": "Valaki véletlenül kitörölte a közös dolgozat felét. Mit tesztek?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Fájl > **Verzióelőzmények**, kiválasztjátok a törlés előtti változatot, és visszaállítjátok. Ha azóta mások is írtak bele, a régiből csak a hiányzó részt másoljátok át."
         }
        ]
       }
@@ -4729,6 +10428,28 @@ window.TANANYAG = {
         "sötét téma"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Offline írtál egy közös fájlba, és más is. Mi keletkezik?",
+       "v": [
+        "ütköző másolat",
+        "vírus",
+        "semmi, minden elveszik",
+        "új fiók"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Elég biztonsági mentésnek, hogy a mappa szinkronizálódik?",
+       "v": [
+        "nem, mert a törlés is szinkronizálódik",
+        "igen, mindig",
+        "csak telefonon",
+        "csak képeknél"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -4743,6 +10464,14 @@ window.TANANYAG = {
       {
        "f": "szinkronizálás",
        "m": "az eszközök adatainak azonos állapotba hozása"
+      },
+      {
+       "f": "redundáns tárolás",
+       "m": "ugyanannak az adatnak több példányban való megőrzése"
+      },
+      {
+       "f": "hozzáférési jogosultság",
+       "m": "megadja, ki olvashatja, írhatja vagy törölheti az adatot"
       }
      ]
     },
@@ -4753,7 +10482,8 @@ window.TANANYAG = {
      "cel": [
       "pontosabban keresel",
       "megítéled egy oldal hitelességét",
-      "szabályos e-mailt írsz"
+      "szabályos e-mailt írsz",
+      "csoportosítod az online szolgáltatásokat, és kezeled a levelezésedet"
      ],
      "b": [
       {
@@ -4813,6 +10543,100 @@ window.TANANYAG = {
       {
        "t": "hiba",
        "s": "Harminc szülőnek egyszerre küldött levélnél a címzett mezőbe írt címek mindenkihez eljutnak. Használj titkos másolatot!"
+      },
+      {
+       "t": "h",
+       "s": "Az online kommunikáció formái"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Szolgáltatás",
+         "Időben",
+         "Jellemző"
+        ],
+        [
+         "csevegés, videóhívás",
+         "szinkron",
+         "azonnali, közvetlen"
+        ],
+        [
+         "e-mail",
+         "aszinkron",
+         "hivatalos ügyekhez is"
+        ],
+        [
+         "fórum",
+         "aszinkron",
+         "egy téma, sok hozzászóló, moderátor"
+        ],
+        [
+         "blog, vlog",
+         "aszinkron",
+         "egy szerző, a többiek hozzászólnak"
+        ],
+        [
+         "wiki",
+         "aszinkron",
+         "közösen írt lexikon"
+        ],
+        [
+         "levelezőlista, hírlevél",
+         "aszinkron",
+         "egy levél minden tagnak"
+        ],
+        [
+         "közösségi oldal",
+         "mindkettő",
+         "ismeretségi háló, megosztás"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "**Web 2.0**-nak azokat az oldalakat hívjuk, ahol a szolgáltató csak a keretet adja, a tartalmat a **felhasználók** töltik fel."
+      },
+      {
+       "t": "h",
+       "s": "Mit tud rólad a böngésző?"
+      },
+      {
+       "t": "p",
+       "s": "Előzmények, sütik, mentett jelszavak. Az **inkognitó** ablak bezáráskor törli ezeket a gépedről, de a szolgáltató, az iskola hálózata és a weboldal **továbbra is látja**, merre jártál. Nyilvános gépen ezt használd, és a végén jelentkezz ki."
+      },
+      {
+       "t": "h",
+       "s": "Hogyan működik a kereső?"
+      },
+      {
+       "t": "p",
+       "s": "Nem a keresés pillanatában járja be a webet. Robotjai folyamatosan olvassák az oldalakat, és **indexet** építenek: melyik szó hol szerepel. Te ebben az adatbázisban keresel. Az első találatok közt **hirdetés** is lehet, ezt kis felirat jelzi."
+      },
+      {
+       "t": "ul",
+       "s": [
+        "**Kulcsszavas** kereső: Google, Bing.",
+        "**Tematikus** kereső: kategóriákon lépkedsz lefelé, például a Magyar Elektronikus Könyvtárban (mek.oszk.hu) vagy egy webáruházban.",
+        "**Képkereső:** képet adsz meg, hasonlót kapsz. Így derül ki, hogy egy „mai” hírfotó valójában tíz éves.",
+        "Logikai szavak: `Budapest (híd OR alagút)`."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Levelezőprogram"
+      },
+      {
+       "t": "p",
+       "s": "**Webes** (Gmail, Freemail): bárhonnan elérhető. **Asztali** (Outlook, Thunderbird): telepíteni és beállítani kell, viszont több fiókot kezel egyszerre, és internet nélkül is olvasható. Mindkettőben rendezhetsz mappákba, címkézhetsz, szűrőt állíthatsz."
+      },
+      {
+       "t": "ul",
+       "s": [
+        "Válasznál a régi levelekből csak azt hagyd meg, ami kell.",
+        "**Mindenkinek válasz** előtt gondold át: tényleg mindenkire tartozik?",
+        "A **spam** mappát hetente nézd meg: tévedésből jó levél is kerülhet bele."
+       ]
       }
      ],
      "gy": [
@@ -4835,6 +10659,24 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "`\"talpas betű\" -cipő filetype:pdf`"
+        }
+       ]
+      },
+      {
+       "f": "Keress a mek.oszk.hu oldalon geofizikai könyvet tematikusan és kulcsszóval is! Mi a különbség?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Tematikusan: Természettudományok > Földtudomány > … – rokon témájú műveket is látsz, akkor jó, ha még nem tudod pontosan, mit keresel. Kulcsszóval csak az jön, amiben szerepel a szó, de gyorsabb."
+        }
+       ]
+      },
+      {
+       "f": "Állapítsd meg egy hírhez csatolt fotóról, hogy valóban ott és akkor készült-e!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Fordított képkeresés → a **legrégebbi** előfordulás megkeresése → eredeti forrás, képaláírás → részletek: évszak, feliratok, rendszámok, épületek → térképpel összevetés."
         }
        ]
       }
@@ -4872,6 +10714,28 @@ window.TANANYAG = {
         "élő chat"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit rejt el az inkognitó mód?",
+       "v": [
+        "az előzményeket a saját gépeden",
+        "téged a weboldal elől",
+        "az IP-címedet",
+        "mindent mindenki elől"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Miben keres valójában a Google, amikor beírsz egy szót?",
+       "v": [
+        "az előre elkészített indexében",
+        "élőben az összes oldalon",
+        "a gépeden",
+        "a Wikipédiában"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -4882,6 +10746,227 @@ window.TANANYAG = {
       {
        "f": "aszinkron kommunikáció",
        "m": "a felek nem egyszerre vannak jelen, például e-mail"
+      },
+      {
+       "f": "index (keresőben)",
+       "m": "a szavak és az őket tartalmazó oldalak előre elkészített adatbázisa"
+      },
+      {
+       "f": "web 2.0",
+       "m": "felhasználók által készített tartalomra épülő webes szolgáltatások"
+      },
+      {
+       "f": "spam",
+       "m": "kéretlen, tömegesen küldött üzenet"
+      }
+     ]
+    },
+    {
+     "id": "lhradathalszategyintzskerettanterv",
+     "cim": "Álhír, adathalászat, e-ügyintézés",
+     "o": "kerettanterv",
+     "cel": [
+      "módszeresen ellenőrzöl egy hírt",
+      "felismered az adathalász üzenetet és a lánclevelet",
+      "tudod, hogyan lehet hivatalos ügyet online intézni"
+     ],
+     "b": [
+      {
+       "t": "p",
+       "s": "Naponta több száz üzenet, cím, poszt ér el. Egy részük azért készült, hogy **dühös legyél, féljen valaki, vagy fizessen**. Az erős érzelem figyelmeztető jel: ilyenkor állj meg egy percre!"
+      },
+      {
+       "t": "h",
+       "s": "Álhírvizsgáló: öt kérdés"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "**Ki** közli? Van impresszum, szerkesztőség, valódi név?",
+        "**Mi a bizonyíték?** Megnevezett forrás, vagy csak „tudósok szerint”?",
+        "**Más is írja?** Keress rá három független helyen.",
+        "**Mikor?** A régi hír újra megosztva is félrevezet.",
+        "**Miért?** Tájékoztat, elad, felháborít vagy viccel?"
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Vannak tényellenőrző oldalak is: ők a forrásokat is megmutatják, amelyek alapján döntöttek."
+      },
+      {
+       "t": "h",
+       "s": "Mesterséges intelligenciával készült kép, hang"
+      },
+      {
+       "t": "p",
+       "s": "Gyanús jel: furcsa kéz, összefolyó felirat, egyforma arcok, lélegzetvétel nélküli beszéd. De ezek a hibák fogynak, ezért a **forrás ellenőrzése** többet ér, mint a képhibák keresése. Ha a „nagymama hangja” sürgősen pénzt kér, tedd le, és hívd vissza az ismert számon!"
+      },
+      {
+       "t": "h",
+       "s": "Adathalászat (phishing)"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Jel",
+         "Példa"
+        ],
+        [
+         "sürgetés",
+         "„24 órán belül zároljuk a fiókját!”"
+        ],
+        [
+         "furcsa feladó",
+         "ugyfelszolgalat@posta-hu.xyz"
+        ],
+        [
+         "általános megszólítás",
+         "„Tisztelt Ügyfelünk!”"
+        ],
+        [
+         "adatot kér",
+         "jelszó, kártyaszám, belépési kód"
+        ],
+        [
+         "elrejtett cím",
+         "a link szövege és célja más: vidd fölé az egeret"
+        ]
+       ]
+      },
+      {
+       "t": "hiba",
+       "s": "A kétlépcsős kódot **senkinek** nem adhatod meg, a „banki ügyintézőnek” sem. A bank ezt soha nem kéri."
+      },
+      {
+       "t": "h",
+       "s": "Lánclevél"
+      },
+      {
+       "t": "p",
+       "s": "„Küldd tovább 10 embernek, különben…” Nem igaz, viszont terheli a hálózatot, és **e-mail-címeket gyűjt**. Ne küldd tovább."
+      },
+      {
+       "t": "h",
+       "s": "Zaklatás online"
+      },
+      {
+       "t": "p",
+       "s": "Mások kigúnyolása, kizárása, megalázó kép megosztása **zaklatás**, akkor is, ha „csak vicc volt”. Teendő: ne válaszolj, készíts képernyőképet, tiltsd le és jelentsd a felhasználót, és szólj egy felnőttnek, akiben bízol. Aki csak nézi és lájkolja, az is erősíti."
+      },
+      {
+       "t": "h",
+       "s": "Ügyintézés online"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "**e-személyi:** a chipje igazolja, hogy tényleg te vagy az, és elektronikus aláírásra is alkalmas.",
+        "**Elektronikus aláírás:** nem beszkennelt kézjegy! Titkosítással bizonyítja, ki írta alá, és hogy **azóta nem módosult** a dokumentum.",
+        "**e-kereskedelem:** vásárlás előtt nézd meg a cég nevét, címét, az elállási jogot (online vásárlásnál általában 14 nap), és hogy `https` van-e a cím elején."
+       ]
+      },
+      {
+       "t": "tipp",
+       "s": "A lakat csak azt jelenti, hogy a kapcsolat titkosított. A csalónak is lehet lakatja. A **tartománynevet** olvasd el!"
+      }
+     ],
+     "gy": [
+      {
+       "f": "„Gratulálunk! Ön nyerte az új telefont! Csak a 290 Ft szállítást kell kártyával kifizetnie: nyeremeny-posta.top” – Hány gyanús jelet találsz?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Legalább öt: nem játszottál; általános megszólítás; túl szép; kártyaadatot kér apró összegért; a .top végű cím nem a postáé. A cél a **kártyaadat**, nem a 290 forint."
+        }
+       ]
+      },
+      {
+       "f": "Készíts jó jelszót, amelyet meg is jegyzel!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Négy össze nem illő szó: `KockásTeve7Úszik.Kedden`. Hosszú, ezért nehéz feltörni, de elképzelhető, ezért könnyű megjegyezni. Ne használd több helyen, és ne ezt a példát!"
+        }
+       ]
+      },
+      {
+       "f": "Barátod megoszt egy hírt: „Holnaptól betiltják a matekházit!” Hogyan ellenőrzöd két perc alatt?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Rákeresel a mondatra és a minisztérium nevére; megnézed, írja-e országos hírportál; megnyitod az eredeti oldalt, és elolvasod az impresszumot. Sokszor kiderül: szatirikus oldal. Ezután **udvariasan, privátban** jelzed neki."
+        }
+       ]
+      }
+     ],
+     "k": [
+      {
+       "t": "v",
+       "k": "Mit bizonyít az elektronikus aláírás?",
+       "v": [
+        "ki írta alá, és hogy azóta nem változott",
+        "hogy szép a kézírás",
+        "hogy nyomtatható",
+        "hogy ingyenes"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit árul el a lakat a böngészőben?",
+       "v": [
+        "titkosított a kapcsolat",
+        "megbízható a cég",
+        "nincs vírus",
+        "állami oldal"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Osztálytársadról megalázó képet köröztetnek. Mi a jó lépés?",
+       "v": [
+        "bizonyíték mentése, jelentés, felnőtt bevonása",
+        "továbbküldöd a legjobb barátodnak",
+        "visszavágsz egy másik képpel",
+        "nevetsz rajta"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mi az álhír legfontosabb ismertetőjele?",
+       "v": [
+        "nincs ellenőrizhető forrása",
+        "sok kép van benne",
+        "hosszú",
+        "külföldi"
+       ],
+       "m": ""
+      },
+      {
+       "t": "be",
+       "k": "Hogy hívják magyarul a phishinget?",
+       "v": [
+        "adathalászat",
+        "adathalász"
+       ],
+       "m": ""
+      }
+     ],
+     "sz": [
+      {
+       "f": "adathalászat (phishing)",
+       "m": "megbízhatónak álcázott üzenettel személyes adat kicsalása"
+      },
+      {
+       "f": "álhír",
+       "m": "szándékosan megtévesztő, hírnek látszó közlés"
+      },
+      {
+       "f": "elektronikus aláírás",
+       "m": "az aláírót és a tartalom változatlanságát igazoló titkosított adat"
       }
      ]
     }
@@ -4897,7 +10982,9 @@ window.TANANYAG = {
      "cel": [
       "megnevezed a gép részeit és feladatukat",
       "ismered a Neumann-elveket",
-      "értelmezed egy laptop adatait vásárláskor"
+      "értelmezed egy laptop adatait vásárláskor",
+      "végigköveted a számológéptől a mai gépig vezető utat",
+      "perifériát választasz a feladathoz"
      ],
      "b": [
       {
@@ -4958,6 +11045,141 @@ window.TANANYAG = {
       {
        "t": "tipp",
        "s": "1 bájt = 8 bit. 1 kB = 1000 bájt, 1 KiB = 1024 bájt. Ezért mutat a Windows kevesebbet, mint ami a dobozon áll."
+      },
+      {
+       "t": "h",
+       "s": "Honnan indult?"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Mikor?",
+         "Mi?"
+        ],
+        [
+         "ókor",
+         "abakusz: golyókkal ábrázolt számjegyek"
+        ],
+        [
+         "1600-as évek",
+         "Schickard, Pascal, Leibniz mechanikus számológépei"
+        ],
+        [
+         "1940-es évek",
+         "ENIAC: az első általános célú, teljesen elektronikus gép (USA)"
+        ],
+        [
+         "1945",
+         "az EDVAC tervei, Neumann János leírásában: tárolt program"
+        ],
+        [
+         "1970-es évek",
+         "mikroprocesszor: az egész CPU egyetlen lapkán"
+        ],
+        [
+         "1980-as évek",
+         "személyi számítógép, grafikus felület"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Az ENIAC-ot lőtáblázatok számolására építették, egy teremnyi helyet foglalt, és kb. 18 000 **elektroncső** volt benne. A mai processzorokban ezek szerepét **tranzisztorok** töltik be, több milliárd egyetlen lapkán."
+      },
+      {
+       "t": "h",
+       "s": "Miért kettes számrendszer?"
+      },
+      {
+       "t": "p",
+       "s": "Áramkörben két feszültségszintet (alacsony, magas) biztosan meg lehet különböztetni, tízet sokkal nehezebb. Ára is van: a 0,1 kettes számrendszerben végtelen tört, ezért kerekíteni kell."
+      },
+      {
+       "t": "kod",
+       "ny": "py",
+       "s": "print(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)"
+      },
+      {
+       "t": "h",
+       "s": "Kijelző számokban"
+      },
+      {
+       "t": "p",
+       "s": "Full HD: 1920 · 1080 = 2 073 600 képpont. A 4K mindkét irányban dupla: 3840 · 2160 ≈ 8,3 millió, vagyis **négyszer** annyi. Az átlót hüvelykben adják meg: 24\" ≈ 61 cm."
+      },
+      {
+       "t": "h",
+       "s": "Beviteli eszközök"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Eszköz",
+         "Mire a legjobb?"
+        ],
+        [
+         "egér",
+         "általános munka"
+        ],
+        [
+         "érintőpárna",
+         "laptophoz, útközben"
+        ],
+        [
+         "trackball (hanyattegér)",
+         "kevés hely, csuklókímélő"
+        ],
+        [
+         "pöcökegér",
+         "gépelés közben, kézmozdítás nélkül"
+        ],
+        [
+         "digitalizáló tábla",
+         "rajz, nyomásérzékeny toll"
+        ],
+        [
+         "mikrofon",
+         "diktálás, hangvezérlés"
+        ],
+        [
+         "lapolvasó",
+         "dokumentum; felbontása dpi, például 600"
+        ],
+        [
+         "mozgásérzékelő",
+         "képernyő forgatása, lépésszámlálás"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Ha rossz betű jelenik meg, valószínűleg a **billentyűzetkiosztás** más nyelvű: Windowson a Win + szóköz váltja."
+      },
+      {
+       "t": "h",
+       "s": "Kimeneti eszközök"
+      },
+      {
+       "t": "p",
+       "s": "Kijelző, nyomtató, hangszóró, **rezgőmotor**. A hangrendszer jele: 2.0 = két hangszóró, 5.1 = öt hangszóró és egy mélynyomó."
+      },
+      {
+       "t": "h",
+       "s": "Telefonleírás megfejtése"
+      },
+      {
+       "t": "p",
+       "s": "`8 GB / 256 GB, 6,2\", 50 MP, 8 magos CPU, IP68`: a **kisebb** szám a memória, a nagyobb a háttértár; 6,2 hüvelyk az átló; 50 megapixeles a kamera; IP68: porálló, és megadott mélységig vízálló. A boltok néha mindkét számot „RAM”-nak írják, tévesen."
+      },
+      {
+       "t": "h",
+       "s": "Kártyák és vezérlők"
+      },
+      {
+       "t": "p",
+       "s": "A **videokártya** rengeteg egyszerű műveletet végez párhuzamosan (játék, videó, mesterséges intelligencia). A **hálózati vezérlő** a kábeles vagy wifi-, a Bluetooth-egység a közeli kapcsolatot adja. Asztali gép bővíthető, laptopnál legfeljebb a memória és az SSD, telefonnál jó esetben a memóriakártya."
       }
      ],
      "gy": [
@@ -4976,6 +11198,33 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "64 000 MB : 5 MB = **12 800** kép (a rendszer által foglalt hely nélkül)."
+        }
+       ]
+      },
+      {
+       "f": "Hányszor annyi képpontja van a 4K kijelzőnek, mint a HD Ready-nek (1280 × 720)?",
+       "m": [
+        {
+         "t": "p",
+         "s": "3840 · 2160 = 8 294 400, 1280 · 720 = 921 600. A hányados pontosan **9**: mindkét irányban háromszoros."
+        }
+       ]
+      },
+      {
+       "f": "Keresd ki egy mai processzor tranzisztorszámát, és vesd össze az ENIAC 18 000 csövével!",
+       "m": [
+        {
+         "t": "p",
+         "s": "Egy átlagos mai telefon vagy laptop processzorában 10–20 milliárd tranzisztor van. 15 000 000 000 : 18 000 ≈ **830 ezerszer** annyi kapcsolóelem, körömnyi helyen."
+        }
+       ]
+      },
+      {
+       "f": "Miért nem használjuk az SSD-t memóriának, hiszen az is félvezető, és meg is őrzi az adatot?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Mert nagyságrendekkel **lassabb** a RAM-nál, és véges számú írást bír. A processzor állandóan várna rá."
         }
        ]
       }
@@ -5022,6 +11271,39 @@ window.TANANYAG = {
         "8 bit"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Melyik elv nem teljesül maradéktalanul a mai gépeknél?",
+       "v": [
+        "a soros végrehajtás",
+        "az elektronikus működés",
+        "a kettes számrendszer",
+        "a tárolt program"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit jelent a 5.1 egy hangrendszernél?",
+       "v": [
+        "öt hangszóró és egy mélynyomó",
+        "5,1 watt",
+        "51 hangszóró",
+        "az ötödik verzió"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "`0.1 + 0.2 == 0.3` Pythonban hamis. Miért?",
+       "v": [
+        "a kettes számrendszerben kerekíteni kell",
+        "hibás a gép",
+        "mert szöveg",
+        "mert a pont vessző kellene"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -5036,6 +11318,18 @@ window.TANANYAG = {
       {
        "f": "háttértár",
        "m": "az adatokat kikapcsolva is megőrző tároló"
+      },
+      {
+       "f": "periféria",
+       "m": "a géphez kapcsolódó be- vagy kimeneti eszköz"
+      },
+      {
+       "f": "tranzisztor",
+       "m": "apró elektronikus kapcsoló, a processzor építőeleme"
+      },
+      {
+       "f": "ENIAC",
+       "m": "az első általános célú, teljesen elektronikus digitális számítógép"
       }
      ]
     },
@@ -5046,7 +11340,8 @@ window.TANANYAG = {
      "cel": [
       "tudod, mi az operációs rendszer feladata",
       "rendet tartasz a fájljaid között, tömörítesz",
-      "felismered a kártevőket"
+      "felismered a kártevőket",
+      "fiókokat, frissítést, tömörítést és gyorsbillentyűket használsz"
      ],
      "b": [
       {
@@ -5097,6 +11392,112 @@ window.TANANYAG = {
       {
        "t": "p",
        "s": "Védekezés: frissítés, vírusvédelem, tűzfal, gyanús melléklet bezárása és **biztonsági mentés**. Jó ökölszabály a 3–2–1: 3 példány, 2 féle eszközön, 1 más helyen."
+      },
+      {
+       "t": "h",
+       "s": "Karakteres és grafikus felület"
+      },
+      {
+       "t": "p",
+       "s": "Kezdetben csak **parancsokat** lehetett begépelni, ma ablakok, menük, ikonok vannak. A parancssor nem tűnt el: rendszergazdák szkripttel egyszerre száz gépet állítanak be vele. A grafikus rendszerek azért könnyűek, mert **egyformán viselkednek**: ez a szoftverergonómia."
+      },
+      {
+       "t": "h",
+       "s": "Gyorsbillentyűk mindenhová"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Billentyű",
+         "Hatás"
+        ],
+        [
+         "Ctrl + S, Ctrl + P",
+         "mentés, nyomtatás"
+        ],
+        [
+         "F1",
+         "súgó"
+        ],
+        [
+         "F2",
+         "átnevezés; táblázatban cella szerkesztése"
+        ],
+        [
+         "F5",
+         "frissítés"
+        ],
+        [
+         "Alt + Tab",
+         "váltás az ablakok között"
+        ],
+        [
+         "Alt + F4",
+         "ablak bezárása"
+        ],
+        [
+         "Ctrl + W",
+         "lap bezárása a böngészőben"
+        ],
+        [
+         "Win + L",
+         "a gép zárolása"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Felhasználói fiókok"
+      },
+      {
+       "t": "p",
+       "s": "Minden felhasználónak saját mappája és jogai vannak. Mindennapi munkához **ne rendszergazdai** fiókot használj: ha kártevő fut le, csak annyit tehet, amennyit te."
+      },
+      {
+       "t": "h",
+       "s": "Hálózati mappák"
+      },
+      {
+       "t": "p",
+       "s": "Az iskolai szerveren lévő mappa úgy látszik, mint egy meghajtó (például `T:`). A jogok dönthetik el, hogy csak olvasod (feladatlapok), vagy írni is tudsz bele (beadandó)."
+      },
+      {
+       "t": "h",
+       "s": "Mit tesz a tömörítés?"
+      },
+      {
+       "t": "p",
+       "s": "A veszteségmentes tömörítő az **ismétlődést** írja le rövidebben. Legegyszerűbb formája a futamhossz-kódolás: `KKKKKKZZZ` → `6K3Z`. Próbáld ki:"
+      },
+      {
+       "t": "kod",
+       "ny": "py",
+       "s": "szöveg = 'KKKKKKZZZPKK'\neredmény = ''\ndb = 1\nfor i in range(1, len(szöveg) + 1):\n    if i < len(szöveg) and szöveg[i] == szöveg[i-1]:\n        db += 1\n    else:\n        eredmény += str(db) + szöveg[i-1]\n        db = 1\nprint(eredmény, len(szöveg), '→', len(eredmény))"
+      },
+      {
+       "t": "p",
+       "s": "Írd át a szöveget `'ABCDEF'`-re: hosszabb lesz! Ezért nem érdemes tömörített fájlt újra tömöríteni. A docx és az odt eleve **zip**: nevezd át a kiterjesztést, és kibonthatod."
+      },
+      {
+       "t": "h",
+       "s": "Telepítés és eltávolítás"
+      },
+      {
+       "t": "ol",
+       "s": [
+        "A gyártó oldaláról vagy hivatalos áruházból töltsd le.",
+        "Olvasd végig a telepítő ablakait: a pipák gyakran **plusz programot** is feltennének.",
+        "Eltávolítás: Beállítások > Alkalmazások. A mappa törlése nem elég, maradékok maradnak."
+       ]
+      },
+      {
+       "t": "h",
+       "s": "A kártevők további nyomai"
+      },
+      {
+       "t": "p",
+       "s": "Lelassul a gép, ismeretlen ablakok ugranak fel, a barátaid furcsa üzenetet kapnak tőled. A trójai gyakran **hátsó ajtót** nyit: a gépedről mások küldenek spamet. A mítosz, hogy „Macre és telefonra nincs vírus”, nem igaz."
       }
      ],
      "gy": [
@@ -5115,6 +11516,33 @@ window.TANANYAG = {
         {
          "t": "p",
          "s": "9_evfolyam > digitalis_kultura > szovegszerkesztes, grafika, programozas… A fájlnév legyen beszédes: `2026-10-12_receptes_feladat.docx`. Az év-hónap-nap kezdet miatt névsorban is időrend lesz."
+        }
+       ]
+      },
+      {
+       "f": "Hány órádba kerül hetente a kézi mentés, és hogyan automatizálod?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Kezdd így: Beállítások > Biztonsági mentés, külső meghajtóra naponta, a fontos mappáknál felhőbe is. A külső meghajtót mentés után **húzd ki**, különben a zsarolóvírus azt is titkosítja."
+        }
+       ]
+      },
+      {
+       "f": "Írd le a `AAAABBBCCD` futamhossz-kódját! Mennyi a megtakarítás?",
+       "m": [
+        {
+         "t": "p",
+         "s": "`4A3B2C1D`: 10 karakterből 8 lett, a megtakarítás **20%**."
+        }
+       ]
+      },
+      {
+       "f": "Egy program a tűzfal miatt nem működik. Mit teszel, és mit nem?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Nem kapcsolod ki a tűzfalat. Megkeresed, melyik programnak milyen kapcsolat kell, és **csak azt** engedélyezed. Ha nem tudod, mire kéri, inkább ne engedd."
         }
        ]
       }
@@ -5152,6 +11580,28 @@ window.TANANYAG = {
         "mert védett"
        ],
        "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Miért veszélyes rendszergazdaként böngészni?",
+       "v": [
+        "a kártevő is teljes jogot kap",
+        "lassabb a net",
+        "nem látszanak a képek",
+        "többet fogyaszt"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mi történik, ha egy docx fájlt zip-re nevezel át?",
+       "v": [
+        "kibontható: szöveg és képek vannak benne",
+        "megsemmisül",
+        "kép lesz belőle",
+        "vírussá válik"
+       ],
+       "m": ""
       }
      ],
      "sz": [
@@ -5166,6 +11616,232 @@ window.TANANYAG = {
       {
        "f": "zsarolóvírus",
        "m": "fájlokat titkosító, váltságdíjat követelő kártevő"
+      },
+      {
+       "f": "futamhossz-kódolás",
+       "m": "ismétlődő jelek helyett a darabszám és a jel tárolása"
+      },
+      {
+       "f": "tűzfal",
+       "m": "a hálózati forgalmat szabályok szerint szűrő program vagy eszköz"
+      },
+      {
+       "f": "hátsó ajtó",
+       "m": "rejtett hozzáférés, amelyen át mások irányíthatják a gépet"
+      }
+     ]
+    },
+    {
+     "id": "ergonmiaegszsgkisegtlehekerettanterv",
+     "cim": "Ergonómia, egészség, kisegítő lehetőségek",
+     "o": "kerettanterv",
+     "cel": [
+      "egészséges munkahelyet állítasz be magadnak",
+      "megtalálod és használod a kisegítő lehetőségeket",
+      "környezettudatosan bánsz az eszközeiddel"
+     ],
+     "b": [
+      {
+       "t": "p",
+       "s": "Az **ergonómia** azt vizsgálja, hogyan igazítsuk a munkát az emberhez, nem fordítva. Napi több óra gépezésnél ez dönti el, fáj-e este a hátad."
+      },
+      {
+       "t": "h",
+       "s": "A jó munkahely"
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Mi?",
+         "Hogyan?"
+        ],
+        [
+         "szék",
+         "talp a földön, térd kb. 90°, a derék megtámasztva"
+        ],
+        [
+         "asztal",
+         "könyök derékszögben, váll laza"
+        ],
+        [
+         "monitor",
+         "karnyújtásnyira (50–70 cm), a teteje szemmagasságban"
+        ],
+        [
+         "fény",
+         "oldalról jöjjön, ne tükröződjön a kijelzőn"
+        ],
+        [
+         "billentyűzet, egér",
+         "egymás mellett, a csukló egyenes"
+        ],
+        [
+         "laptop",
+         "hosszú munkához állvány és külön billentyűzet"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Mitől fáj?"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "**Szem:** gép előtt ritkábban pislogunk. Segít a **20–20–20** szabály: 20 percenként 20 másodpercig nézz legalább 20 láb, azaz kb. 6 méter távolságra.",
+        "**Nyak:** ha a telefon fölé hajolsz, a fejed súlya többszörösen terheli a nyakad. Emeld szemmagasságba!",
+        "**Kéz:** az ismétlődő apró mozdulatok ínhüvelygyulladáshoz vezethetnek.",
+        "**Alvás:** az esti képernyőzés, az izgalmas tartalom késlelteti az elalvást.",
+        "**Fül:** fülhallgatóból a hangerő 60%-a alatt, és ne órákig."
+       ]
+      },
+      {
+       "t": "p",
+       "s": "Ha a fájdalom napokig nem múlik, szólj otthon, és menjetek orvoshoz."
+      },
+      {
+       "t": "h",
+       "s": "Kisegítő lehetőségek"
+      },
+      {
+       "t": "p",
+       "s": "Minden rendszerben ott vannak: Beállítások > **Akadálymentesség / Kisegítő lehetőségek**."
+      },
+      {
+       "t": "tab",
+       "s": [
+        [
+         "Funkció",
+         "Kinek hasznos?"
+        ],
+        [
+         "nagyító, nagyobb betű",
+         "gyengénlátónak, fáradt szemnek"
+        ],
+        [
+         "nagy kontraszt, színszűrő",
+         "színtévesztőnek"
+        ],
+        [
+         "felolvasó (Narrátor, VoiceOver, TalkBack)",
+         "vaknak, vagy ha a kezed foglalt"
+        ],
+        [
+         "beragadó billentyűk",
+         "aki egy kézzel gépel: a Ctrl + C egymás után is lenyomható"
+        ],
+        [
+         "diktálás",
+         "mozgássérültnek, diszlexiásnak, lassan gépelőnek"
+        ],
+        [
+         "élő feliratozás",
+         "nagyothallónak, zajban"
+        ]
+       ]
+      },
+      {
+       "t": "h",
+       "s": "Etikus és zöld"
+      },
+      {
+       "t": "ul",
+       "s": [
+        "Mások fiókjába, telefonjába belenézni akkor sem szabad, ha nyitva hagyta.",
+        "Kölcsönkért gépen ne hagyd bejelentkezve magad, és ne telepíts engedély nélkül.",
+        "Az elektronikai hulladék **veszélyes hulladék**, de értékes fém is van benne: a kidobás helyett gyűjtőpontra való. Eladás előtt mentés, kijelentkezés, gyári visszaállítás.",
+        "A legzöldebb telefon az, amelyik már megvan: akkumulátorcsere olcsóbb, mint új készülék."
+       ]
+      }
+     ],
+     "gy": [
+      {
+       "f": "Mérd fel a saját íróasztalodat a táblázat alapján! Mi a három legfontosabb változtatás?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Gyakori eredmény: 1) a laptop túl alacsonyan van → könyvekre emelve, külső billentyűzettel; 2) az ablak a monitor mögött van → elfordítani 90°-kal; 3) lóg a láb → lábtartó, akár egy doboz."
+        }
+       ]
+      },
+      {
+       "f": "Kapcsold be a színszűrőt (szürkeárnyalat), és nézz meg három kedvenc oldaladat! Mi nem érthető?",
+       "m": [
+        {
+         "t": "p",
+         "s": "Tipikusan: a „kötelező mező” csak piros; a diagram jelmagyarázata nem követhető; a kék link nem különül el a szövegtől. Ezekre kell jel, felirat, illetve aláhúzás."
+        }
+       ]
+      },
+      {
+       "f": "Tervezz 45 perces tanulást gép előtt úgy, hogy a szemed és a hátad is bírja!",
+       "m": [
+        {
+         "t": "p",
+         "s": "20 perc munka → 20 másodperc távolba nézés → 20 perc munka → 5 perc felállás, nyújtás, víz, ablaknyitás. Értesítések némítva, a telefon másik szobában."
+        }
+       ]
+      }
+     ],
+     "k": [
+      {
+       "t": "v",
+       "k": "Milyen magasan legyen a monitor teteje?",
+       "v": [
+        "kb. szemmagasságban",
+        "minél magasabban",
+        "derékmagasságban",
+        "mindegy"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mit jelent a 20–20–20 szabály?",
+       "v": [
+        "20 percenként 20 másodpercig kb. 6 méterre nézni",
+        "20 perc gépezés naponta",
+        "20 cm-re ülni a géptől",
+        "20 fokos szobahőmérséklet"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Mire jó a „beragadó billentyűk”?",
+       "v": [
+        "billentyűkombináció egymás után, egy kézzel is lenyomható",
+        "tisztítja a billentyűzetet",
+        "lezárja a gépet",
+        "hangosítja a kattogást"
+       ],
+       "m": ""
+      },
+      {
+       "t": "v",
+       "k": "Hová való a rossz akkumulátor?",
+       "v": [
+        "gyűjtőpontra",
+        "kommunális kukába",
+        "műanyaggyűjtőbe",
+        "lefolyóba"
+       ],
+       "m": ""
+      }
+     ],
+     "sz": [
+      {
+       "f": "ergonómia",
+       "m": "az eszközök és a munkakörnyezet emberhez igazításának tudománya"
+      },
+      {
+       "f": "kisegítő lehetőségek",
+       "m": "az operációs rendszer akadálymentességi beállításai"
+      },
+      {
+       "f": "e-hulladék",
+       "m": "leselejtezett elektronikai eszköz, veszélyes hulladék"
       }
      ]
     }
@@ -5243,5 +11919,56 @@ window.RACSOK = {
 ["Cseresz Nyeste",67,null,null,67,"jó"],
 ["Dió Dina",67,null,null,85,"jeles"],
 ["Eper Erik",49],
-["Füge Fürtike",50]],"valt":"A2:B8","f":[{"c":"C2","f":"Mi az értékelés a segédtábla alapján?","m":"=FKERES(B2;$E$2:$F$6;2;IGAZ)","s":"Sávos keresés: az FKERES negyedik paramétere IGAZ, a segédtáblát rögzíteni kell.","le":"C8"}]}
+["Füge Fürtike",50]],"valt":"A2:B8","f":[{"c":"C2","f":"Mi az értékelés a segédtábla alapján?","m":"=FKERES(B2;$E$2:$F$6;2;IGAZ)","s":"Sávos keresés: az FKERES negyedik paramétere IGAZ, a segédtáblát rögzíteni kell.","le":"C8"}]},
+"kereset": {"cim":"Átlagkereset 2000–2005 (kereset.xlsx)","adat":[["év",2000,2001,2002,2003,2004,2005],
+["átlagbér",87645,103553,122482,137193,145520,158343],
+["növekedés"],
+["növekedés aránya"],
+["2000-hez képest"]],"valt":"B2:G2","f":[{"c":"C3","f":"Mennyivel nőtt az előző évhez képest?","m":"=C2-B2","s":"új – régi","le":"G3"},{"c":"C4","f":"Hány százalékkal nőtt az előző évhez képest?","m":"=(C2-B2)/B2","s":"(új – régi) / régi, és ne szorozz 100-zal!","le":"G4","fm":"%"},{"c":"C5","f":"Hány százalékkal nőtt 2000-hez képest?","m":"=(C2-$B$2)/$B$2","s":"A 2000-es adatot rögzítsd!","le":"G5","fm":"%"}]},
+"kerekpar": {"cim":"Csaba bácsi biciklizik (182. oldal, 3. feladat)","adat":[["Indulás","Érkezés","Út (km)","Sebesség","Több?","Arány"],
+[0.5979166667,0.6493055556,14.25],
+[0.4256944444,0.4965277778,20.2],
+[0.4090277778,0.4736111111,19.6],
+[0.6284722222,0.7215277778,27.4],
+[0.59375,0.6756944444,25.55],
+[0.5847222222,0.6201388889,13.37],
+[0.5826388889,0.6645833333,21.91],
+["","Összesen"],
+["","Átlag"]],"valt":"A2:C8","fm":{"A":"t","B":"t"},"f":[{"c":"D2","f":"Mennyi a napi átlagsebesség km/h-ban?","m":"=C2/((B2-A2)*24)","s":"út / idő, de az időt előbb órára kell váltani (·24).","le":"D8"},{"c":"C9","f":"Hány km-t tett meg a héten?","m":"=SZUM(C2:C8)","s":"SZUM"},{"c":"C10","f":"Mennyi jutott átlagosan egy napra?","m":"=ÁTLAG(C2:C8)","s":"ÁTLAG"},{"c":"D9","f":"Mennyi volt a legnagyobb átlagsebesség?","m":"=MAX(D2:D8)","s":"MAX a D oszlopon"},{"c":"E2","f":"Legyen \"+\", ha aznap több mint 20 km-t ment, különben \"-\"!","m":"=HA(C2>20;\"+\";\"-\")","s":"HA(feltétel;\"+\";\"-\")","le":"E8"},{"c":"F2","f":"A heti út hány százaléka volt ez a nap?","m":"=C2/$C$9","s":"rész / egész, az egész rögzítve","le":"F8","fm":"%"}]},
+"sebesseg": {"cim":"Sebességmérés Neverstate-ben (192. oldal, 7. feladat)","adat":[["Rendszám","Terület","Mért (km/h)","Megengedett","Büntetés ($)",null,"Terület","Határ"],
+["AA 333 B","lakott",45,null,null,null,"lakott",50],
+["DE 131 AD","országút",180,null,null,null,"országút",80],
+["JA 144 SO","országút",50,null,null,null,"pálya",110],
+["IT 995 KT","pálya",250],
+["TA 201 TT","országút",110],
+["LE 333 LE","országút",88],
+["KI 001 CH","lakott",72],
+["BR 444 ER","országút",83],
+["FC 010 SJ","országút",52]],"valt":"C2:C10","f":[{"c":"D2","f":"Mennyi a megengedett sebesség? A segédtábla a G–H oszlopban van.","m":"=FKERES(B2;$G$2:$H$4;2;HAMIS)","s":"FKERES(mit;segédtábla rögzítve;2;HAMIS)","le":"D10"},{"c":"E2","f":"Mennyi a büntetés? Minden megkezdett 30 km/h többlet 100 $.","m":"=HA(C2>D2;KEREK.FEL((C2-D2)/30;0)*100;0)","s":"A megkezdett 30-asok száma: (mért – megengedett) / 30 fölfelé kerekítve (KEREK.FEL). Ha nincs túllépés, 0.","le":"E10"}]},
+"nyelvek": {"cim":"Angolosok és németesek (osztstat.xlsx)","adat":[["Név","Nem","Nyelv","Jegy","Mulasztás"],
+["Alma Ajna","lány","angol",4,2,null,"Angolos fiúk száma"],
+["Barack Bardó","fiú","angol",3,4,null,"Angolos fiúk hiányzása"],
+["Citrom Ciceró","fiú","német",5,null,null,"Németes lányok száma"],
+["Cseresz Nyeste","lány","német",4,14,null,"Németes lányok hiányzása"],
+["Dió Dina","lány","angol",4,5,null,"Határnál többet hiányzók"],
+["Eper Erik","fiú","angol",4,48,null,"Angolosok átlaga"],
+["Füge Fürtike","lány","német",5,2,null,"Németesek átlaga"],
+["Galagonya Gala","lány","angol",4,3,null,"Kik a jobbak?"],
+["Grép Gerda","lány","német",3,66],
+["Josta Jolán","lány","angol",2,3,null,"Határ (óra)",15],
+["Kivi Kitti","lány","angol",4],
+["Körte Kötöny","fiú","német",5],
+["Licsi Liem","fiú","német",4,1],
+["Málna Márkó","fiú","angol",4],
+["Meggy Megyer","fiú","német",5],
+["Narancs Nauzika","lány","angol",4,1],
+["Őszi Baracs","fiú","angol",5,2],
+["Papaja Pamela","lány","angol",5,4],
+["Ribizli Riza","lány","német",4,18],
+["Ringló Roland","fiú","német",5,32],
+["Som Soma","fiú","angol",3,4],
+["Szilva Szilvió","fiú","német",4,103],
+["Szőlő Szörény","fiú","német",5,2],
+["Vadalma Vanda","lány","angol",3,8],
+["Zöld Alma","lány","német",4]],"valt":"A2:E26","f":[{"c":"H2","f":"Hány angolos fiú van?","m":"=DARABHATÖBB(C2:C26;\"angol\";B2:B26;\"fiú\")","s":"DARABHATÖBB(tart1;felt1;tart2;felt2)"},{"c":"H3","f":"Hány órát hiányoztak összesen az angolos fiúk?","m":"=SZUMHATÖBB(E2:E26;C2:C26;\"angol\";B2:B26;\"fiú\")","s":"Elöl áll, amit összeadsz."},{"c":"H4","f":"Hány németes lány van?","m":"=DARABHATÖBB(C2:C26;\"német\";B2:B26;\"lány\")","s":"Mint az első, más feltétellel."},{"c":"H5","f":"Hány órát hiányoztak összesen a németes lányok?","m":"=SZUMHATÖBB(E2:E26;C2:C26;\"német\";B2:B26;\"lány\")","s":"SZUMHATÖBB"},{"c":"H6","f":"Hányan hiányoztak többet, mint a H11 cellában lévő határ?","m":"=DARABTELI(E2:E26;\">\"&H11)","s":"A relációs jel idézőjelben, hozzá & jellel a H11."},{"c":"H7","f":"Mennyi az angolosok jegyátlaga?","m":"=ÁTLAGHA(C2:C26;\"angol\";D2:D26)","s":"ÁTLAGHA(hol;mit;mit átlagolok)"},{"c":"H8","f":"Mennyi a németesek jegyátlaga?","m":"=ÁTLAGHA(C2:C26;\"német\";D2:D26)","s":"ÁTLAGHA"},{"c":"H9","f":"Írja ki képlet: \"angolosok\" vagy \"németesek\"!","m":"=HA(H7>H8;\"angolosok\";\"németesek\")","s":"HA a két átlaggal"}]}
 };

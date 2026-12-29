@@ -101,6 +101,13 @@ const HIBAK = [[/^NameError/, 'Olyan nevet használsz, amely még nem létezik. 
 async function pyMag(kod, { ir, kerdez, limit }) {
   await szkript(KONYVTAR + 'skulpt.min.js');
   await szkript(KONYVTAR + 'skulpt-stdlib.js');
+  // A Skulpt ezeknél csak az angol ábécét ismeri; így az ékezetes betűkkel is úgy működnek, mint a valódi Pythonban.
+  const B = b => new Sk.builtin.bool(b), nagy = s => s !== s.toLowerCase(), kicsi = s => s !== s.toUpperCase();
+  for (const [n, f] of Object.entries({
+    isupper() { return B(nagy(this.v) && !kicsi(this.v)); }, islower() { return B(kicsi(this.v) && !nagy(this.v)); },
+    isalpha() { return B(/^\p{L}+$/u.test(this.v)); }, isalnum() { return B(/^[\p{L}\p{N}]+$/u.test(this.v)); },
+    title() { return new Sk.builtin.str(this.v.replace(/\p{L}+/gu, w => w[0].toUpperCase() + w.slice(1).toLowerCase())); }
+  })) { const d = Sk.builtin.str.prototype[n]; d.$meth = d.d$def.$meth = f; }
   const modul = { 'src/lib/_fajl.py': FAJL, 'src/lib/_adat.py': 't = ' + JSON.stringify(window.FAJLOK || {}) };
   for (const [n, t] of Object.entries(window.MODULOK || {})) modul['src/lib/' + n] = kodol(t);
   let hossz = 0;
@@ -181,10 +188,10 @@ async function pyEllenor(kod, f) {
     if (h) return { jo: false, uzenet: 'Hibával leállt: ' + h + mivel };
     if (t.hiv) ki = ki.split('@@@').pop();
     const sz = (ki.match(/-?\d+(?:\.\d+)?/g) || []).map(Number), e = egyszeru(ki); let hol = 0;
-    const van = k => typeof k === 'number' ? sz.some(x => Math.abs(x - k) < .0051 + Math.abs(k) * 1e-6) : e.includes(egyszeru(k));
+    const van = k => k.koz ? sz.some(x => x >= k.koz[0] && x <= k.koz[1]) : typeof k === 'number' ? sz.some(x => Math.abs(x - k) < .0051 + Math.abs(k) * 1e-6) : e.includes(egyszeru(k));
     const kapott = '\nA programod ezt írta ki: ' + (ki.trim().slice(0, 200) || '(semmit)');
     if (t.sor) { for (const k of t.ki) { const j = typeof k === 'number' ? sz.findIndex((x, q) => q >= hol && Math.abs(x - k) < .0051) : e.indexOf(egyszeru(k), hol); if (j < 0) return { jo: false, uzenet: `Hiányzik vagy rossz helyen van: ${k}.${mivel}${kapott}` }; hol = j + 1; } }
-    else for (const k of t.ki || []) if (!van(k)) return { jo: false, uzenet: `A kiírásban ennek is szerepelnie kellene: ${k}.${mivel}${kapott}` };
+    else for (const k of t.ki || []) if (!van(k)) return { jo: false, uzenet: `A kiírásban ennek is szerepelnie kellene: ${k.koz ? `egy szám ${k.koz[0]} és ${k.koz[1]} között` : k}.${mivel}${kapott}` };
     for (const k of t.nem || []) if (van(k)) return { jo: false, uzenet: `Ennek most nem szabadna megjelennie: ${k}.${mivel}${kapott}` };
   }
   return { jo: true, uzenet: f.t.length > 1 ? `Mind a(z) ${f.t.length} próbán átment.` : 'Jó eredményt ad.' };
