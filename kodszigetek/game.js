@@ -34,8 +34,19 @@ function screen(w, h, par, x, y, z) {
 }
 
 /* ---------- hang ---------- */
-let ac, sound = true;
-function beep(f, d = .12, type = 'square', to = f, v = .05) { if (!sound || !ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(30, to), t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(ac.destination); o.start(); o.stop(t + d); }
+let ac, out, sound = true;
+// A böngésző csak érintés vagy kattintás után enged hangot, és háttérbe téve le is állítja: ezért minden érintésnél ébresztjük.
+function wake() {
+  try {
+    if (!ac) {
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} // iPhone: néma kapcsolónál is szóljon
+      ac = new (window.AudioContext || window.webkitAudioContext)(); const c = ac.createDynamicsCompressor(); out = ac.createGain(); out.gain.value = 3; out.connect(c).connect(ac.destination);
+    }
+    if (ac.state !== 'running') { const p = ac.resume(); if (p) p.catch(() => {}); }
+  } catch (e) {}
+}
+for (const n of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(n, wake, true);
+function beep(f, d = .12, type = 'square', to = f, v = .05) { if (!sound || !ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + .01; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(30, to), t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .02); }
 const tune = a => a.forEach((f, i) => setTimeout(() => beep(f, .2, 'triangle', f, .12), i * 110));
 
 /* ---------- részecskék ---------- */
@@ -297,7 +308,7 @@ function player(dt) {
   P.vy = Math.max(-24, P.vy - 28 * dt); const y0 = P.y; P.y += P.vy * dt; P.gr = null;
   for (const o of solids) if (hits(o, P.x, P.y, P.z)) { if (P.vy <= 0 && y0 >= o.y - .3) { P.y = o.y; P.vy = 0; P.gr = o; coyote = .1; if (o.cr && !o.cr.t) o.cr.t = 1; } else if (P.vy > 0 && y0 + 1.85 <= o.y - o.h + .3) { P.vy = 0; P.y = o.y - o.h - 1.86; } }
   if (P.y < -11) { save.falls++; beep(400, .4, 'triangle', 60, .08); spawn(); toast('Leestél. Innen újra próbálhatod.', 2); }
-  P.inv -= dt; P.sw -= dt; P.walk += l * dt * 11; const w = P.gr ? Math.sin(P.walk) * .8 * Math.min(1, l * 2) : .6; P.l1.rotation.x = w; P.l2.rotation.x = -w; P.a1.rotation.x = -w; P.a2.rotation.x = P.sw > 0 ? -2.2 + (.36 - P.sw) * 6 : w * .5 - .3; P.a2.rotation.z = P.sw > 0 ? -.4 : 0;
+  P.inv -= dt; P.sw -= dt; const w0 = P.walk; P.walk += l * dt * 11; if (P.gr && l > .3 && Math.floor(P.walk / Math.PI) > Math.floor(w0 / Math.PI)) beep(150, .05, 'triangle', 90, .05); const w = P.gr ? Math.sin(P.walk) * .8 * Math.min(1, l * 2) : .6; P.l1.rotation.x = w; P.l2.rotation.x = -w; P.a1.rotation.x = -w; P.a2.rotation.x = P.sw > 0 ? -2.2 + (.36 - P.sw) * 6 : w * .5 - .3; P.a2.rotation.z = P.sw > 0 ? -.4 : 0;
   P.g.position.set(P.x, P.y, P.z); P.g.rotation.y = P.a; P.g.visible = P.inv <= 0 || Math.sin(now * 30) > -.3;
   const zi = ZONES.findIndex(z => P.z < z.z0 && P.z > z.z1 && P.x > z.x0 - 1 && P.x < z.x1 + 1); if (zi >= 0 && P.gr && zi !== cur) { cur = zi; save.at = zi; store(); P.hp = 5; hearts(); label(); const z = ZONES[zi]; toast(z.kind === 'robot' ? 'Menj a sárga géphez, és rakd össze a robot programját!' : z.kind === 'arena' ? 'Győzd le az összes szörnyet!' : z.kind === 'logic' ? 'Lépj a lapokra, amíg a tábla igaz nem lesz!' : z.kind === 'binary' ? 'Lépj a lapokra: az 1-es lapok értéke összeadódik.' : z.kind === 'read' ? 'Olvasd el a kódot, és állj a jó válaszra!' : z.name, 5); }
   const z = ZONES[cur]; $('board').hidden = !z.pads; near = z.kind === 'robot' && Math.hypot(P.x - z.term.x, P.z - z.term.z) < 3.4 && !(z.boss && king && !king.sleep) ? z : null; $('act').hidden = !near; if (near) $('act').textContent = document.body.classList.contains('touch') ? 'Robot programozása' : 'Robot programozása (E)';
@@ -348,10 +359,10 @@ function menu() { mode = 'menu'; $('menu').hidden = false; const top = save.open
 function shut() { $('menu').hidden = true; mode = 'play'; canvas.focus(); }
 $('menuBtn').onclick = menu; $('back').onclick = shut; $('list').onclick = e => { const b = e.target.closest('button'); if (!b) return; save.at = +b.dataset.i; store(); spawn(); shut(); };
 $('all').onclick = () => { save.open = true; store(); segs.forEach((_, i) => openSeg(i, true)); menu(); };
-$('snd').onclick = () => { sound = !sound; $('snd').textContent = sound ? 'Hang' : 'Néma'; $('snd').setAttribute('aria-pressed', sound); };
+$('snd').onclick = () => { sound = !sound; $('snd').textContent = sound ? 'Hang' : 'Néma'; $('snd').setAttribute('aria-pressed', sound); if (sound) { wake(); tune([523, 784]); } };
 function win() { mode = 'win'; $('win').hidden = false; $('stat').textContent = `${save.done.length} / ${TOTAL} feladat megoldva, ${save.kills} szörny legyőzve, ${save.falls} újrakezdés.`; tune([523, 659, 784, 1047, 1319]); }
 $('wback').onclick = () => { $('win').hidden = true; menu(); };
-function start() { $('intro').hidden = true; document.body.classList.add('play'); mode = 'play'; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} spawn(); canvas.focus(); toast('Kövesd a világos utat az első szigetig!', 5); }
+function start() { $('intro').hidden = true; document.body.classList.add('play'); mode = 'play'; wake(); tune([392, 523, 659]); spawn(); canvas.focus(); toast('Kövesd a világos utat az első szigetig!', 5); }
 $('go').onclick = start;
 $('again').onclick = () => { save = { done: [], at: 0, code: {}, open: false, falls: 0, kills: 0 }; store(); segs.forEach(s => { s.on = false; s.t = 0; s.g.visible = false; s.g.position.y = -14; s.mine.forEach(o => o.on = false); }); setup(); start(); };
 
