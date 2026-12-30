@@ -270,7 +270,7 @@ $('up').onclick = () => shift(sel, -1); $('down').onclick = () => shift(sel, 1);
   for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (!g || e.pointerId !== g.id) return; g.d.style.transform = ''; g.d.classList.remove('drag'); if (g.moved) beep(520, .06, 'triangle', 620, .08); g = null; }); }
 B.addEventListener('focusin', e => { const d = e.target.closest('.order .blk'); if (d && !run && d !== sel) pick(d); });
 $('ed').addEventListener('keydown', e => { if (e.key === 'Escape') return closeCode(); const d = e.target.closest('.order .blk'); if (d && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); shift(d, e.key === 'ArrowUp' ? -1 : 1); d.focus(); pick(d); } });
-function openCode(z) { Zed = z; if (save.done.includes(z.id) || z.rd >= z.L.rounds.length) z.rd = 0; mode = 'code'; document.body.classList.add('code'); $('ed').hidden = false; P.g.visible = false; load(z); $('close').focus({ preventScroll: true }); }
+function openCode(z) { unlock(); Zed = z; if (save.done.includes(z.id) || z.rd >= z.L.rounds.length) z.rd = 0; mode = 'code'; document.body.classList.add('code'); $('ed').hidden = false; P.g.visible = false; load(z); $('close').focus({ preventScroll: true }); }
 function closeCode() { after = null; stop(); Zed = null; mode = 'play'; document.body.classList.remove('code'); $('ed').hidden = true; P.g.visible = true; for (const k in keys) keys[k] = 0; canvas.focus(); if (king && !king.sleep) toast('Most támadj! Menj közel, üss, aztán ugorj el.'); }
 $('run').onclick = begin; $('close').onclick = closeCode; $('spd').onclick = () => { speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; $('spd').textContent = speed + '× sebesség'; };
 $('help').onclick = () => { // két tipp, utána egyenként a helyükre teszi a blokkokat
@@ -287,8 +287,13 @@ function swing() { if (mode !== 'play' || P.sw > 0) return; P.sw = .36; beep(700
 addEventListener('keydown', e => { if (mode === 'menu' && e.key === 'Escape') return shut(); if (mode !== 'play') return; keys[e.code] = 1; if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) press(); } if (e.code.startsWith('Arrow')) e.preventDefault(); if (e.code === 'KeyF' && !e.repeat) swing(); if (e.code === 'KeyE' && near) { e.preventDefault(); openCode(near); } });
 addEventListener('keyup', e => { keys[e.code] = 0; }); addEventListener('blur', () => { for (const k in keys) keys[k] = 0; });
 const drags = {};
-canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); drags[e.pointerId] = { x: e.clientX, y: e.clientY, m: 0 }; });
-canvas.addEventListener('pointermove', e => { const d = drags[e.pointerId]; if (!d) return; const x = e.clientX - d.x, y = e.clientY - d.y; d.x = e.clientX; d.y = e.clientY; d.m += Math.abs(x) + Math.abs(y); if (mode === 'play' && d.m > 5) { yaw -= x * .006; pitch = clamp(pitch + y * .004, .08, 1.15); lastDrag = now; } });
+// Számítógépen egy kattintás után az egér mozgatása forgatja a kamerát, az Esc engedi el. Ha a böngésző nem engedi, marad a húzás.
+let lockBad = false; const locked = () => document.pointerLockElement === canvas, unlock = () => { if (document.pointerLockElement) document.exitPointerLock(); };
+const grab = () => { if (locked() || lockBad) return; try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => { lockBad = true; }); } catch (e) { lockBad = true; } };
+document.addEventListener('pointerlockchange', () => { if (locked()) lockBad = false; }); document.addEventListener('pointerlockerror', () => { lockBad = true; });
+addEventListener('mousemove', e => { if (mode === 'play' && locked()) { yaw -= e.movementX * .0026; pitch = clamp(pitch + e.movementY * .002, .08, 1.15); lastDrag = now; } });
+canvas.addEventListener('pointerdown', e => { if (mode === 'play' && e.pointerType === 'mouse') { if (locked()) return swing(); grab(); } try { canvas.setPointerCapture(e.pointerId); } catch (x) {} drags[e.pointerId] = { x: e.clientX, y: e.clientY, m: 0 }; });
+canvas.addEventListener('pointermove', e => { const d = drags[e.pointerId]; if (!d || locked()) return; const x = e.clientX - d.x, y = e.clientY - d.y; d.x = e.clientX; d.y = e.clientY; d.m += Math.abs(x) + Math.abs(y); if (mode === 'play' && d.m > 5) { yaw -= x * .006; pitch = clamp(pitch + y * .004, .08, 1.15); lastDrag = now; } });
 for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, e => { const d = drags[e.pointerId]; delete drags[e.pointerId]; if (d && d.m <= 5 && e.pointerType === 'mouse' && n === 'pointerup') swing(); });
 { const s = $('stick'), mv = e => { const r = s.getBoundingClientRect(); let x = (e.clientX - r.left - 62) / 46, y = (e.clientY - r.top - 62) / 46; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } stick.x = x; stick.y = y; $('knob').style.transform = `translate(${x * 40}px,${y * 40}px)`; };
   s.addEventListener('pointerdown', e => { s.setPointerCapture(e.pointerId); mv(e); }); s.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') mv(e); }); for (const n of ['pointerup', 'pointercancel']) s.addEventListener(n, () => { stick.x = stick.y = 0; $('knob').style.transform = ''; }); }
@@ -355,12 +360,12 @@ function tick(dt) {
 
 /* ---------- menük ---------- */
 const TOTAL = ZONES.length - 1;
-function menu() { mode = 'menu'; $('menu').hidden = false; const top = save.open ? ZONES.length : Math.max(save.at, ...ZONES.map((z, i) => save.done.includes(z.id) ? i + 1 : 0)); $('list').innerHTML = ZONES.map((z, i) => `<button data-i="${i}" ${i > top ? 'disabled' : ''} class="${save.done.includes(z.id) ? 'done' : ''}"><span>${z.name}</span><small>${save.done.includes(z.id) ? 'megoldva' : z.sub || 'indulás'}</small></button>`).join(''); $('all').hidden = save.open; }
+function menu() { unlock(); mode = 'menu'; $('menu').hidden = false; const top = save.open ? ZONES.length : Math.max(save.at, ...ZONES.map((z, i) => save.done.includes(z.id) ? i + 1 : 0)); $('list').innerHTML = ZONES.map((z, i) => `<button data-i="${i}" ${i > top ? 'disabled' : ''} class="${save.done.includes(z.id) ? 'done' : ''}"><span>${z.name}</span><small>${save.done.includes(z.id) ? 'megoldva' : z.sub || 'indulás'}</small></button>`).join(''); $('all').hidden = save.open; }
 function shut() { $('menu').hidden = true; mode = 'play'; canvas.focus(); }
 $('menuBtn').onclick = menu; $('back').onclick = shut; $('list').onclick = e => { const b = e.target.closest('button'); if (!b) return; save.at = +b.dataset.i; store(); spawn(); shut(); };
 $('all').onclick = () => { save.open = true; store(); segs.forEach((_, i) => openSeg(i, true)); menu(); };
 $('snd').onclick = () => { sound = !sound; $('snd').textContent = sound ? 'Hang' : 'Néma'; $('snd').setAttribute('aria-pressed', sound); if (sound) { wake(); tune([523, 784]); } };
-function win() { mode = 'win'; $('win').hidden = false; $('stat').textContent = `${save.done.length} / ${TOTAL} feladat megoldva, ${save.kills} szörny legyőzve, ${save.falls} újrakezdés.`; tune([523, 659, 784, 1047, 1319]); }
+function win() { unlock(); mode = 'win'; $('win').hidden = false; $('stat').textContent = `${save.done.length} / ${TOTAL} feladat megoldva, ${save.kills} szörny legyőzve, ${save.falls} újrakezdés.`; tune([523, 659, 784, 1047, 1319]); }
 $('wback').onclick = () => { $('win').hidden = true; menu(); };
 function start() { $('intro').hidden = true; document.body.classList.add('play'); mode = 'play'; wake(); tune([392, 523, 659]); spawn(); canvas.focus(); toast('Kövesd a világos utat az első szigetig!', 5); }
 $('go').onclick = start;
