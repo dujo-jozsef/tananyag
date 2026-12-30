@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<script src="../assets/sync.js" data-course="taltoskard"></script>
+<script src="../assets/vedelem.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Táltoskard</title>
+<meta name="claude:search" content="Magyar nyelvű 3D-s akciójáték a magyar mondavilágból. A játékos Rékával vagy Csanáddal, karddal harcol lidércek, farkasok, kőóriások, a Vasorrú bába és a háromfejű sárkány ellen, és rúnaköveknél C#-kódblokkokat rak sorba vagy pótol, amelyek élőben futnak le a Csodaszarvassal. Mozis, sötét fantasy látvány; C#-programozást tanító hack and slash.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Alegreya+Sans:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#101a20;--deep:#1a2a32;--bone:#f1e7cf;--ember:#cf3f2a;--rune:#6ff0da}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color-scheme:dark;background:#182338;color:var(--bone);font:500 17px/1.4 "Alegreya Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+button{font:800 17px/1.1 "Alegreya Sans",system-ui,sans-serif;color:var(--night);background:var(--bone);border:0;border-radius:4px;min-height:44px;padding:8px 18px;cursor:pointer;touch-action:manipulation}
+button.dark{background:var(--deep);color:var(--bone)}
+button:focus-visible,.blk:focus-visible{outline:3px solid var(--rune);outline-offset:2px}
+button:disabled{opacity:.42;cursor:default}
+[hidden]{display:none!important}
+h1,h2{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.05}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:absolute;inset:0;background:linear-gradient(#23345f,#f0935c 75%,#2c3a26)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+</style>
+<style>
+/* belépési jelvény: csak a kezdőlapon és a menükben, játék közben ne takarja a gombokat */
+body #ta-badge{top:10px;bottom:auto}body.play:not(:has(:is(#menu,#sound):not([hidden]))) #ta-badge{display:none}body:has(#ta-badge) :is(#menu,#sound){padding-top:62px}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" tabindex="0" aria-label="Táltoskard 3D játéktér"></canvas></div>
+<style>
+#hud{position:absolute;inset:0;pointer-events:none}#hud button{pointer-events:auto}
+#bars{position:absolute;left:18px;top:16px;width:min(38vw,290px)}
+.bar{height:15px;background:#0b1216cc;border:2px solid #f1e7cf;transform:skewX(-18deg);overflow:hidden;margin:0 0 7px 5px}.bar i{display:block;height:100%;background:var(--ember);transition:width .18s}
+#rgw{height:10px;width:78%;border-width:1px}#rgw i{background:#58c8ff}.full #rgw{box-shadow:0 0 14px #58c8ff}
+#top{position:absolute;right:14px;top:12px;display:flex;gap:8px}
+#boss{position:absolute;left:50%;bottom:34px;translate:-50% 0;width:min(74vw,620px);text-align:center;font:700 21px/1.3 Cinzel,Georgia,serif;text-shadow:0 2px 8px #000}
+#boss .bar{height:13px;margin:4px 0 0}
+#toast{position:absolute;left:50%;top:13%;translate:-50% 0;width:max-content;max-width:min(92vw,620px);text-align:center;opacity:0;transition:opacity .35s;font-size:19px;font-weight:700;line-height:1.3;text-shadow:0 2px 4px #000,0 0 18px #000}
+#toast.on{opacity:1}#toast b{display:block;font:900 clamp(27px,5vw,46px)/1.1 Cinzel,Georgia,serif;margin-bottom:6px}
+#act{position:absolute;left:50%;bottom:23%;translate:-50% 0;background:var(--rune);font-size:19px;padding:12px 24px}
+.pad{position:absolute;border-radius:50%!important;padding:0;display:grid;place-items:center;font-size:15px;background:#101a20b8;color:var(--bone);box-shadow:inset 0 0 0 2px #f1e7cf99}
+#bHit{right:22px;bottom:92px;width:88px;height:88px;background:#cf3f2ad9;font-size:18px}#bHeavy{right:120px;bottom:120px;width:66px;height:66px}#bRoll{right:104px;bottom:34px;width:72px;height:72px}#bWave{right:28px;bottom:192px;width:64px;height:64px}#bRage{right:100px;bottom:198px;width:60px;height:60px}.full #bRage{background:#2a84b8}
+#stick{position:absolute;left:22px;bottom:34px;width:128px;height:128px;border-radius:50%;background:#101a2066;box-shadow:inset 0 0 0 2px #f1e7cf55;pointer-events:auto;touch-action:none}#knob{position:absolute;left:37px;top:37px;width:54px;height:54px;border-radius:50%;background:var(--bone)}
+body:not(.touch) :is(.pad,#stick){display:none}.touch #boss{bottom:auto;top:74px;font-size:17px}.touch #act{bottom:290px}
+body.code #hud,body:not(.play) #hud{display:none}
+</style>
+<div id="hud">
+  <div id="bars"><div class="bar" role="img" aria-label="Életerő"><i id="hpb" style="width:100%"></i></div><div class="bar" id="rgw" role="img" aria-label="Táltoserő" hidden><i id="rgb" style="width:0"></i></div></div>
+  <div id="top"><button id="snd" class="dark">Hang</button><button id="menuBtn" class="dark">Pályák</button></div>
+  <div id="boss" hidden><span id="bname"></span><div class="bar"><i id="bbar"></i></div></div>
+  <div id="toast" role="status"></div>
+  <button id="act" hidden>Rúnakő megszólítása</button>
+  <div id="stick"><div id="knob"></div></div>
+  <button id="bHeavy" class="pad">Forgó</button><button id="bRoll" class="pad">Gurulás</button><button id="bWave" class="pad" hidden>Hullám</button><button id="bRage" class="pad" hidden>Erő</button><button id="bHit" class="pad">Kard</button>
+</div>
+<style>
+#ed{position:absolute;right:0;top:0;bottom:0;width:min(47vw,500px);background:var(--night);display:flex;flex-direction:column;gap:10px;padding:16px;overflow-y:auto}
+#ed h2{font-size:24px;flex:1}#ed p{margin:0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#wrap{position:relative;flex:1 1 150px;display:flex;min-height:150px}#move{position:absolute;right:10px;bottom:10px;flex-direction:column}
+#move button:disabled{visibility:hidden}
+#blocks{flex:1;overflow-y:auto;border-radius:6px;background:#070d10;padding:10px;display:flex;flex-direction:column;gap:5px}
+.blk{flex:none;display:flex;align-items:center;gap:9px;min-height:40px;border-radius:5px;padding:4px 11px;background:#7fd3c6;color:#08191c;width:fit-content;max-width:100%}
+.blk.ctl{background:#f1d9a0}.blk.var{background:#f0a184}
+.blk code{font:700 15px/1.3 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.order .blk{cursor:grab;touch-action:none}.grip{flex:none;width:12px;height:18px;background:radial-gradient(circle,#08191c 1.6px,transparent 2px) 0 0/6px 6px;opacity:.6}
+.blk.sel{box-shadow:0 0 0 3px #fff}.blk.drag{position:relative;z-index:2;cursor:grabbing;box-shadow:0 0 0 3px #fff,0 8px 0 #0008}.blk.now{box-shadow:0 0 0 4px var(--rune)}.blk.err{box-shadow:0 0 0 4px #ff5a46}
+#blocks.good{background:#0d4a44}
+.gap{min-height:32px;min-width:54px;padding:3px 9px;border-radius:4px;background:#08191c;color:var(--bone);font:700 15px/1.2 "JetBrains Mono",ui-monospace,monospace;vertical-align:middle}.gap.on{box-shadow:0 0 0 3px #fff}
+.busy :is(#chips,#move,#blocks){pointer-events:none}.busy :is(#chips,#move){opacity:.4}
+#chips button{font:700 15px/1.1 "JetBrains Mono",ui-monospace,monospace;padding:6px 12px}#chips:empty{display:none}
+#vars{display:flex;flex-wrap:wrap;gap:6px}#vars:empty{display:none}#vars span{background:var(--rune);color:#06201d;font:700 15px/1 "JetBrains Mono",ui-monospace,monospace;padding:7px 10px;border-radius:4px}
+#msg{border-radius:5px;padding:8px 12px;background:var(--deep);min-height:40px;flex:none}#msg.bad{background:#8a2216}#msg.ok{background:#12685f}
+#run{flex:1;font-size:19px;background:var(--rune)}
+body.code #stage{right:min(47vw,500px)}
+@media(max-width:760px){
+ body.code #stage{right:0;bottom:66%}#ed{left:0;width:auto;top:34%;padding:8px 12px 10px;gap:6px}#ed h2{font-size:18px}#ed p{font-size:15px;line-height:1.25}
+ #blocks{padding:7px;gap:4px}.blk{min-height:34px;padding:2px 9px}.blk code,.gap,#chips button{font-size:14px}.gap{min-height:30px}
+ #msg{font-size:15px;line-height:1.25;padding:6px 10px;min-height:31px}#ed .row{gap:6px}#ed .row button{padding:6px 12px}
+}
+</style>
+<section id="ed" hidden aria-label="Rúnakő: C#-program">
+  <div class="row" style="flex-wrap:nowrap"><h2 id="ttl"></h2><button id="close" class="dark">Bezárás</button></div>
+  <p id="task"></p>
+  <div id="wrap"><div id="blocks" aria-label="Kódblokkok"></div><div id="move" class="row"><button id="up" class="dark">Fel</button><button id="down" class="dark">Le</button></div></div>
+  <div id="chips" class="row"></div><div id="vars" aria-label="Változók"></div>
+  <div id="msg" role="status"></div>
+  <div class="row"><button id="run">Indítás</button><button id="spd" class="dark">1× sebesség</button><button id="help" class="dark">Segítség</button></div>
+</section>
+<style>
+.over{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;overflow-y:auto;padding:clamp(18px,5vw,60px)}
+#intro{justify-content:flex-end;align-items:flex-start;background:linear-gradient(90deg,#0d1520d9,#0d152000 62%)}
+#intro h1{font-size:clamp(42px,8vw,92px);font-weight:900;text-shadow:0 4px 24px #000a}#intro p{margin:0;max-width:440px;font-size:18px;text-shadow:0 1px 6px #000}
+#go{font-size:21px;padding:13px 34px;background:var(--ember);color:#fff}
+#heroes button{background:#101a20c9;color:var(--bone);min-width:104px}#heroes button[aria-pressed=true]{background:var(--bone);color:var(--night)}
+#menu,#sound{background:#101a20f2;align-items:center}#sound h2,#menu h2,#win h2{font-size:32px}
+#styles button[aria-pressed=true]{background:var(--rune);color:var(--night)}#sound label{width:min(100%,600px);display:flex;align-items:center;gap:14px;font-weight:700;min-height:44px}#sound label span{width:104px}#sound input{flex:1;height:30px;accent-color:var(--rune)}
+#list,#styles{display:grid;gap:8px;width:min(100%,600px)}#list button,#styles button{display:flex;gap:12px;justify-content:space-between;align-items:center;text-align:left;background:var(--deep);color:var(--bone)}#list .done{background:#12685f}#list small,#styles small{font-weight:500;font-size:15px;text-align:right}
+#win{justify-content:flex-end;align-items:center;text-align:center;background:linear-gradient(#0000 40%,#0d1520e6)}#win p{margin:0;font-size:19px}
+@media(max-width:760px){#intro{background:linear-gradient(#0000 40%,#0d1520e8 72%)}}
+</style>
+<div id="intro" class="over">
+  <h1>Táltoskard</h1>
+  <p>Sötétség szállt az égig érő fára. Vágj utat a szörnyek között, és bírd szóra a rúnaköveket C#-kóddal: ők nyitják meg a kapukat, és ők erősítik a kardodat.</p>
+  <div class="row" id="heroes" role="group" aria-label="Hős választása"><button data-h="reka">Réka</button><button data-h="csanad">Csanád</button></div>
+  <div class="row"><button id="go" disabled>Betöltés…</button><button id="again" class="dark" hidden>Elölről kezdem</button></div>
+  <p id="keys">Mozgás: WASD. Kard: bal egérgomb vagy J. Forgó vágás: jobb gomb vagy K. Gurulás: szóköz. Rúnakő: E.</p>
+</div>
+<div id="menu" class="over" hidden><h2>Pályák</h2><div id="list"></div><div class="row"><button id="back">Vissza a játékba</button><button id="all" class="dark">Minden pálya megnyitása</button></div></div>
+<div id="sound" class="over" hidden><h2>Hangok</h2><div id="styles" role="group" aria-label="Zenei stílus"></div><label for="mv"><span>Zene</span><input id="mv" type="range" min="0" max="100"></label><label for="fv"><span>Effektek</span><input id="fv" type="range" min="0" max="100"></label><div class="row"><button id="sback">Vissza a játékba</button><button id="mute" class="dark">Minden hang ki</button></div></div>
+<div id="win" class="over" hidden><h2>A sárkány elesett</h2><p>Az égig érő fa újra ragyog.</p><p id="stat"></p><button id="wback">Pályák újra</button></div>
+<script src="../assets/vendor/three-0.149.min.js"></script>
+<script src="cs.js"></script>
+<script src="tasks.js"></script>
+<script src="world.js"></script>
+<script src="chars.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
