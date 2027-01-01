@@ -253,7 +253,7 @@ function load(z) {
   } else {
     q.gap.split('\n').forEach(l => { const d = row(l), c = el('code'); d.append(c); l.trim().split(/(\[\[.*?\]\])/).forEach(t => { const m = /^\[\[(.*)\]\]$/.exec(t); if (!m) return c.append(t); const g = { ok: m[1], v: '', b: el('button', 'gap', '?') }; g.b.setAttribute('aria-label', 'Üres hely'); g.b.onclick = () => { if (run) return; if (g.v) { dirty(); fillGap(g, ''); } aim2(g); }; gaps.push(g); c.append(g.b); }); });
     for (const t of mix([...new Set([...gaps.map(g => g.ok), ...q.pick])])) { const b = el('button', '', t); b.onclick = () => { if (run) return; dirty(); const g = gaps.find(g => g.on) || gaps.find(g => !g.v); if (!g) return say('Minden hely tele van. Koppints arra a részre, amit cserélnél!'); fillGap(g, t); beep(520, .07, 'triangle', 620, .08); aim2(gaps.find(g => !g.v)); say(gaps.some(g => !g.v) ? explain(t) || SENSE[t] || '' : 'Kész a program. Indítsd el, és nézd, mit csinál a robot!'); }; $('chips').append(b); }
-    aim2(gaps[0]); say('Koppints lent a hiányzó kódrészre. A sárga keret mutatja, hová kerül.');
+    aim2(gaps[0]); say('Koppints lent a hiányzó kódrészre. A fehér keret mutatja, hová kerül.');
   }
   pick(null);
 }

@@ -38,12 +38,12 @@ body #ta-badge{top:10px;bottom:auto}body.play:not(:has(#menu:not([hidden]))) #ta
 #hp{display:flex;gap:3px;background:var(--ink);padding:9px 10px;border-radius:10px}
 #hp svg{width:20px;height:20px;fill:#ff5a7e}#hp svg.off{fill:#2f5159}
 #zone{background:var(--ink);padding:9px 14px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
-#top span.gap{flex:1}#top button,#hp{flex:none}
+#top span.ter{flex:1}#top button,#hp{flex:none}
 #toast{position:absolute;left:50%;top:max(74px,30%);translate:-50% 0;width:max-content;max-width:min(92vw,520px);background:var(--ink);border-radius:12px;padding:10px 18px;text-align:center;opacity:0;transition:opacity .25s}
 #toast.on{opacity:1}
 #board{position:absolute;left:12px;top:66px;background:var(--ink);border-radius:12px;padding:10px 16px;font-weight:700;font-size:18px;max-width:calc(100% - 24px);white-space:pre-wrap}
 #board.mono{font:500 16px/1.4 "JetBrains Mono",ui-monospace,monospace}
-@media(max-width:560px){#zone{display:none}}
+@media(max-width:560px){#top #zone{display:none}}
 #act{position:absolute;left:50%;bottom:24%;translate:-50% 0;font-size:19px;padding:12px 24px}
 #boss{position:absolute;left:50%;top:128px;translate:-50% 0;width:min(70vw,360px);text-align:center;font-weight:700;color:var(--ink)}
 #boss i{display:block;height:14px;border-radius:7px;background:var(--ink);overflow:hidden}
@@ -57,7 +57,7 @@ body:not(.touch) :is(.pad,#stick){display:none}
 body.code #hud,body:not(.play) #hud{display:none}
 </style>
 <div id="hud">
-  <div id="top"><div id="hp" role="img" aria-label="Életerő"></div><div id="zone"></div><span class="gap"></span><button id="snd" class="dark" aria-pressed="true">Hang</button><button id="menuBtn" class="dark">Pályák</button></div>
+  <div id="top"><div id="hp" role="img" aria-label="Életerő"></div><div id="zone"></div><span class="ter"></span><button id="snd" class="dark" aria-pressed="true">Hang</button><button id="menuBtn" class="dark">Pályák</button></div>
   <div id="boss" hidden><span>Szörnykirály</span><i><b></b></i></div>
   <div id="board" hidden></div>
   <div id="toast" role="status"></div>
@@ -134,6 +134,6 @@ body.code #stage{right:min(46vw,480px)}
 <script src="../assets/vendor/three-r128.min.js"></script>
 <script src="py.js"></script>
 <script src="tasks.js"></script>
-<script src="game.js?v=3"></script>
+<script src="game.js?v=4"></script>
 </body>
 </html>
